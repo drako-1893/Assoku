@@ -81,7 +81,7 @@ class Room(LevelModel):
     color: str = Field(pattern=r"^#[0-9a-fA-F]{6}$")
     room_type: RoomTypeId | None = None
     floor: Literal[
-        "arena", "piedra", "cesped", "madera", "baldosa", "asfalto", "agua", "pista", "parquet", "adoquin", "cielo",
+        "arena", "piedra", "cesped", "madera", "baldosa", "asfalto", "agua", "pista", "parquet", "adoquin",
     ] = "baldosa"
     obstacle_asset: str = "caja"
     rug_asset: Literal["alfombra", "alfombra-cuadros"] = "alfombra"
@@ -278,10 +278,6 @@ class PlayableLevel(LevelSummary):
             raise ValueError("Una sala hace referencia a un tipo de sala no declarado.")
         if set("".join(self.tiles)) - set(".#~SABPTC"):
             raise ValueError("El mapa de objetos contiene símbolos desconocidos.")
-        sky_rooms = {room.id for room in self.rooms if room.floor == "cielo"}
-        if any(room in sky_rooms and tile != "#" for rooms, tiles in zip(self.room_map, self.tiles)
-               for room, tile in zip(rooms, tiles)):
-            raise ValueError("El cielo exterior debe estar bloqueado.")
         neighboring_rooms = {
             frozenset((room, self.room_map[yy][xx]))
             for y, row in enumerate(self.room_map)

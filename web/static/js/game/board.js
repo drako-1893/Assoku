@@ -52,7 +52,6 @@ export function mountBoard(level) {
   const layout = level.tiles.flatMap((row, y) => Array.from(row).flatMap((symbol, x) => {
     if (sceneryTiles.has(y * size + x)) return [];
     const room = rooms.get(level.room_map[y][x]);
-    if (room.floor === "cielo" && symbol === "#") return [];
     const id = symbol === "#" ? room.obstacle_asset : symbol === "A" ? room.rug_asset : objects[symbol]?.id;
     return id ? [[id, x, y]] : [];
   }));
@@ -78,9 +77,6 @@ export function mountBoard(level) {
   function sceneryAt(index) {
     const asset = sceneryTiles.get(index)?.asset;
     if (asset) return asset;
-    if (roomOf(index).floor === "cielo" && level.tiles[rowOf(index)][columnOf(index)] === "#") {
-      return { role: "obstacle" };
-    }
     if (level.tiles[rowOf(index)][columnOf(index)] === "~") return water;
   }
 
@@ -98,7 +94,6 @@ export function mountBoard(level) {
   }
   const roomLabels = document.querySelector("#room-labels");
   for (const room of level.rooms) {
-    if (room.floor === "cielo") continue;
     const roomRun = new RegExp(room.id + "+", "g");
     const row = level.room_map.findLastIndex(line => line.includes(room.id));
     const runs = [...level.room_map[row].matchAll(roomRun)];
@@ -180,7 +175,7 @@ export function mountBoard(level) {
     cell.tabIndex = index === 0 ? 0 : -1;
     const tile = sceneryTiles.get(index);
     const terrain = sceneryAt(index);
-    cell.title = terrain?.name ? `${room.name} · ${terrain.name}` : room.name;
+    cell.title = terrain ? `${room.name} · ${terrain.name}` : room.name;
     if (level.tiles[y][x] === "~") {
       appendBoundaryEdges(waterEdges, level.tiles, "~", x, y);
       const surface = document.createElement("span");

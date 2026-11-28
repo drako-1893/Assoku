@@ -694,7 +694,7 @@ export function startGame(level, loadWalkthrough) {
       `Fila ${rowOf(index) + 1}, columna ${columnLabel(columnOf(index))}`,
       roomName,
     ];
-    if (scenery?.name && scenery.name !== roomName) parts.push(scenery.name);
+    if (scenery && scenery.name !== roomName) parts.push(scenery.name);
     if (blocked) parts.push("Obstáculo fijo");
 
     if (occupant) {

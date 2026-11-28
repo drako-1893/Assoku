@@ -7,12 +7,7 @@
       {"id":"ventana-espacial","name":"Ventana al espacio","role":"decor","size":[2,1]},
       {"id":"palmera","name":"Palmera","role":"obstacle","clueLabel":"una palmera"},
       {"id":"torre-playa","name":"Torre de vigilancia","role":"obstacle","size":[2,2],"clueLabel":"una torre de vigilancia"},
-      {"id":"tabla-surf","name":"Tabla de surf","role":"obstacle","clueLabel":"una tabla de surf"},
-      {"id":"asiento-avion","name":"Asiento de avión","role":"support","tile":"S","clueLabel":"un asiento de avión"},
-      {"id":"ventanas-avion","name":"Ventanillas","role":"decor","size":[1,7]},
-      {"id":"panel-cabina","name":"Mandos de vuelo","role":"obstacle","size":[2,1],"clueLabel":"los mandos de vuelo"},
-      {"id":"frente-avion","name":"Parabrisas del avión","role":"decor","size":[4,1]},
-      {"id":"carrito-avion","name":"Carrito de bebidas","role":"obstacle","clueLabel":"un carrito de bebidas"}
+      {"id":"tabla-surf","name":"Tabla de surf","role":"obstacle","clueLabel":"una tabla de surf"}
     ],
     "Sala X · Generales": [
       {"id":"silla","name":"Silla","role":"support","tile":"S"},
@@ -164,7 +159,6 @@
     {"id":"agua","name":"Agua","color":"#326878"},
     {"id":"pista","name":"Pista de atletismo","color":"#985749"},
     {"id":"parquet","name":"Parquet","color":"#b08167"},
-    {"id":"adoquin","name":"Adoquines","color":"#9c897b"},
-    {"id":"cielo","name":"Cielo","color":"#7496b8"}
+    {"id":"adoquin","name":"Adoquines","color":"#9c897b"}
   ]
 }
