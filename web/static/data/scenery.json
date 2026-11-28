@@ -1,5 +1,14 @@
 {
   "assetRooms": {
+    "Exploración y viajes": [
+      {"id":"panel-espacial","name":"Panel de control","role":"obstacle","size":[2,1],"clueLabel":"un panel de control"},
+      {"id":"capsula-espacial","name":"Cápsula","role":"obstacle","size":[2,2],"clueLabel":"una cápsula"},
+      {"id":"traje-espacial","name":"Traje espacial","role":"obstacle","clueLabel":"un traje espacial"},
+      {"id":"ventana-espacial","name":"Ventana al espacio","role":"decor","size":[2,1]},
+      {"id":"palmera","name":"Palmera","role":"obstacle","clueLabel":"una palmera"},
+      {"id":"torre-playa","name":"Torre de vigilancia","role":"obstacle","size":[2,2],"clueLabel":"una torre de vigilancia"},
+      {"id":"tabla-surf","name":"Tabla de surf","role":"obstacle","clueLabel":"una tabla de surf"}
+    ],
     "Sala X · Generales": [
       {"id":"silla","name":"Silla","role":"support","tile":"S"},
       {"id":"alfombra","name":"Alfombra · Rombos","role":"support","modular":true,"shape":["#"],"tile":"A"},
@@ -11,7 +20,7 @@
       {"id":"sillon","name":"Sillón azul","role":"support","tile":"T"},
       {"id":"basurero","name":"Papelera de oficina","role":"obstacle","clueLabel":"una papelera"},
       {"id":"maceta","name":"Planta de hojas largas","role":"obstacle","clueLabel":"una maceta con una planta de hojas largas"},
-      {"id":"maceta-helecho","family":"maceta","name":"Helecho en maceta","role":"obstacle","clueLabel":"un helecho en maceta"},
+      {"id":"maceta-helecho","family":"maceta","name":"Helecho en maceta","role":"obstacle","clueLabel":"un helecho en maceta","boardArtwork":"maceta-helecho-tablero.svg"},
       {"id":"maceta-suculenta","family":"maceta","name":"Suculenta en maceta","role":"obstacle","clueLabel":"una suculenta en maceta"}
     ],
     "Recepción": [
