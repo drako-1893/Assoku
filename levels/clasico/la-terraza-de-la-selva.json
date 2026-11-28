@@ -1,0 +1,451 @@
+{
+  "version": 2,
+  "type": "clasico",
+  "id": "la-terraza-de-la-selva",
+  "order": 24,
+  "title": "La terraza de la selva",
+  "description": "La lluvia aisló el hotel. La guía dejó su cuaderno en la terraza, mientras los huéspedes se repartían entre las habitaciones, la recepción y el jardín.",
+  "difficulty": "medium",
+  "release": "1.3.2",
+  "size": 10,
+  "cover": "palmera.svg",
+  "theme": "greenhouse",
+  "rooms": [
+    {
+      "id": "A",
+      "name": "Habitación oeste",
+      "floor": "madera",
+      "color": "#aa7b6f",
+      "room_type": "hotel"
+    },
+    {
+      "id": "B",
+      "name": "Pasillo",
+      "floor": "piedra",
+      "color": "#91868f"
+    },
+    {
+      "id": "C",
+      "name": "Jardín",
+      "floor": "cesped",
+      "color": "#638d67"
+    },
+    {
+      "id": "D",
+      "name": "Recepción",
+      "floor": "parquet",
+      "color": "#a5815d"
+    },
+    {
+      "id": "E",
+      "name": "Habitación sur",
+      "floor": "madera",
+      "color": "#8c7491",
+      "room_type": "hotel"
+    },
+    {
+      "id": "F",
+      "name": "Terraza",
+      "floor": "adoquin",
+      "color": "#b18974"
+    }
+  ],
+  "room_types": [
+    {
+      "id": "hotel",
+      "label": "una habitación"
+    }
+  ],
+  "room_map": [
+    "AAABBCCCCC",
+    "AAABBCCCCC",
+    "AAABBCCCCC",
+    "DDDDBCCCCC",
+    "DDDDBEECCC",
+    "DDDDBEECCC",
+    "DDDDBEEFFF",
+    "DDDDBEEFFF",
+    "DDDDDDEFFF",
+    "DDDDDFFFFF"
+  ],
+  "tiles": [
+    "C#...#....",
+    "C.S......#",
+    ".....B..B.",
+    ".##....#..",
+    "...#.C....",
+    "##...C#.#.",
+    ".....S...#",
+    "##.....B##",
+    "###....B##",
+    "....B...#."
+  ],
+  "scenery": [
+    {
+      "asset": "cama",
+      "column": 1,
+      "row": 1
+    },
+    {
+      "asset": "cama",
+      "column": 6,
+      "row": 5
+    },
+    {
+      "asset": "velador",
+      "column": 2,
+      "row": 1
+    },
+    {
+      "asset": "velador",
+      "column": 7,
+      "row": 6
+    },
+    {
+      "asset": "silla",
+      "column": 3,
+      "row": 2
+    },
+    {
+      "asset": "silla",
+      "column": 6,
+      "row": 7
+    },
+    {
+      "asset": "mostrador",
+      "column": 2,
+      "row": 4
+    },
+    {
+      "asset": "bar-cocteles",
+      "column": 3,
+      "row": 9
+    },
+    {
+      "asset": "bar-cocteles",
+      "column": 9,
+      "row": 10
+    },
+    {
+      "asset": "mesa-redonda",
+      "column": 1,
+      "row": 8
+    },
+    {
+      "asset": "mesa-redonda",
+      "column": 9,
+      "row": 8
+    },
+    {
+      "asset": "palmera",
+      "column": 6,
+      "row": 1
+    },
+    {
+      "asset": "palmera",
+      "column": 10,
+      "row": 2
+    },
+    {
+      "asset": "palmera",
+      "column": 8,
+      "row": 4
+    },
+    {
+      "asset": "palmera",
+      "column": 9,
+      "row": 6
+    },
+    {
+      "asset": "palmera",
+      "column": 4,
+      "row": 5
+    },
+    {
+      "asset": "jardinera",
+      "column": 1,
+      "row": 6
+    },
+    {
+      "asset": "banco",
+      "column": 6,
+      "row": 3
+    },
+    {
+      "asset": "banco",
+      "column": 9,
+      "row": 3
+    },
+    {
+      "asset": "banco",
+      "column": 5,
+      "row": 10
+    },
+    {
+      "asset": "sombrilla-piscina",
+      "column": 10,
+      "row": 7
+    },
+    {
+      "asset": "tumbona",
+      "column": 8,
+      "row": 8
+    },
+    {
+      "asset": "tumbona",
+      "column": 8,
+      "row": 9
+    }
+  ],
+  "architecture": [
+    {
+      "row": 2,
+      "column": 3,
+      "side": "east",
+      "kind": "door"
+    },
+    {
+      "row": 6,
+      "column": 5,
+      "side": "east",
+      "kind": "door"
+    },
+    {
+      "row": 8,
+      "column": 5,
+      "side": "east",
+      "kind": "door"
+    },
+    {
+      "row": 4,
+      "column": 7,
+      "side": "south",
+      "kind": "opening"
+    }
+  ],
+  "boundaries": [
+    {
+      "rooms": [
+        "C",
+        "F"
+      ],
+      "kind": "line"
+    }
+  ],
+  "participants": [
+    {
+      "initial": "A",
+      "name": "Ada",
+      "sex": "female",
+      "color": "#bb536b",
+      "group": "Huésped",
+      "clues": [
+        {
+          "kind": "room",
+          "room": "C"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "palmera"
+        },
+        {
+          "kind": "west",
+          "person": "I"
+        }
+      ]
+    },
+    {
+      "initial": "B",
+      "name": "Bruno",
+      "sex": "male",
+      "color": "#2e9c90",
+      "group": "Huésped",
+      "clues": [
+        {
+          "kind": "room_type",
+          "room_type": "hotel"
+        },
+        {
+          "kind": "on",
+          "object": "S",
+          "asset": "silla"
+        },
+        {
+          "kind": "row",
+          "number": 2
+        }
+      ]
+    },
+    {
+      "initial": "C",
+      "name": "Celia",
+      "sex": "female",
+      "color": "#b58e33",
+      "group": "Recepción",
+      "clues": [
+        {
+          "kind": "room",
+          "room": "D"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "mostrador"
+        },
+        {
+          "kind": "column",
+          "number": 1
+        }
+      ]
+    },
+    {
+      "initial": "D",
+      "name": "Darío",
+      "sex": "male",
+      "color": "#7b67bb",
+      "group": "Recepción",
+      "clues": [
+        {
+          "kind": "room",
+          "room": "D"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "palmera"
+        },
+        {
+          "kind": "south",
+          "person": "C"
+        }
+      ]
+    },
+    {
+      "initial": "E",
+      "name": "Eva",
+      "sex": "female",
+      "color": "#4585bb",
+      "group": "Huésped",
+      "clues": [
+        {
+          "kind": "room_type",
+          "room_type": "hotel"
+        },
+        {
+          "kind": "on",
+          "object": "C",
+          "asset": "cama"
+        },
+        {
+          "kind": "east",
+          "person": "B"
+        }
+      ]
+    },
+    {
+      "initial": "F",
+      "name": "Felipe",
+      "sex": "male",
+      "color": "#c25f57",
+      "group": "Recepción",
+      "clues": [
+        {
+          "kind": "room",
+          "room": "D"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "mesa-redonda"
+        },
+        {
+          "kind": "west",
+          "person": "D"
+        }
+      ]
+    },
+    {
+      "initial": "G",
+      "name": "Gina",
+      "sex": "female",
+      "color": "#538847",
+      "group": "Huésped",
+      "clues": [
+        {
+          "kind": "room",
+          "room": "B"
+        },
+        {
+          "kind": "south",
+          "person": "F"
+        }
+      ]
+    },
+    {
+      "initial": "H",
+      "name": "Héctor",
+      "sex": "male",
+      "color": "#ab6b9c",
+      "group": "Terraza",
+      "clues": [
+        {
+          "kind": "room",
+          "room": "F"
+        },
+        {
+          "kind": "on",
+          "object": "B",
+          "asset": "tumbona"
+        },
+        {
+          "kind": "west",
+          "person": "I"
+        }
+      ]
+    },
+    {
+      "initial": "I",
+      "name": "Julia",
+      "sex": "female",
+      "color": "#567583",
+      "group": "Terraza",
+      "clues": [
+        {
+          "kind": "room",
+          "room": "F"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "bar-cocteles"
+        },
+        {
+          "kind": "south",
+          "person": "H"
+        }
+      ]
+    },
+    {
+      "initial": "J",
+      "name": "Inés",
+      "sex": "female",
+      "color": "#98533d",
+      "group": "Guía",
+      "clues": null
+    }
+  ],
+  "solution": {
+    "A": 6,
+    "B": 12,
+    "C": 30,
+    "D": 53,
+    "E": 45,
+    "F": 61,
+    "G": 74,
+    "H": 87,
+    "I": 99,
+    "J": 28
+  },
+  "rules": []
+}

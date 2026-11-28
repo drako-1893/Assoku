@@ -1,5 +1,18 @@
 {
   "assetRooms": {
+    "Exploración y viajes": [
+      {"id":"panel-espacial","name":"Panel de control","role":"obstacle","size":[2,1],"clueLabel":"un panel de control"},
+      {"id":"capsula-espacial","name":"Cápsula","role":"obstacle","size":[2,2],"clueLabel":"una cápsula"},
+      {"id":"traje-espacial","name":"Traje espacial","role":"obstacle","clueLabel":"un traje espacial"},
+      {"id":"ventana-espacial","name":"Ventana al espacio","role":"decor","size":[2,1]},
+      {"id":"palmera","name":"Palmera","role":"obstacle","clueLabel":"una palmera"},
+      {"id":"torre-playa","name":"Torre de vigilancia","role":"obstacle","size":[2,2],"clueLabel":"una torre de vigilancia"},
+      {"id":"tabla-surf","name":"Tabla de surf","role":"obstacle","clueLabel":"una tabla de surf"},
+      {"id":"asiento-avion","name":"Asiento de avión","role":"support","tile":"S","clueLabel":"un asiento de avión"},
+      {"id":"ventanas-avion","name":"Ventanillas","role":"decor","size":[1,7]},
+      {"id":"panel-cabina","name":"Mandos de vuelo","role":"obstacle","size":[2,1],"clueLabel":"los mandos de vuelo"},
+      {"id":"carrito-avion","name":"Carrito de bebidas","role":"obstacle","clueLabel":"un carrito de bebidas"}
+    ],
     "Sala X · Generales": [
       {"id":"silla","name":"Silla","role":"support","tile":"S"},
       {"id":"alfombra","name":"Alfombra · Rombos","role":"support","modular":true,"shape":["#"],"tile":"A"},

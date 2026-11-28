@@ -1,0 +1,484 @@
+{
+  "version": 2,
+  "type": "clasico",
+  "id": "la-senal-en-orbita",
+  "order": 35,
+  "title": "La señal en órbita",
+  "description": "La estación perdió contacto con Tierra durante el atraque. La tripulación se dispersó entre el control, el laboratorio y la cápsula antes de que faltara la jefa de turno.",
+  "difficulty": "hard",
+  "release": "1.3.2",
+  "size": 12,
+  "cover": "capsula-espacial.svg",
+  "theme": "archive",
+  "rooms": [
+    {
+      "id": "A",
+      "name": "Observación",
+      "floor": "baldosa",
+      "color": "#637d9e"
+    },
+    {
+      "id": "B",
+      "name": "Control",
+      "floor": "baldosa",
+      "color": "#7b84a1"
+    },
+    {
+      "id": "C",
+      "name": "Acople",
+      "floor": "asfalto",
+      "color": "#85788f"
+    },
+    {
+      "id": "D",
+      "name": "Laboratorio",
+      "floor": "baldosa",
+      "color": "#73958e"
+    },
+    {
+      "id": "E",
+      "name": "Pasillo",
+      "floor": "piedra",
+      "color": "#7f8295"
+    },
+    {
+      "id": "F",
+      "name": "Camarotes",
+      "floor": "madera",
+      "color": "#9c7987"
+    }
+  ],
+  "room_map": [
+    "AAAABBBBCCCC",
+    "AAAABBBBCCCC",
+    "AAAABBBBCCCC",
+    "AAAAEEEECCCC",
+    "DDDDEEEECCCC",
+    "DDDDEEEECCCC",
+    "DDDDEEEEFFFF",
+    "DDDDEEEEFFFF",
+    "DDDDEEEEFFFF",
+    "DDDDEEEEFFFF",
+    "DDDDEEEEFFFF",
+    "DDDDEEEEFFFF"
+  ],
+  "tiles": [
+    "##...##.....",
+    ".BB......##.",
+    "....BB...##.",
+    "........#...",
+    "..#.....#...",
+    "............",
+    "##S.........",
+    ".......#C#..",
+    ".S......C...",
+    "##........C.",
+    "..........C#",
+    ".........T.."
+  ],
+  "scenery": [
+    {
+      "asset": "panel-espacial",
+      "column": 1,
+      "row": 1
+    },
+    {
+      "asset": "panel-espacial",
+      "column": 6,
+      "row": 1
+    },
+    {
+      "asset": "ventana-espacial",
+      "column": 3,
+      "row": 1
+    },
+    {
+      "asset": "capsula-espacial",
+      "column": 10,
+      "row": 2
+    },
+    {
+      "asset": "traje-espacial",
+      "column": 9,
+      "row": 5
+    },
+    {
+      "asset": "traje-espacial",
+      "column": 8,
+      "row": 8
+    },
+    {
+      "asset": "asiento-terminal",
+      "column": 2,
+      "row": 2
+    },
+    {
+      "asset": "asiento-terminal",
+      "column": 5,
+      "row": 3
+    },
+    {
+      "asset": "caja-herramientas",
+      "column": 3,
+      "row": 5
+    },
+    {
+      "asset": "caja-herramientas",
+      "column": 9,
+      "row": 4
+    },
+    {
+      "asset": "banco-trabajo",
+      "column": 1,
+      "row": 7
+    },
+    {
+      "asset": "mostrador",
+      "column": 1,
+      "row": 10
+    },
+    {
+      "asset": "silla",
+      "column": 2,
+      "row": 9
+    },
+    {
+      "asset": "silla",
+      "column": 3,
+      "row": 7
+    },
+    {
+      "asset": "cama",
+      "column": 9,
+      "row": 8
+    },
+    {
+      "asset": "cama",
+      "column": 11,
+      "row": 10
+    },
+    {
+      "asset": "velador",
+      "column": 10,
+      "row": 8
+    },
+    {
+      "asset": "velador",
+      "column": 12,
+      "row": 11
+    },
+    {
+      "asset": "sillon",
+      "column": 10,
+      "row": 12
+    }
+  ],
+  "architecture": [
+    {
+      "row": 2,
+      "column": 4,
+      "side": "east",
+      "kind": "window"
+    },
+    {
+      "row": 3,
+      "column": 6,
+      "side": "south",
+      "kind": "opening"
+    },
+    {
+      "row": 6,
+      "column": 8,
+      "side": "east",
+      "kind": "opening"
+    },
+    {
+      "row": 7,
+      "column": 4,
+      "side": "east",
+      "kind": "opening"
+    },
+    {
+      "row": 10,
+      "column": 8,
+      "side": "east",
+      "kind": "opening"
+    }
+  ],
+  "boundaries": [
+    {
+      "rooms": [
+        "A",
+        "B"
+      ],
+      "kind": "line"
+    }
+  ],
+  "participants": [
+    {
+      "initial": "A",
+      "name": "Ada",
+      "sex": "female",
+      "color": "#bb536b",
+      "group": "Control",
+      "clues": [
+        {
+          "kind": "room",
+          "room": "A"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "panel-espacial"
+        },
+        {
+          "kind": "west",
+          "person": "B"
+        }
+      ]
+    },
+    {
+      "initial": "B",
+      "name": "Bruno",
+      "sex": "male",
+      "color": "#2e9c90",
+      "group": "Control",
+      "clues": [
+        {
+          "kind": "room",
+          "room": "B"
+        },
+        {
+          "kind": "on",
+          "object": "B",
+          "asset": "asiento-terminal"
+        },
+        {
+          "kind": "column_distance",
+          "person": "A",
+          "distance": 3
+        }
+      ]
+    },
+    {
+      "initial": "C",
+      "name": "Celia",
+      "sex": "female",
+      "color": "#b58e33",
+      "group": "Tripulación",
+      "clues": [
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "traje-espacial"
+        },
+        {
+          "kind": "north",
+          "person": "D"
+        }
+      ]
+    },
+    {
+      "initial": "D",
+      "name": "Dante",
+      "sex": "male",
+      "color": "#7b67bb",
+      "group": "Tripulación",
+      "clues": [
+        {
+          "kind": "room",
+          "room": "C"
+        },
+        {
+          "kind": "east",
+          "person": "C"
+        },
+        {
+          "kind": "south",
+          "person": "C"
+        }
+      ]
+    },
+    {
+      "initial": "E",
+      "name": "Elena",
+      "sex": "female",
+      "color": "#4585bb",
+      "group": "Laboratorio",
+      "clues": [
+        {
+          "kind": "room",
+          "room": "D"
+        },
+        {
+          "kind": "east",
+          "person": "J"
+        },
+        {
+          "kind": "north",
+          "person": "H"
+        }
+      ]
+    },
+    {
+      "initial": "F",
+      "name": "Fabio",
+      "sex": "male",
+      "color": "#c25f57",
+      "group": "Tripulación",
+      "clues": [
+        {
+          "kind": "room",
+          "room": "E"
+        },
+        {
+          "kind": "north",
+          "person": "H"
+        },
+        {
+          "kind": "east",
+          "person": "B"
+        }
+      ]
+    },
+    {
+      "initial": "G",
+      "name": "Gabriela",
+      "sex": "female",
+      "color": "#538847",
+      "group": "Tripulación",
+      "clues": [
+        {
+          "kind": "room",
+          "room": "F"
+        },
+        {
+          "kind": "on",
+          "object": "C",
+          "asset": "cama"
+        },
+        {
+          "kind": "west",
+          "person": "I"
+        }
+      ]
+    },
+    {
+      "initial": "H",
+      "name": "Héctor",
+      "sex": "male",
+      "color": "#ab6b9c",
+      "group": "Pasillo",
+      "clues": [
+        {
+          "kind": "room",
+          "room": "E"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "traje-espacial"
+        },
+        {
+          "kind": "south",
+          "person": "G"
+        }
+      ]
+    },
+    {
+      "initial": "I",
+      "name": "Irene",
+      "sex": "female",
+      "color": "#567583",
+      "group": "Camarotes",
+      "clues": [
+        {
+          "kind": "room",
+          "room": "F"
+        },
+        {
+          "kind": "on",
+          "object": "C",
+          "asset": "cama"
+        },
+        {
+          "kind": "south",
+          "person": "G"
+        },
+        {
+          "kind": "north",
+          "person": "K"
+        }
+      ]
+    },
+    {
+      "initial": "J",
+      "name": "Joaquín",
+      "sex": "male",
+      "color": "#98533d",
+      "group": "Laboratorio",
+      "clues": [
+        {
+          "kind": "room",
+          "room": "D"
+        },
+        {
+          "kind": "south",
+          "person": "E"
+        },
+        {
+          "kind": "column_distance",
+          "person": "A",
+          "distance": 2
+        },
+        {
+          "kind": "room_corner"
+        }
+      ]
+    },
+    {
+      "initial": "K",
+      "name": "Karla",
+      "sex": "female",
+      "color": "#5877b1",
+      "group": "Tripulación",
+      "clues": [
+        {
+          "kind": "room",
+          "room": "E"
+        },
+        {
+          "kind": "south",
+          "person": "H"
+        },
+        {
+          "kind": "west",
+          "person": "F"
+        }
+      ]
+    },
+    {
+      "initial": "L",
+      "name": "Luz",
+      "sex": "female",
+      "color": "#a36e31",
+      "group": "Jefa de turno",
+      "clues": null
+    }
+  ],
+  "solution": {
+    "A": 2,
+    "B": 29,
+    "C": 57,
+    "D": 71,
+    "E": 75,
+    "F": 42,
+    "G": 92,
+    "H": 103,
+    "I": 118,
+    "J": 132,
+    "K": 124,
+    "L": 13
+  },
+  "rules": []
+}

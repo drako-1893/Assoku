@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 224">
+  <defs><pattern id="ventanilla" width="32" height="32" patternUnits="userSpaceOnUse">
+    <rect x="8" y="5" width="16" height="22" rx="7" fill="#d8ded5" stroke="#5e7285" stroke-width="1.2"/>
+    <rect x="11" y="8" width="10" height="16" rx="4" fill="#749db7"/>
+    <path d="M13 19q2-3 6-2" fill="none" stroke="#c5e0e2" stroke-linecap="round"/>
+  </pattern></defs>
+  <rect x="6" width="20" height="224" fill="#adbfc0"/>
+  <path d="M6 0v224m20 0V0" stroke="#6f8395" stroke-width="1.2"/>
+  <rect width="32" height="224" fill="url(#ventanilla)"/>
+</svg>

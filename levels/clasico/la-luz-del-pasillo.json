@@ -1,0 +1,646 @@
+{
+  "version": 2,
+  "type": "clasico",
+  "id": "la-luz-del-pasillo",
+  "order": 36,
+  "title": "La luz del pasillo",
+  "description": "Durante el vuelo se apagó la luz del pasillo. Entre la cabina de mando y las filas de pasajeros, la tripulación intenta reconstruir quién vio por última vez al jefe de cabina.",
+  "difficulty": "hard",
+  "release": "1.3.2",
+  "size": 12,
+  "cover": "panel-cabina.svg",
+  "theme": "archive",
+  "rooms": [
+    {
+      "id": "A",
+      "name": "Cabina de mando",
+      "floor": "baldosa",
+      "color": "#7391a6"
+    },
+    {
+      "id": "B",
+      "name": "Cocina",
+      "floor": "baldosa",
+      "color": "#9a8582"
+    },
+    {
+      "id": "C",
+      "name": "Equipaje",
+      "floor": "baldosa",
+      "color": "#887c9c"
+    },
+    {
+      "id": "D",
+      "name": "Pasajeros",
+      "floor": "parquet",
+      "color": "#7f90a7"
+    },
+    {
+      "id": "E",
+      "name": "Pasillo",
+      "floor": "piedra",
+      "color": "#96797f"
+    }
+  ],
+  "room_map": [
+    "BBBAAAAAACCC",
+    "BBBAAAAAACCC",
+    "BBBAAAAAACCC",
+    "BBBBBEECCCCC",
+    "DDDDDEEDDDDD",
+    "DDDDDEEDDDDD",
+    "DDDDDEEDDDDD",
+    "DDDDDEEDDDDD",
+    "DDDDDEEDDDDD",
+    "DDDDDEEDDDDD",
+    "DDDDDEEDDDDD",
+    "DDDDDDDDDDDD"
+  ],
+  "tiles": [
+    "##...##..#..",
+    "....S..S....",
+    "###.......#.",
+    ".........#..",
+    ".SSSS..SSSS.",
+    ".SSSS..SSSS.",
+    "............",
+    ".SSSS#.SSSS.",
+    ".SSSS..SSSS.",
+    "............",
+    ".SSSS.#SSSS.",
+    "............"
+  ],
+  "scenery": [
+    {
+      "asset": "panel-cabina",
+      "column": 6,
+      "row": 1
+    },
+    {
+      "asset": "asiento-avion",
+      "column": 5,
+      "row": 2
+    },
+    {
+      "asset": "asiento-avion",
+      "column": 8,
+      "row": 2
+    },
+    {
+      "asset": "mostrador",
+      "column": 1,
+      "row": 1
+    },
+    {
+      "asset": "mostrador",
+      "column": 1,
+      "row": 3
+    },
+    {
+      "asset": "maleta-embarque",
+      "column": 10,
+      "row": 1
+    },
+    {
+      "asset": "maleta-embarque",
+      "column": 11,
+      "row": 3
+    },
+    {
+      "asset": "maleta-embarque",
+      "column": 10,
+      "row": 4
+    },
+    {
+      "asset": "carrito-avion",
+      "column": 3,
+      "row": 3
+    },
+    {
+      "asset": "carrito-avion",
+      "column": 6,
+      "row": 8
+    },
+    {
+      "asset": "carrito-avion",
+      "column": 7,
+      "row": 11
+    },
+    {
+      "asset": "ventanas-avion",
+      "column": 1,
+      "row": 5
+    },
+    {
+      "asset": "ventanas-avion",
+      "column": 12,
+      "row": 5
+    },
+    {
+      "asset": "asiento-avion",
+      "column": 2,
+      "row": 5
+    },
+    {
+      "asset": "asiento-avion",
+      "column": 3,
+      "row": 5
+    },
+    {
+      "asset": "asiento-avion",
+      "column": 4,
+      "row": 5
+    },
+    {
+      "asset": "asiento-avion",
+      "column": 5,
+      "row": 5
+    },
+    {
+      "asset": "asiento-avion",
+      "column": 8,
+      "row": 5
+    },
+    {
+      "asset": "asiento-avion",
+      "column": 9,
+      "row": 5
+    },
+    {
+      "asset": "asiento-avion",
+      "column": 10,
+      "row": 5
+    },
+    {
+      "asset": "asiento-avion",
+      "column": 11,
+      "row": 5
+    },
+    {
+      "asset": "asiento-avion",
+      "column": 2,
+      "row": 6
+    },
+    {
+      "asset": "asiento-avion",
+      "column": 3,
+      "row": 6
+    },
+    {
+      "asset": "asiento-avion",
+      "column": 4,
+      "row": 6
+    },
+    {
+      "asset": "asiento-avion",
+      "column": 5,
+      "row": 6
+    },
+    {
+      "asset": "asiento-avion",
+      "column": 8,
+      "row": 6
+    },
+    {
+      "asset": "asiento-avion",
+      "column": 9,
+      "row": 6
+    },
+    {
+      "asset": "asiento-avion",
+      "column": 10,
+      "row": 6
+    },
+    {
+      "asset": "asiento-avion",
+      "column": 11,
+      "row": 6
+    },
+    {
+      "asset": "asiento-avion",
+      "column": 2,
+      "row": 8
+    },
+    {
+      "asset": "asiento-avion",
+      "column": 3,
+      "row": 8
+    },
+    {
+      "asset": "asiento-avion",
+      "column": 4,
+      "row": 8
+    },
+    {
+      "asset": "asiento-avion",
+      "column": 5,
+      "row": 8
+    },
+    {
+      "asset": "asiento-avion",
+      "column": 8,
+      "row": 8
+    },
+    {
+      "asset": "asiento-avion",
+      "column": 9,
+      "row": 8
+    },
+    {
+      "asset": "asiento-avion",
+      "column": 10,
+      "row": 8
+    },
+    {
+      "asset": "asiento-avion",
+      "column": 11,
+      "row": 8
+    },
+    {
+      "asset": "asiento-avion",
+      "column": 2,
+      "row": 9
+    },
+    {
+      "asset": "asiento-avion",
+      "column": 3,
+      "row": 9
+    },
+    {
+      "asset": "asiento-avion",
+      "column": 4,
+      "row": 9
+    },
+    {
+      "asset": "asiento-avion",
+      "column": 5,
+      "row": 9
+    },
+    {
+      "asset": "asiento-avion",
+      "column": 8,
+      "row": 9
+    },
+    {
+      "asset": "asiento-avion",
+      "column": 9,
+      "row": 9
+    },
+    {
+      "asset": "asiento-avion",
+      "column": 10,
+      "row": 9
+    },
+    {
+      "asset": "asiento-avion",
+      "column": 11,
+      "row": 9
+    },
+    {
+      "asset": "asiento-avion",
+      "column": 2,
+      "row": 11
+    },
+    {
+      "asset": "asiento-avion",
+      "column": 3,
+      "row": 11
+    },
+    {
+      "asset": "asiento-avion",
+      "column": 4,
+      "row": 11
+    },
+    {
+      "asset": "asiento-avion",
+      "column": 5,
+      "row": 11
+    },
+    {
+      "asset": "asiento-avion",
+      "column": 8,
+      "row": 11
+    },
+    {
+      "asset": "asiento-avion",
+      "column": 9,
+      "row": 11
+    },
+    {
+      "asset": "asiento-avion",
+      "column": 10,
+      "row": 11
+    },
+    {
+      "asset": "asiento-avion",
+      "column": 11,
+      "row": 11
+    }
+  ],
+  "architecture": [
+    {
+      "row": 3,
+      "column": 6,
+      "side": "south",
+      "kind": "door"
+    },
+    {
+      "row": 4,
+      "column": 5,
+      "side": "east",
+      "kind": "opening"
+    },
+    {
+      "row": 4,
+      "column": 7,
+      "side": "east",
+      "kind": "opening"
+    }
+  ],
+  "boundaries": [
+    {
+      "rooms": [
+        "D",
+        "E"
+      ],
+      "kind": "line"
+    }
+  ],
+  "participants": [
+    {
+      "initial": "A",
+      "name": "Ada",
+      "sex": "female",
+      "color": "#bb536b",
+      "group": "Piloto",
+      "outfit": "piloto",
+      "clues": [
+        {
+          "kind": "room",
+          "room": "A"
+        },
+        {
+          "kind": "on",
+          "object": "S",
+          "asset": "asiento-avion"
+        }
+      ]
+    },
+    {
+      "initial": "B",
+      "name": "Bruno",
+      "sex": "male",
+      "color": "#2e9c90",
+      "group": "Equipaje",
+      "clues": [
+        {
+          "kind": "room",
+          "room": "C"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "maleta-embarque"
+        },
+        {
+          "kind": "north",
+          "person": "C"
+        },
+        {
+          "kind": "west",
+          "person": "K"
+        }
+      ]
+    },
+    {
+      "initial": "C",
+      "name": "Celia",
+      "sex": "female",
+      "color": "#b58e33",
+      "group": "Tripulación",
+      "clues": [
+        {
+          "kind": "room",
+          "room": "B"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "carrito-avion"
+        },
+        {
+          "kind": "column_distance",
+          "person": "G",
+          "distance": 2
+        }
+      ]
+    },
+    {
+      "initial": "D",
+      "name": "Dante",
+      "sex": "male",
+      "color": "#7b67bb",
+      "group": "Pasajero",
+      "clues": [
+        {
+          "kind": "room",
+          "room": "D"
+        },
+        {
+          "kind": "west",
+          "person": "E"
+        },
+        {
+          "kind": "north",
+          "person": "F"
+        },
+        {
+          "kind": "room_corner"
+        }
+      ]
+    },
+    {
+      "initial": "E",
+      "name": "Elena",
+      "sex": "female",
+      "color": "#4585bb",
+      "group": "Pasajera",
+      "clues": [
+        {
+          "kind": "room",
+          "room": "D"
+        },
+        {
+          "kind": "on",
+          "object": "S",
+          "asset": "asiento-avion"
+        },
+        {
+          "kind": "north",
+          "person": "G"
+        }
+      ]
+    },
+    {
+      "initial": "F",
+      "name": "Felipe",
+      "sex": "male",
+      "color": "#c25f57",
+      "group": "Tripulación",
+      "clues": [
+        {
+          "kind": "room",
+          "room": "E"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "carrito-avion"
+        },
+        {
+          "kind": "west",
+          "person": "I"
+        }
+      ]
+    },
+    {
+      "initial": "G",
+      "name": "Gabriela",
+      "sex": "female",
+      "color": "#538847",
+      "group": "Pasajera",
+      "clues": [
+        {
+          "kind": "room",
+          "room": "D"
+        },
+        {
+          "kind": "on",
+          "object": "S",
+          "asset": "asiento-avion"
+        },
+        {
+          "kind": "west",
+          "person": "F"
+        },
+        {
+          "kind": "south",
+          "person": "E"
+        }
+      ]
+    },
+    {
+      "initial": "H",
+      "name": "Héctor",
+      "sex": "male",
+      "color": "#ab6b9c",
+      "group": "Pasajero",
+      "clues": [
+        {
+          "kind": "room",
+          "room": "D"
+        },
+        {
+          "kind": "on",
+          "object": "S",
+          "asset": "asiento-avion"
+        },
+        {
+          "kind": "east",
+          "person": "A"
+        },
+        {
+          "kind": "south",
+          "person": "G"
+        }
+      ]
+    },
+    {
+      "initial": "I",
+      "name": "Irene",
+      "sex": "female",
+      "color": "#567583",
+      "group": "Tripulación",
+      "clues": [
+        {
+          "kind": "room",
+          "room": "E"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "carrito-avion"
+        },
+        {
+          "kind": "south",
+          "person": "H"
+        }
+      ]
+    },
+    {
+      "initial": "J",
+      "name": "Joaquín",
+      "sex": "male",
+      "color": "#98533d",
+      "group": "Pasajero",
+      "clues": [
+        {
+          "kind": "room",
+          "room": "D"
+        },
+        {
+          "kind": "east",
+          "person": "H"
+        },
+        {
+          "kind": "south",
+          "person": "I"
+        }
+      ]
+    },
+    {
+      "initial": "K",
+      "name": "Karla",
+      "sex": "female",
+      "color": "#5877b1",
+      "group": "Pasajera",
+      "clues": [
+        {
+          "kind": "room",
+          "room": "D"
+        },
+        {
+          "kind": "west",
+          "person": "J"
+        },
+        {
+          "kind": "south",
+          "person": "J"
+        }
+      ]
+    },
+    {
+      "initial": "L",
+      "name": "Luis",
+      "sex": "male",
+      "color": "#a36e31",
+      "group": "Jefe de cabina",
+      "clues": null
+    }
+  ],
+  "solution": {
+    "A": 19,
+    "B": 33,
+    "C": 38,
+    "D": 48,
+    "E": 61,
+    "F": 77,
+    "G": 88,
+    "H": 104,
+    "I": 114,
+    "J": 131,
+    "K": 142,
+    "L": 3
+  },
+  "rules": []
+}

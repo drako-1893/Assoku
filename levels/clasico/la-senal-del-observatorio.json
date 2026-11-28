@@ -3,7 +3,7 @@
   "type": "clasico",
   "theme": "repair",
   "id": "la-senal-del-observatorio",
-  "order": 41,
+  "order": 45,
   "title": "La señal del observatorio",
   "description": "Una emisión llegó cuando la cúpula debía estar cerrada. Cruza las posiciones del equipo con el registro de quiénes estaban sentados.",
   "difficulty": "expert",

@@ -23,6 +23,13 @@ const surfaceFloors = {
   water: "agua",
 };
 const examples = {
+  "Exploración y viajes": {
+    size: [10, 7], floor: "baldosa",
+    layout: [["panel-espacial", 0, 0], ["capsula-espacial", 2, 0], ["traje-espacial", 4, 0],
+      ["palmera", 0, 3], ["torre-playa", 1, 2], ["tabla-surf", 3, 3], ["panel-cabina", 6, 0],
+      ["asiento-avion", 6, 2], ["asiento-avion", 7, 2], ["carrito-avion", 5, 3],
+      ["ventana-espacial", 4, 1], ["ventanas-avion", 9, 0]],
+  },
   "Sala X · Generales": {
     size: [8, 4], floor: "madera", entry: 2, caption: "Mesas de 3 × 2 y 4 × 1 con sofá de 2 × 1.",
     layout: [
