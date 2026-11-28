@@ -248,6 +248,7 @@
     var(--floor-coating), var(--floor-pattern);
   background-repeat: no-repeat;
 }
+.cell.is-obstacle[data-scenery="seto"] { background-image: var(--floor-coating), var(--floor-pattern); }
 .obstacle-key { background: repeating-linear-gradient(135deg, var(--blocked-stripe) 0 4px, transparent 4px 8px), light-dark(#e5d3f4, #58435c); }
 .obstacle-key { width: 1.2rem; aspect-ratio: 1; border: 1px solid var(--line); border-radius: 3px; }
 .cell.has-cross .cell-object { opacity: .35; }

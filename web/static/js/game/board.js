@@ -176,6 +176,7 @@ export function mountBoard(level) {
     const tile = sceneryTiles.get(index);
     const terrain = sceneryAt(index);
     cell.title = terrain ? `${room.name} · ${terrain.name}` : room.name;
+    if (terrain?.id) cell.dataset.scenery = terrain.id;
     if (level.tiles[y][x] === "~") {
       appendBoundaryEdges(waterEdges, level.tiles, "~", x, y);
       const surface = document.createElement("span");

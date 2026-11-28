@@ -66,6 +66,9 @@
     "Patio": [
       {"id":"farol","name":"Farol","role":"obstacle","clueLabel":"un farol"},
       {"id":"fuente","name":"Fuente","role":"obstacle","size":[2,2],"clueLabel":"una fuente"},
+      {"id":"seto","name":"Seto","role":"obstacle","modular":true,"shape":["##"],"clueLabel":"un seto"},
+      {"id":"estatua-jardin","name":"Estatua de jardín","role":"obstacle","clueLabel":"una estatua"},
+      {"id":"jardinera-florida","name":"Jardinera florida","role":"obstacle","clueLabel":"una jardinera florida"},
       {"id":"arbusto","name":"Arbusto","role":"decor"}
     ],
     "Calle": [
