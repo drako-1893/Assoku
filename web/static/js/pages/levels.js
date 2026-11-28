@@ -105,11 +105,9 @@ async function loadCatalog() {
     for (const level of levels) {
       const card = levelTemplate.content.firstElementChild.cloneNode(true);
       card.dataset.levelId = level.id;
-      card.querySelector(".level-art").classList.add(level.theme);
+      card.dataset.difficulty = level.difficulty;
       card.querySelector("img").src = new URL(`../../resources/${level.cover}`, import.meta.url).href;
-      const difficulty = card.querySelector(".level-difficulty");
-      difficulty.textContent = difficulties[level.difficulty];
-      difficulty.classList.add(level.difficulty);
+      card.querySelector(".level-difficulty").textContent = difficulties[level.difficulty];
       const release = card.querySelector(".level-release");
       release.textContent = `v${level.release}`;
       release.title = `Publicado en la versión ${level.release}`;

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 72">
+  <defs>
+    <g id="mitad" stroke="#66525b" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="-16" y="-21" width="32" height="45" rx="6" fill="#b59d91" stroke-width="1.45"/>
+      <rect x="-16" y="-23" width="32" height="44" rx="6" fill="#e8d9c3" stroke-width="1.45"/>
+      <path d="M-12-18q0-2 2-2h21" fill="none" stroke="#fff0d8" stroke-width="1.05"/>
+      <path d="M-4-17h8v8c0 2 2 4.2 3.5 6.4q4 5.7 1.5 12.2-1 3.2-4.3 5.3h-9.4Q-8 13-9 9.6q-2.5-6.5 1.5-12.2C-6-4.8-4-7-4-9Z" fill="#87747b" stroke="#65515b" stroke-width="1.2"/>
+      <path d="M-2.4-16h4.8v7.2q0 3 3.5 7.1 3.3 4.5 1.2 10-1 2.8-3.1 4.3h-8q-2.1-1.5-3.1-4.3-2.1-5.5 1.2-10 3.5-4.1 3.5-7.1Z" fill="#ad9390" stroke="none"/>
+      <path d="M-5.5 7.3q1.5 2.8 4.8 3.7m-.9-20v-5" fill="none" stroke="#ceaf9e" stroke-width=".9"/>
+      <circle cx="-10.7" cy="-14.8" r="1.45" fill="#ab968d" stroke-width=".65"/>
+      <circle cx="10.7" cy="13.9" r="1.45" fill="#ab968d" stroke-width=".65"/>
+    </g>
+  </defs>
+  <ellipse cx="48" cy="59" rx="38" ry="8" fill="#5b4056" opacity=".21"/>
+  <use href="#mitad" transform="translate(25 33) rotate(-15)"/>
+  <use href="#mitad" transform="translate(72 32) rotate(17)"/>
+  <g stroke="#5b4656" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M30 57h36v3.2c0 4.1-8.1 7-18 7s-18-2.9-18-7Z" fill="#677483" stroke-width="1.45"/>
+    <ellipse cx="48" cy="57" rx="18" ry="7.2" fill="#9eb1b9" stroke-width="1.45"/>
+    <path d="M33.6 56.7c2-2 6.7-3.2 11.7-3.6m5.8 8.9q6.3-.5 10.6-2.4" fill="none" stroke="#ccd4ce" stroke-width=".9"/>
+    <path d="M42 26h12v7.9c0 3.6 2.2 5.4 4.3 8.1 2.2 2.9 2.8 5.5 2.1 8.6q-1.1 5.9-5.7 8.3c-3.8 1.1-9.6 1.1-13.4 0q-4.6-2.4-5.7-8.3c-.7-3.1-.1-5.7 2.1-8.6 2.1-2.7 4.3-4.5 4.3-8.1Z" fill="#ba6d59" stroke-width="1.5"/>
+    <path d="M43.8 31.3h8v3.6c0 3.1 2.5 5.8 4.3 8.2 2.2 3.1 2.4 6.4.4 9.7q-2.6 3.7-7.2 4.4 4.5-4.3 2.9-9.5-1-3.9-5.4-7.4-2.6-2.4-3-5.1Z" fill="#a45d54" stroke="none"/>
+    <path d="M39 47q9 4.6 18 0m-18.2 4q9.1 4.4 18.5 0m-14.5-19v3.2" fill="none" stroke="#eba987" stroke-width="1.05"/>
+    <ellipse cx="48" cy="26" rx="6.7" ry="2.6" fill="#e3a181" stroke-width="1.1"/>
+    <ellipse cx="48" cy="25.9" rx="4.4" ry="1.05" fill="#765359" stroke="none"/>
+  </g>
+</svg>
