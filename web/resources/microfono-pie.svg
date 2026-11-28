@@ -1,8 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <g stroke="#352b39" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M16 12v14m0-1-8 3m8-3 8 3m-8-3v5" fill="none" stroke="#52475e" stroke-width="2.2"/>
-    <path d="m15 12 5-7 3 3-5 7z" fill="#785e82"/>
-    <ellipse cx="22" cy="6" rx="4.7" ry="3.5" transform="rotate(35 22 6)" fill="#c0b1d3"/>
-    <path d="m20 4 4 3m-5 0 3 2" stroke="#61516e" stroke-width=".85"/>
+  <g stroke="#392f40" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="15.5" cy="27.2" rx="9.7" ry="2.7" fill="#392f40" opacity=".2" stroke="none"/>
+    <path d="M15.5 15v10m0-2.5-7.4 3.3m7.4-3.3 7.6 3.3m-7.6-3.3V28" fill="none" stroke-width="2.45"/>
+    <path d="M15.5 15v7.5m-7.4 3.3 7.4-3.3 7.6 3.3m-7.6-3.3V28" fill="none" stroke="#a79bb0" stroke-width="1.05"/>
+    <path d="M15.5 15.5v-3.6l4.3-2.9" fill="none" stroke="#695a76" stroke-width="1.8"/>
+    <path d="m13.1 13.6 6.7-7.4 3.4 3.4-8.1 6.3q-1 .6-1.9-.4t-.1-1.9Z" fill="#746782"/>
+    <path d="M19 9.5 17.8 8q-1.1-1.4.4-3.2l.8-.8q2-1.9 4.3.3 2.6 2.4.8 4.5l-.7.9q-1.7 1.6-3.2.7Z" fill="#b7aec5"/>
+    <path d="m20 4.8 3.5 3.3m-4.6-1.2 2.8 2.7" fill="none" stroke="#796c88" stroke-width=".65"/>
   </g>
 </svg>

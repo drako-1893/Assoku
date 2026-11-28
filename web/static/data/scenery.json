@@ -20,7 +20,7 @@
       {"id":"sillon","name":"Sillón azul","role":"support","tile":"T"},
       {"id":"basurero","name":"Papelera de oficina","role":"obstacle","clueLabel":"una papelera"},
       {"id":"maceta","name":"Planta de hojas largas","role":"obstacle","clueLabel":"una maceta con una planta de hojas largas"},
-      {"id":"maceta-helecho","family":"maceta","name":"Helecho en maceta","role":"obstacle","clueLabel":"un helecho en maceta"},
+      {"id":"maceta-helecho","family":"maceta","name":"Helecho en maceta","role":"obstacle","clueLabel":"un helecho en maceta","boardArtwork":"maceta-helecho-tablero.svg"},
       {"id":"maceta-suculenta","family":"maceta","name":"Suculenta en maceta","role":"obstacle","clueLabel":"una suculenta en maceta"}
     ],
     "Recepción": [

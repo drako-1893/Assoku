@@ -1,13 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-<ellipse cx="17" cy="24" rx="12.4" ry="6" fill="#4d3c48" opacity=".27"/>
-  <path d="M4.5 13.5h23v9.8c0 4.2-5.1 6.2-11.5 6.2s-11.5-2-11.5-6.2Z" fill="#a35561" stroke="#533941" stroke-width="1.35"/>
-  <path d="m6 18 4.8 8 4.9-7 5.4 6.9 4.7-8" fill="none" stroke="#efc78d" stroke-width="1.35" stroke-linejoin="round"/>
-  <ellipse cx="16" cy="13.2" rx="11.6" ry="9.6" fill="#c88672" stroke="#533941" stroke-width="1.35"/>
-  <ellipse cx="16" cy="13.2" rx="9.6" ry="7.7" fill="#f0dbab" stroke="#805650" stroke-width=".95"/>
-  <path d="M8.4 13.7q-.8-3.6 3.8-6" fill="none" stroke="#fff1ce" stroke-width="1.35" stroke-linecap="round"/>
-  <g stroke-linecap="round">
-    <path d="M7 4.5 20.5 16m5-12L13.5 16" stroke="#68474a" stroke-width="2.3"/>
-    <path d="M7 4.5 20.5 16m5-12L13.5 16" stroke="#c98f62" stroke-width="1.2"/>
-    <path d="m20.5 16 .8.6m-7.8-.6-.7.7" stroke="#85594e" stroke-width="2.5"/>
+  <ellipse cx="16.8" cy="25.8" rx="11.8" ry="3.3" fill="#4d3c48" opacity=".24"/>
+  <g transform="rotate(-18 16 16)" stroke="#4d343e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5.5 12.7h21v8.4c0 4.7-4.7 7.3-10.5 7.3S5.5 25.8 5.5 21.1Z" fill="#a95465"/>
+    <path d="M21.9 15.6 26 13.8v8.2q-.5 2.8-4.1 4.2Z" fill="#823e54" stroke="none"/>
+    <path d="M5.5 20.6c0 4.3 4.7 6.4 10.5 6.4s10.5-2.1 10.5-6.4v1c0 4.6-4.8 7-10.5 7s-10.5-2.4-10.5-7Z" fill="#c48765" stroke-width=".9"/>
+    <path d="m8.5 17.8.3 5.8m7.2-4.1v5.8m7.4-7.5-.3 5.8" fill="none" stroke="#513843" stroke-width="2.6"/>
+    <path d="m8.5 17.8.3 5.8m7.2-4.1v5.8m7.4-7.5-.3 5.8" fill="none" stroke="#eac58e" stroke-width="1.35"/>
+    <path d="M5.5 12c0-5.5 4.7-9 10.5-9S26.5 6.5 26.5 12v1.25c0 5-4.7 8.1-10.5 8.1s-10.5-3.1-10.5-8.1Z" fill="#b7755e"/>
+    <ellipse cx="16" cy="11.85" rx="10.5" ry="8.7" fill="#e7ba82"/>
+    <ellipse cx="16" cy="11.85" rx="8.6" ry="6.85" fill="#efe1bc" stroke="#9b6c55" stroke-width=".9"/>
+    <path d="M9.9 11.5q1.4-4 6-4.6" fill="none" stroke="#fff0cf" stroke-width="1.05"/>
+    <path d="m12.7 15.4 8-6.4" fill="none" stroke-width="2.75"/>
+    <path d="m12.7 15.4 8-6.4" fill="none" stroke="#a67552" stroke-width="1.45"/>
+    <circle cx="20.7" cy="9" r="2.15" fill="#70647b" stroke-width=".95"/>
+    <path d="m19.9 8.7.55-.4" stroke="#b9a9bd" stroke-width=".85"/>
   </g>
 </svg>

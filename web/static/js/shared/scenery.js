@@ -168,7 +168,7 @@ function sceneryTile(tile) {
     frame.append(surface);
   } else {
     const art = document.createElement("img");
-    art.src = resourceUrl(`${asset.id}.svg`);
+    art.src = resourceUrl(asset.boardArtwork ?? `${asset.id}.svg`);
     art.alt = "";
     art.style.width = `${width * 100}%`;
     art.style.height = `${height * 100}%`;
