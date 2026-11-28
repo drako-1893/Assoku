@@ -91,6 +91,37 @@
   box-shadow: 0 0 0 1px var(--accent);
 }
 
+.level-card[data-difficulty="very_easy"] {
+  --cover-light: light-dark(#effbfe, #4c8393);
+  --cover-shade: light-dark(#b3dce8, #243d50);
+  --difficulty-background: light-dark(#d4edf3, #233b40);
+  --difficulty-ink: light-dark(#275566, #bce9ee);
+}
+.level-card[data-difficulty="easy"] {
+  --cover-light: light-dark(#eef9e8, #618468);
+  --cover-shade: light-dark(#b0d8be, #293f35);
+  --difficulty-background: light-dark(#c9ebd8, #253d36);
+  --difficulty-ink: light-dark(#256049, #bde8ca);
+}
+.level-card[data-difficulty="medium"] {
+  --cover-light: light-dark(#fff5d7, #a87742);
+  --cover-shade: light-dark(#ebc783, #4c382b);
+  --difficulty-background: light-dark(#fae5b8, #493921);
+  --difficulty-ink: light-dark(#684a1e, #ffe0ac);
+}
+.level-card[data-difficulty="hard"] {
+  --cover-light: light-dark(#fcebf1, #a86578);
+  --cover-shade: light-dark(#e9b0c3, #4d2b3d);
+  --difficulty-background: light-dark(#f7d8e5, #4e2e40);
+  --difficulty-ink: light-dark(#843955, #ffc1d2);
+}
+.level-card[data-difficulty="expert"] {
+  --cover-light: light-dark(#f3ebfd, #7964a6);
+  --cover-shade: light-dark(#cbbbeb, #352b53);
+  --difficulty-background: light-dark(#e5d3f4, #38315f);
+  --difficulty-ink: light-dark(#694487, #e0d0ff);
+}
+
 .level-art {
   position: relative;
   display: grid;
@@ -99,16 +130,10 @@
   aspect-ratio: 1;
   overflow: hidden;
   border-radius: .45rem;
-  background: radial-gradient(ellipse at 50% 42%, var(--light), transparent 68%),
+  background: radial-gradient(ellipse at 50% 42%, var(--cover-light, var(--surface)), transparent 68%),
     repeating-linear-gradient(135deg, transparent 0 18px, light-dark(#fff5, #fff1) 18px 19px),
-    var(--shade);
+    var(--cover-shade, var(--surface));
 }
-
-.archive { --light: light-dark(#fff1d2, #89634d); --shade: light-dark(#e9c7a6, #3c2935); }
-.greenhouse { --light: light-dark(#eef6cc, #58745c); --shade: light-dark(#b5dbc3, #233c3a); }
-.museum { --light: light-dark(#eaf1ff, #647395); --shade: light-dark(#bcc9ef, #2e354f); }
-.arcade { --light: light-dark(#fbe2f5, #905788); --shade: light-dark(#d1b8ec, #40264c); }
-.repair { --light: light-dark(#ffe8cc, #a46049); --shade: light-dark(#edbcbb, #492d36); }
 
 .level-art img {
   width: 76%;
@@ -136,16 +161,11 @@
   padding: .22rem .48rem;
   border: 1px solid light-dark(#fff9, #fff3);
   border-radius: .3rem;
-  background: light-dark(#fffaf8, #211c2a);
-  color: light-dark(#352944, #fff0d8);
+  background: var(--difficulty-background, var(--surface));
+  color: var(--difficulty-ink, var(--ink));
   font-size: .74rem;
   font-weight: 700;
 }
-.level-difficulty.very_easy { background: light-dark(#d4edf3, #233b40); color: light-dark(#275566, #bce9ee); }
-.level-difficulty.easy { background: light-dark(#c9ebd8, #253d36); color: light-dark(#256049, #bde8ca); }
-.level-difficulty.medium { background: light-dark(#fae5b8, #493921); color: light-dark(#684a1e, #ffe0ac); }
-.level-difficulty.hard { background: light-dark(#f7d8e5, #4e2e40); color: light-dark(#843955, #ffc1d2); }
-.level-difficulty.expert { background: light-dark(#e5d3f4, #38315f); color: light-dark(#694487, #e0d0ff); }
 .level-name {
   margin: 0 .4rem;
   font: 600 clamp(1rem, 1.6vw, 1.24rem)/1.15 Georgia, serif;

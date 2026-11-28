@@ -8,7 +8,7 @@
   "description": "El taller de impresión estaba a punto de cerrar. Sobre la mesa del despacho quedó una postal sin sello. ¿Quién estaba con Vera cuando se apagaron las luces?",
   "difficulty": "very_easy",
   "size": 6,
-  "cover": "mesa.svg",
+  "cover": "postal-sin-sello.svg",
   "rooms": [
     {"id": "A", "name": "Taller", "color": "#927453", "floor": "madera"},
     {"id": "B", "name": "Muestras", "color": "#6c7799", "floor": "madera", "obstacle_asset": "perchero"},

@@ -1,10 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <g stroke="#392a3c" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
-    <ellipse cx="16" cy="25" rx="10" ry="2" fill="#392a3c" stroke="none" opacity=".24"/>
-    <ellipse cx="15" cy="14" rx="10.5" ry="10.5" fill="#a96e57"/>
-    <ellipse cx="15" cy="13" rx="9.3" ry="9.3" fill="#59404d"/>
-    <path d="M23 21c9-6 4-16-4-17-8-1-14 5-13 11 0 6 7 10 13 7 6-3 7-10 2-13-4-3-11-1-12 4s3 8 7 7 6-5 3-7c-2-2-6 0-4 2" fill="none" stroke="#668970" stroke-width="2.4"/>
-    <path d="M22 21q1 5 5 4" fill="none" stroke="#668970" stroke-width="2.5"/>
-    <path d="M24 24l3-2 3 3-3 3z" fill="#aca2b4" stroke-width=".85"/>
+  <defs>
+    <path id="manguera" d="M14.1 15.3c-.1 1.3 2.6 1.9 4 1 2.1-1.6-.3-4.1-4.4-3.8-4.2.3-5.6 2.6-4.5 4.8 1.4 3 6.8 3.8 10.4 2.2 3.5-1.5 3.6-5.3.7-7.8C17.7 9.5 12 9.3 8.7 11.2c-4.2 2.4-4.7 6.1-1.8 9.3 3.7 4 11.9 4 16.4 1.8 2.9-1.4 4.3-3.9 3.8-6.1" fill="none"/>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="14.8" cy="23.5" rx="11.6" ry="3.5" fill="#392a3c" opacity=".23"/>
+    <use href="#manguera" stroke="#354438" stroke-width="3.4"/>
+    <use href="#manguera" stroke="#7c9c65" stroke-width="2.1"/>
+    <path d="M7 16.5q0-2.9 3.9-4.8m4.8-.7q3.2.2 5.3 2.4M9.6 21.4q3.7 2 8.7 1.2" fill="none" stroke="#a8bd84" stroke-width=".75"/>
+    <path d="m25.3 16.6-.8-3.9 3.3-.5 1 3.8q-1.2 1.2-3.5.6Z" fill="#d3a774" stroke="#5d4842" stroke-width=".9"/>
+    <path d="m24.5 13-1.5-2.8 2.3-1.6 3.2 1.8-.6 2.1Z" fill="#688e92" stroke="#394853" stroke-width=".95"/>
+    <path d="m24 9.3-1.3-1.6 2.5-1.3 1 2.1Z" fill="#e2b078" stroke="#5d4842" stroke-width=".85"/>
+    <path d="M22.1 5.5l-.7-1.6m3.5.9.2-1.3" fill="none" stroke="#5b9aa6" stroke-width="1.15"/>
   </g>
 </svg>
