@@ -40,13 +40,25 @@
       "name": "Pasillo",
       "floor": "piedra",
       "color": "#96797f"
+    },
+    {
+      "id": "F",
+      "name": "Cielo oeste",
+      "floor": "cielo",
+      "color": "#7496b8"
+    },
+    {
+      "id": "H",
+      "name": "Cielo este",
+      "floor": "cielo",
+      "color": "#7496b8"
     }
   ],
   "room_map": [
-    "BBBAAAAAACCC",
-    "BBBAAAAAACCC",
-    "BBBAAAAAACCC",
-    "BBBBBEECCCCC",
+    "FFFFAAAAHHHH",
+    "FFFAAAAAAHHH",
+    "FFAAAAAAACHH",
+    "FBBBBEECCCCH",
     "DDDDDEEDDDDD",
     "DDDDDEEDDDDD",
     "DDDDDEEDDDDD",
@@ -57,10 +69,10 @@
     "DDDDDDDDDDDD"
   ],
   "tiles": [
-    "##...##..#..",
-    "....S..S....",
-    "###.......#.",
-    ".........#..",
+    "####....####",
+    "###.S##S.###",
+    "##........##",
+    "##.##....###",
     ".SSSS..SSSS.",
     ".SSSS..SSSS.",
     "............",
@@ -72,9 +84,14 @@
   ],
   "scenery": [
     {
+      "asset": "frente-avion",
+      "column": 5,
+      "row": 1
+    },
+    {
       "asset": "panel-cabina",
       "column": 6,
-      "row": 1
+      "row": 2
     },
     {
       "asset": "asiento-avion",
@@ -88,23 +105,8 @@
     },
     {
       "asset": "mostrador",
-      "column": 1,
-      "row": 1
-    },
-    {
-      "asset": "mostrador",
-      "column": 1,
-      "row": 3
-    },
-    {
-      "asset": "maleta-embarque",
-      "column": 10,
-      "row": 1
-    },
-    {
-      "asset": "maleta-embarque",
-      "column": 11,
-      "row": 3
+      "column": 4,
+      "row": 4
     },
     {
       "asset": "maleta-embarque",
@@ -112,9 +114,14 @@
       "row": 4
     },
     {
+      "asset": "maleta-embarque",
+      "column": 11,
+      "row": 4
+    },
+    {
       "asset": "carrito-avion",
-      "column": 3,
-      "row": 3
+      "column": 2,
+      "row": 4
     },
     {
       "asset": "carrito-avion",
@@ -345,9 +352,9 @@
       "kind": "door"
     },
     {
-      "row": 4,
-      "column": 5,
-      "side": "east",
+      "row": 3,
+      "column": 3,
+      "side": "south",
       "kind": "opening"
     },
     {
@@ -383,6 +390,11 @@
           "kind": "on",
           "object": "S",
           "asset": "asiento-avion"
+        },
+        {
+          "kind": "column_distance",
+          "person": "K",
+          "distance": 3
         }
       ]
     },
@@ -405,10 +417,6 @@
         {
           "kind": "north",
           "person": "C"
-        },
-        {
-          "kind": "west",
-          "person": "K"
         }
       ]
     },
@@ -429,9 +437,8 @@
           "asset": "carrito-avion"
         },
         {
-          "kind": "column_distance",
-          "person": "G",
-          "distance": 2
+          "kind": "east",
+          "person": "E"
         }
       ]
     },
@@ -635,12 +642,12 @@
     "D": 48,
     "E": 61,
     "F": 77,
-    "G": 88,
+    "G": 87,
     "H": 104,
     "I": 114,
     "J": 131,
     "K": 142,
-    "L": 3
+    "L": 4
   },
   "rules": []
 }

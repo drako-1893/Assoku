@@ -251,6 +251,10 @@
 .obstacle-key { background: repeating-linear-gradient(135deg, var(--blocked-stripe) 0 4px, transparent 4px 8px), light-dark(#e5d3f4, #58435c); }
 .obstacle-key { width: 1.2rem; aspect-ratio: 1; border: 1px solid var(--line); border-radius: 3px; }
 .cell.has-cross .cell-object { opacity: .35; }
+.cell.is-obstacle[data-floor="cielo"] {
+  border-color: transparent;
+  background-image: var(--floor-coating), var(--floor-pattern);
+}
 .water-surface {
   position: absolute;
   inset: 0;
