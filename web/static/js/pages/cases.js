@@ -7,7 +7,34 @@ import { drawShipPlan } from "./ship-plan.js";
 const packages = document.querySelector("#case-packages");
 const template = document.querySelector("#case-package-template");
 const status = document.querySelector("#cases-status");
+const introDialog = document.querySelector("#cases-intro-dialog");
 let loadVersion = 0;
+
+function showCasesIntro() {
+  if (!introDialog) return;
+  const openDialog = document.querySelector("dialog[open]");
+  if (openDialog) {
+    if (openDialog !== introDialog) {
+      openDialog.addEventListener("close", showCasesIntro, { once: true });
+    }
+    return;
+  }
+
+  const player = gameProgress.username ? `account:${gameProgress.username}` : "guest";
+  const key = `archivo-nocturno:cases-intro:${player}`;
+  try {
+    if (localStorage.getItem(key) === "1") return;
+  } catch {
+    // The intro is still available when browser storage is disabled.
+  }
+
+  introDialog.showModal();
+  try {
+    localStorage.setItem(key, "1");
+  } catch {
+    // The player can dismiss the intro even when the preference cannot be saved.
+  }
+}
 
 function sceneMap(scene, number, state) {
   const link = document.createElement("a");
@@ -186,10 +213,14 @@ async function loadCases() {
   }
 }
 
-mountSession();
+const welcomeFinished = mountSession();
 await gameProgress.ready;
-document.addEventListener("gameprogress", loadCases);
+document.addEventListener("gameprogress", () => {
+  void loadCases();
+  void welcomeFinished.then(showCasesIntro);
+});
 await loadCases();
+void welcomeFinished.then(showCasesIntro);
 if (location.hash) {
   void pageLoadingFinished.then(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
 }

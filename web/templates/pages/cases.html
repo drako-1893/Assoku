@@ -37,4 +37,52 @@
     </article>
   </template>
 </main>
+<dialog id="cases-intro-dialog" class="session-dialog cases-intro-dialog" aria-labelledby="cases-intro-title" aria-describedby="cases-intro-description">
+  <p class="cases-intro-kicker">Investigaciones por escenas</p>
+  <h2 id="cases-intro-title">¿Qué son los casos?</h2>
+  <p id="cases-intro-description">Un caso conecta varios tableros de un mismo escenario. Cada escena resuelta recupera una prueba, desbloquea la siguiente zona del plano y te acerca al culpable.</p>
+  <figure class="cases-intro-demo" aria-hidden="true">
+    <div class="cases-intro-flow">
+      <div class="cases-intro-scene cases-intro-scene-active">
+        <div class="cases-intro-board">
+          <span class="cases-intro-tile">A</span>
+          <span class="cases-intro-tile"></span>
+          <span class="cases-intro-tile"></span>
+          <span class="cases-intro-tile cases-intro-clue-cell">
+            <span class="cases-intro-clue-token">?</span>
+          </span>
+        </div>
+        <span class="cases-intro-badge"><span class="scene-index">1</span> Pista</span>
+      </div>
+      <span class="cases-intro-arrow">→</span>
+      <div class="cases-intro-scene cases-intro-scene-unlock">
+        <div class="cases-intro-board">
+          <span class="cases-intro-tile"></span>
+          <span class="cases-intro-tile">B</span>
+          <span class="cases-intro-tile">C</span>
+          <span class="cases-intro-tile"></span>
+          <span class="cases-intro-hatch">
+            <span class="scene-lock"></span>
+          </span>
+        </div>
+        <span class="cases-intro-badge"><span class="scene-index">2</span> Escena</span>
+      </div>
+      <span class="cases-intro-arrow">→</span>
+      <div class="cases-intro-scene cases-intro-scene-final">
+        <div class="cases-intro-board cases-intro-culprit-board">
+          <span class="cases-intro-culprit-mark">!</span>
+        </div>
+        <span class="cases-intro-badge"><span class="scene-index">6</span> Culpable</span>
+      </div>
+    </div>
+  </figure>
+  <ol class="cases-intro-steps">
+    <li><strong>Explora en orden:</strong> empiezas en la primera escena mientras el resto del plano permanece cerrado con candado.</li>
+    <li><strong>Coloca la Pista (<code>?</code>):</strong> tras ubicar a todas las personas, sitúa la ficha <code>?</code> en el único cruce libre para revelar el hallazgo.</li>
+    <li><strong>Cierra el caso:</strong> reúne las pruebas de cada zona hasta descubrir al asesino en la escena final.</li>
+  </ol>
+  <form method="dialog" class="session-actions">
+    <button type="submit" class="session-primary" autofocus>Entendido</button>
+  </form>
+</dialog>
 $session_dialogs
