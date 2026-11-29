@@ -126,7 +126,7 @@ export function startGame(level, loadWalkthrough) {
     roster.setAttribute("aria-label", "Selecciona una ficha");
     count.parentElement.setAttribute("aria-label", "Fichas colocadas");
     count.nextElementSibling.textContent = "Fichas colocadas";
-    helpSteps[0].querySelector("h3").textContent = "Ubica a las siete personas. La Pista ocupa el último hueco.";
+    helpSteps[0].querySelector("h3").textContent = "Ubica a las siete personas. Luego selecciona Pista y pulsa la casilla libre.";
   }
   let state;
   let selected = firstPerson;
@@ -180,24 +180,6 @@ export function startGame(level, loadWalkthrough) {
     return isPlayableCell(index) && level.tiles[rowOf(index)][columnOf(index)] !== "~" ? index : null;
   }
 
-  function reconcileEvidence() {
-    if (evidencePiece && state.positions.has(evidencePiece.initial)
-        && state.positions.get(evidencePiece.initial) !== lastEvidenceCell()) {
-      state.positions.delete(evidencePiece.initial);
-      refreshHiddenCrosses();
-    }
-  }
-
-  function placeEvidence() {
-    const index = lastEvidenceCell();
-    if (index === null || state.positions.has(evidencePiece.initial)) return;
-    saveChange(() => {
-      state.positions.set(evidencePiece.initial, index);
-      state.crosses.delete(index);
-      refreshHiddenCrosses();
-    }, `Pista colocada en ${columnLabel(columnOf(index))}${rowOf(index) + 1}. Comprueba para revelar el hallazgo.`);
-  }
-
   function restoreDraft() {
     emptyDraft();
     const saved = readDraft(draftKey(draftProfile, level.id));
@@ -215,16 +197,15 @@ export function startGame(level, loadWalkthrough) {
       if (!Array.isArray(pair)) continue;
       const [index, initials] = pair;
       if (!isPlayableCell(index)) continue;
-      const marks = entries(initials).filter(initial => peopleByInitial.has(initial));
+      const marks = entries(initials).filter(initial => peopleByInitial.has(initial) && initial !== evidencePiece?.initial);
       if (marks.length) state.notes.set(index, new Set(marks));
     }
     state.crosses = new Set(entries(saved.crosses).filter(index => isPlayableCell(index) && !occupantAt(index)));
     state.hiddenCrosses = new Set(entries(saved.hiddenCrosses).filter(index =>
       isPlayableCell(index) && !occupantAt(index) && isLocked(index),
     ));
-    reconcileEvidence();
     state.verified = saved.verified === true && state.positions.size === participants.length;
-    if (peopleByInitial.has(saved.selected) && saved.selected !== evidencePiece?.initial) selected = saved.selected;
+    if (peopleByInitial.has(saved.selected)) selected = saved.selected;
     if (["person", "cross", "erase"].includes(saved.mode)) mode = saved.mode;
     return Boolean(state.positions.size || state.notes.size || state.crosses.size);
   }
@@ -423,9 +404,6 @@ export function startGame(level, loadWalkthrough) {
       if (misplaced.length) {
         setResultTone("retry", "!");
         resultTitle.textContent = "Revisa las posiciones";
-        resultMessage.textContent = misplaced.length === 1
-          ? "Hay una persona mal ubicada."
-          : "Hay " + misplaced.length + " personas mal ubicadas.";
         for (const person of participants.filter(person => misplaced.includes(person.initial))) {
           const item = document.createElement("li");
           const initial = document.createElement("span");
@@ -437,7 +415,7 @@ export function startGame(level, loadWalkthrough) {
           resultList.append(item);
         }
         const correct = participants.length - misplaced.length;
-        resultScoreLabel.textContent = `${correct} de ${participants.length} ubicaciones correctas`;
+        resultScoreLabel.textContent = `${correct}/${participants.length} fichas correctas`;
         resultMeter.max = participants.length;
         resultMeter.value = correct;
         resultScore.hidden = false;
@@ -449,9 +427,7 @@ export function startGame(level, loadWalkthrough) {
       resultTitle.textContent = lead ? "Pista recuperada" : "Caso resuelto";
       const victim = participants.find(person => !person.clues && !person.is_evidence);
       const culpritPerson = peopleByInitial.get(culprit);
-      const message = lead ?? (victim ? `${culpritPerson.name} estaba a solas con ${victim.name}.`
-        : `${culpritPerson.name} es el asesino.`);
-      resultMessage.textContent = evidence ? "" : message;
+      resultMessage.textContent = evidence ? "" : lead ?? (victim ? "Compartían la sala a solas." : "");
       if (evidence) {
         evidenceArt.src = new URL(`../../evidence/${evidence.format}.svg`, import.meta.url);
         resultEvidence.querySelector("#check-evidence-title").textContent = evidence.title;
@@ -484,7 +460,7 @@ export function startGame(level, loadWalkthrough) {
       solved = true;
       saveDraft();
       render();
-      announce(`${resultTitle.textContent}. ${message}`, "solved");
+      announce(lead ? "Escena resuelta." : "Caso resuelto.", "solved");
       if (nextLevel && !caseSequence) {
         resultNext.href = `/level/${nextLevel.order}/`;
         resultNext.hidden = false;
@@ -523,7 +499,6 @@ export function startGame(level, loadWalkthrough) {
       });
     }
     update();
-    reconcileEvidence();
     saveDraft();
     render({ animate: true });
     announce(message);
@@ -613,9 +588,16 @@ export function startGame(level, loadWalkthrough) {
     }
 
     const person = peopleByInitial.get(selected);
-    if (held) {
+    if (person.is_evidence) {
+      if (held || state.positions.has(selected) || lastEvidenceCell() === null) return;
+      if (level.tiles[rowOf(index)][columnOf(index)] === "~") {
+        announce("Elige una casilla transitable para colocar la Pista.");
+        return;
+      }
+    }
+    if (held || person.is_evidence) {
       if (occupant === selected) return;
-      if (occupant && occupant !== evidencePiece?.initial) {
+      if (occupant) {
         announce("La casilla está ocupada.");
         return;
       }
@@ -623,7 +605,8 @@ export function startGame(level, loadWalkthrough) {
         state.positions.set(selected, index);
         state.crosses.delete(index);
         refreshHiddenCrosses();
-      }, `${person.name} se ubicó en ${columnLabel(columnOf(index))}${rowOf(index) + 1}.`);
+      }, person.is_evidence ? "Pista colocada. Comprueba el tablero para revelar el hallazgo."
+        : `${person.name} se ubicó en ${columnLabel(columnOf(index))}${rowOf(index) + 1}.`);
       shakePlacementConflict(index);
       return;
     }
@@ -648,7 +631,9 @@ export function startGame(level, loadWalkthrough) {
     selected = initial;
     saveDraft();
     render();
-    if (mode === "person") announce(`${peopleByInitial.get(initial).name} es la ficha activa.`);
+    if (mode === "person") announce(initial === evidencePiece?.initial
+      ? "Pulsa una casilla del tablero para colocar la Pista."
+      : "");
     if (mode === "cross") announce("Marca X activa. Pulsa una casilla o arrastra para marcar varias.");
     if (mode === "erase") announce("Borrar activo. Pulsa una casilla o arrastra para borrar varias.");
   }
@@ -674,7 +659,7 @@ export function startGame(level, loadWalkthrough) {
         const instruction = button.querySelector(".clue");
         if (solved) instruction.textContent = "Consulta la evidencia con Ver hallazgo.";
         else if (placed) instruction.textContent = "Comprueba el tablero para revelar el hallazgo.";
-        else if (clueCell !== null) instruction.textContent = "Pulsa para colocarla en el último hueco.";
+        else if (clueCell !== null) instruction.textContent = "Selecciona la Pista y pulsa una casilla del tablero.";
         else if (state.positions.size === size - 1) instruction.textContent = "Revisa las posiciones para dejar una casilla libre válida.";
         else instruction.textContent = "Ubica a las siete personas para colocar la Pista.";
       }
@@ -947,7 +932,7 @@ export function startGame(level, loadWalkthrough) {
   function startStroke(index, secondary) {
     const crosses = secondary || mode === "cross";
     const erasing = !secondary && mode === "erase";
-    if (!crosses && !erasing && state.positions.has(selected)) return;
+    if (!crosses && !erasing && (state.positions.has(selected) || selected === evidencePiece?.initial)) return;
 
     const initial = selected;
     const visited = new Set();
@@ -996,7 +981,7 @@ export function startGame(level, loadWalkthrough) {
     bindPress(cell, held => act(index, held), {
       focus: () => focusCell(index),
       holdTime: placementHoldTime,
-      canHold: () => mode === "person" && sceneryAt(index)?.role !== "obstacle",
+      canHold: () => mode === "person" && selected !== evidencePiece?.initial && sceneryAt(index)?.role !== "obstacle",
       startDrag: secondary => startStroke(index, secondary),
       secondaryAction: () => {
         const occupant = occupantAt(index);
@@ -1064,6 +1049,9 @@ export function startGame(level, loadWalkthrough) {
       clue.className = "clue";
       if (data) {
         const parts = clueParts(data, rooms, peopleByInitial, level.room_types);
+        parts[0] = parts[0].replace(/^Estaba (?:en la (?=sala|$))?/, "");
+        const firstPart = parts.findIndex(Boolean);
+        parts[firstPart] = parts[firstPart][0].toUpperCase() + parts[firstPart].slice(1);
         const { color } = highlights.get(clueReferenceKey(data));
         for (const [index, part] of parts.entries()) {
           if (index % 2 === 0) {
@@ -1082,12 +1070,12 @@ export function startGame(level, loadWalkthrough) {
       } else {
         clue.textContent = person.is_evidence
           ? "Colócala en el último hueco después de ubicar a las siete personas."
-          : "Estaba a solas con el asesino";
+          : "A solas con el asesino";
       }
       clues.append(clue);
     }
     personButtons.set(person.initial, { button, indicator: button.querySelector(".placed-indicator"), highlights });
-    button.addEventListener("click", person.is_evidence ? placeEvidence : () => selectMode("person", person.initial));
+    button.addEventListener("click", () => selectMode("person", person.initial));
     roster.append(button);
   }
 

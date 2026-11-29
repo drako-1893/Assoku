@@ -1,0 +1,315 @@
+{
+  "version": 2,
+  "type": "caso",
+  "release": "1.4.0",
+  "id": "cobre-pupitre-del-maquinista",
+  "order": 60,
+  "title": "Pupitre del maquinista",
+  "description": "12:09 · Vuelve al minuto del golpe. Reconstruye los puestos de la tripulación para saber quién podía bajar por el estribo y llegar a la puerta de carga sin cruzar el salón.",
+  "difficulty": "easy",
+  "theme": "train",
+  "size": 8,
+  "cover": "cobre-freno.svg",
+  "rooms": [
+    {
+      "id": "A",
+      "name": "Puesto de mando",
+      "floor": "hierro-remachado",
+      "color": "#838679"
+    },
+    {
+      "id": "B",
+      "name": "Mesa de guardia",
+      "floor": "hierro-remachado",
+      "color": "#ae8058"
+    },
+    {
+      "id": "C",
+      "name": "Estribo hacia la bodega",
+      "floor": "tablon-ferroviario",
+      "color": "#6c786f"
+    }
+  ],
+  "room_map": [
+    "AAAABBB-",
+    "AAAABBBB",
+    "AAAABBBB",
+    "AAAABBBB",
+    "AAAABBBB",
+    "AAAABBBB",
+    "AAAACCCC",
+    "AAAACCC-"
+  ],
+  "tiles": [
+    "..#....-",
+    "..BB....",
+    "#..#SS..",
+    "........",
+    "....#...",
+    "......B.",
+    "......#.",
+    "...#..#-"
+  ],
+  "scenery": [
+    {
+      "asset": "cobre-freno",
+      "row": 3,
+      "column": 4
+    },
+    {
+      "asset": "cobre-escritorio",
+      "row": 1,
+      "column": 3
+    },
+    {
+      "asset": "cobre-banco",
+      "row": 2,
+      "column": 3
+    },
+    {
+      "asset": "cobre-banco",
+      "row": 2,
+      "column": 4
+    },
+    {
+      "asset": "cobre-ventanilla",
+      "row": 5,
+      "column": 5
+    },
+    {
+      "asset": "cobre-estribo",
+      "row": 7,
+      "column": 7
+    },
+    {
+      "asset": "cobre-taburete",
+      "row": 3,
+      "column": 5
+    },
+    {
+      "asset": "cobre-taburete",
+      "row": 3,
+      "column": 6
+    },
+    {
+      "asset": "cobre-banco",
+      "row": 6,
+      "column": 7
+    },
+    {
+      "asset": "cobre-escritorio",
+      "row": 8,
+      "column": 7
+    },
+    {
+      "asset": "cobre-carbon",
+      "row": 8,
+      "column": 4
+    },
+    {
+      "asset": "cobre-fogon",
+      "row": 3,
+      "column": 1
+    }
+  ],
+  "architecture": [
+    {
+      "row": 4,
+      "column": 4,
+      "side": "east",
+      "kind": "opening"
+    },
+    {
+      "row": 6,
+      "column": 6,
+      "side": "south",
+      "kind": "railing"
+    }
+  ],
+  "case_resolution": {
+    "kind": "culprit",
+    "person": "E",
+    "evidence": {
+      "title": "Libro de guardia del Cobre",
+      "format": "train-ledger",
+      "deduction": "La credencial 27 vincula a Elías Vega con la palanca y la orden falsa. Fue el único en el estribo de la bodega al sonar el golpe. La maniobra para la que retiró la palanca nunca se hizo. La bolsa C-17 estaba en su cofre."
+    }
+  },
+  "rules": [],
+  "participants": [
+    {
+      "name": "Simón Arias",
+      "initial": "S",
+      "sex": "male",
+      "color": "#e9b38b",
+      "outfit": "cobre-chaleco",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 4
+        },
+        {
+          "kind": "room",
+          "room": "A"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "cobre-freno"
+        }
+      ]
+    },
+    {
+      "name": "Belén Prado",
+      "initial": "B",
+      "sex": "female",
+      "color": "#b5d7cb",
+      "outfit": "cobre-panuelo",
+      "helmet": "cobre-sombrero",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 1
+        },
+        {
+          "kind": "room",
+          "room": "A"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "cobre-escritorio"
+        }
+      ]
+    },
+    {
+      "name": "Celia Paz",
+      "initial": "C",
+      "sex": "female",
+      "color": "#efc978",
+      "outfit": "cobre-chaleco",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 2
+        },
+        {
+          "kind": "room",
+          "room": "A"
+        },
+        {
+          "kind": "on",
+          "object": "B",
+          "asset": "cobre-banco"
+        }
+      ]
+    },
+    {
+      "name": "Mara León",
+      "initial": "M",
+      "sex": "female",
+      "color": "#b9b3dd",
+      "outfit": "cobre-chaleco",
+      "helmet": "cobre-sombrero",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 5
+        },
+        {
+          "kind": "room",
+          "room": "B"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "cobre-ventanilla"
+        }
+      ]
+    },
+    {
+      "name": "Elías Vega",
+      "initial": "E",
+      "sex": "male",
+      "color": "#e4a3a4",
+      "outfit": "cobre-panuelo",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 7
+        },
+        {
+          "kind": "room",
+          "room": "C"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "cobre-estribo"
+        }
+      ]
+    },
+    {
+      "name": "Fermín Roca",
+      "initial": "F",
+      "sex": "male",
+      "color": "#94c3d4",
+      "outfit": "cobre-chaleco",
+      "helmet": "cobre-sombrero",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 3
+        },
+        {
+          "kind": "room",
+          "room": "B"
+        },
+        {
+          "kind": "on",
+          "object": "S",
+          "asset": "cobre-taburete"
+        }
+      ]
+    },
+    {
+      "name": "Gema Aro",
+      "initial": "G",
+      "sex": "female",
+      "color": "#a9cb8d",
+      "outfit": "cobre-chaleco",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 6
+        },
+        {
+          "kind": "room",
+          "room": "B"
+        },
+        {
+          "kind": "column_distance",
+          "person": "E",
+          "distance": 1
+        }
+      ]
+    },
+    {
+      "name": "Pista",
+      "initial": "Z",
+      "color": "#e6b76d",
+      "clues": null,
+      "is_evidence": true
+    }
+  ],
+  "solution": {
+    "S": 27,
+    "B": 1,
+    "C": 10,
+    "M": 37,
+    "E": 55,
+    "F": 20,
+    "G": 46,
+    "Z": 56
+  }
+}

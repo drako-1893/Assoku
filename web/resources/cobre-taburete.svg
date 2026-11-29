@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Taburete de roble</title>
+  <ellipse cx="16" cy="26" rx="11.5" ry="2" fill="#392a3c" opacity=".24"/>
+  <g stroke="#392a3c" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 15h3l-2 12H7zm11 0h3l2 12h-3z" fill="#a96e57"/>
+    <path d="M11 23h10" fill="none"/>
+    <ellipse cx="16" cy="13" rx="9" ry="7" fill="#aa7459"/>
+    <ellipse cx="16" cy="11" rx="9" ry="6.5" fill="#e5b890"/>
+    <path d="M10 10q6-3 12 0m-9 3h6" fill="none" stroke="#bd875f" stroke-width=".85"/>
+  </g>
+</svg>

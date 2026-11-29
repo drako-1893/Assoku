@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140">
+  <title>Camisa de trabajo con pañuelo</title>
+  <g stroke="#30232d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M45 103Q60 114 75 103l18 5q16 7 18 24H9q2-17 18-24Z" fill="#698a96"/>
+    <path d="M32 118v14m56-14v14m-46-12h10v7H42z" fill="none" stroke="#435b71" stroke-width="1.45"/>
+    <path d="m73 105 13 7-7 5-9-5" fill="#a75261" stroke-width="1.5"/>
+    <path d="M44 104q15 9 32 0l2 5-18 18-18-18Z" fill="#bc6a68" stroke-width="2"/>
+    <path d="m51 112 9 9 11-11" fill="none" stroke="#f1b694" stroke-width="1.5"/>
+  </g>
+</svg>

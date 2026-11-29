@@ -1,5 +1,24 @@
 {
   "assetRooms": {
+    "Ferrocarril del Viejo Oeste": [
+      {"id":"cobre-caja","name":"Caja de caudales","role":"obstacle","clueLabel":"una caja de caudales"},
+      {"id":"cobre-cajon-carga","name":"Cajón de carga","role":"obstacle","clueLabel":"un cajón de carga"},
+      {"id":"cobre-sacos","name":"Sacos de mercancía","role":"obstacle","clueLabel":"unos sacos de mercancía"},
+      {"id":"cobre-carretilla","name":"Carretilla de carga","role":"obstacle","clueLabel":"una carretilla de carga"},
+      {"id":"cobre-bascula","name":"Báscula de carga","role":"obstacle","clueLabel":"una báscula de carga"},
+      {"id":"cobre-gato","name":"Gato de carga","role":"obstacle","clueLabel":"un gato de carga"},
+      {"id":"cobre-ventanilla","name":"Ventanilla de recibos","role":"obstacle","clueLabel":"una ventanilla de recibos"},
+      {"id":"cobre-escritorio","name":"Escritorio ferroviario","role":"obstacle","clueLabel":"un escritorio ferroviario"},
+      {"id":"cobre-portaequipajes","name":"Portaequipajes de latón","role":"obstacle","clueLabel":"un portaequipajes"},
+      {"id":"cobre-estufa","name":"Estufa de hierro","role":"obstacle","clueLabel":"una estufa de hierro"},
+      {"id":"cobre-perchero","name":"Perchero del compartimento","role":"obstacle","clueLabel":"un perchero"},
+      {"id":"cobre-fogon","name":"Boca del fogón","role":"obstacle","clueLabel":"la boca del fogón"},
+      {"id":"cobre-carbon","name":"Tolva de carbón","role":"obstacle","clueLabel":"una tolva de carbón"},
+      {"id":"cobre-freno","name":"Mando del freno","role":"obstacle","clueLabel":"un mando del freno"},
+      {"id":"cobre-estribo","name":"Estribo de servicio","role":"obstacle","clueLabel":"un estribo de servicio"},
+      {"id":"cobre-banco","name":"Banco de cuero","role":"support","tile":"B","clueLabel":"un banco de cuero"},
+      {"id":"cobre-taburete","name":"Taburete de roble","role":"support","tile":"S","clueLabel":"un taburete de roble"}
+    ],
     "Exploración y viajes": [
       {"id":"panel-espacial","name":"Panel de control","role":"obstacle","size":[2,1],"clueLabel":"un panel de control"},
       {"id":"capsula-espacial","name":"Cápsula","role":"obstacle","size":[2,2],"clueLabel":"una cápsula"},
@@ -164,6 +183,8 @@
     ]
   },
   "floorTextures": [
+    {"id":"tablon-ferroviario","name":"Tablón ferroviario","color":"#b78353"},
+    {"id":"hierro-remachado","name":"Hierro remachado","color":"#757770"},
     {"id":"arena","name":"Arena","color":"#b99669"},
     {"id":"piedra","name":"Piedra","color":"#727482"},
     {"id":"cesped","name":"Césped","color":"#537362"},

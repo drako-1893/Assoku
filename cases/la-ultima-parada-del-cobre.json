@@ -1,0 +1,24 @@
+{
+  "id": "la-ultima-parada-del-cobre",
+  "title": "La última parada del Cobre",
+  "description": "El Cobre sigue detenido en el apeadero. El jefe de estación aparece muerto junto a una caja volcada. Reconstruye la parada desde la bodega hasta la locomotora para averiguar qué ocurrió.",
+  "map_shape": "train",
+  "layout": [
+    [
+      "cobre-bodega",
+      "cobre-oficina-de-carga",
+      "cobre-salon-de-pasajeros",
+      "cobre-compartimento-reservado",
+      "cobre-fogon",
+      "cobre-pupitre-del-maquinista"
+    ]
+  ],
+  "sequence": [
+    "cobre-bodega",
+    "cobre-oficina-de-carga",
+    "cobre-salon-de-pasajeros",
+    "cobre-compartimento-reservado",
+    "cobre-fogon",
+    "cobre-pupitre-del-maquinista"
+  ]
+}

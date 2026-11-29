@@ -1,0 +1,315 @@
+{
+  "version": 2,
+  "type": "caso",
+  "release": "1.4.0",
+  "id": "cobre-fogon",
+  "order": 59,
+  "title": "Fogón",
+  "description": "12:17 · Alguien anunció la salida pese a que ya habían encontrado el cuerpo. Sitúa a la tripulación cuando llegó el aviso y distingue a quien recibió el papel de quienes solo oyeron el anuncio.",
+  "difficulty": "easy",
+  "theme": "train",
+  "size": 8,
+  "cover": "cobre-fogon.svg",
+  "rooms": [
+    {
+      "id": "A",
+      "name": "Puesto del fogonero",
+      "floor": "hierro-remachado",
+      "color": "#838679"
+    },
+    {
+      "id": "B",
+      "name": "Paso de maniobras",
+      "floor": "hierro-remachado",
+      "color": "#ae8058"
+    },
+    {
+      "id": "C",
+      "name": "Carbonera",
+      "floor": "hierro-remachado",
+      "color": "#6c786f"
+    }
+  ],
+  "room_map": [
+    "-AAABBBB",
+    "AAAABBBB",
+    "AAAABBBB",
+    "AAAABBBB",
+    "AAAACCCC",
+    "AAAACCCC",
+    "AAAACCCC",
+    "AAAACCC-"
+  ],
+  "tiles": [
+    "-.......",
+    "#.....##",
+    "......SS",
+    "SS......",
+    "......#.",
+    ".#......",
+    "##..B...",
+    ".......-"
+  ],
+  "scenery": [
+    {
+      "asset": "cobre-fogon",
+      "row": 7,
+      "column": 1
+    },
+    {
+      "asset": "cobre-carbon",
+      "row": 6,
+      "column": 2
+    },
+    {
+      "asset": "cobre-taburete",
+      "row": 4,
+      "column": 2
+    },
+    {
+      "asset": "cobre-taburete",
+      "row": 4,
+      "column": 1
+    },
+    {
+      "asset": "cobre-freno",
+      "row": 2,
+      "column": 8
+    },
+    {
+      "asset": "cobre-estribo",
+      "row": 5,
+      "column": 7
+    },
+    {
+      "asset": "cobre-taburete",
+      "row": 3,
+      "column": 7
+    },
+    {
+      "asset": "cobre-taburete",
+      "row": 3,
+      "column": 8
+    },
+    {
+      "asset": "cobre-banco",
+      "row": 7,
+      "column": 5
+    },
+    {
+      "asset": "cobre-carbon",
+      "row": 2,
+      "column": 1
+    },
+    {
+      "asset": "cobre-escritorio",
+      "row": 2,
+      "column": 7
+    },
+    {
+      "asset": "cobre-gato",
+      "row": 7,
+      "column": 2
+    }
+  ],
+  "architecture": [
+    {
+      "row": 3,
+      "column": 4,
+      "side": "east",
+      "kind": "opening"
+    },
+    {
+      "row": 4,
+      "column": 6,
+      "side": "south",
+      "kind": "door"
+    }
+  ],
+  "case_resolution": {
+    "kind": "lead",
+    "text": "A las 12:17, tras el hallazgo del cuerpo, Mara recibió una orden firmada como si fuera de Mateo. Autorizaba salir sin pesar la caja. Mara registró la credencial 27. El maquinista puede identificarla.",
+    "evidence": {
+      "title": "Orden de marcha · Credencial 27",
+      "format": "train-order"
+    }
+  },
+  "rules": [],
+  "participants": [
+    {
+      "name": "Héctor Luz",
+      "initial": "H",
+      "sex": "male",
+      "color": "#e9b38b",
+      "outfit": "cobre-chaleco",
+      "helmet": "cobre-sombrero",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 8
+        },
+        {
+          "kind": "room",
+          "room": "A"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "cobre-fogon"
+        }
+      ]
+    },
+    {
+      "name": "Lidia Valle",
+      "initial": "L",
+      "sex": "female",
+      "color": "#b5d7cb",
+      "outfit": "cobre-chaleco",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 6
+        },
+        {
+          "kind": "room",
+          "room": "A"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "cobre-carbon"
+        }
+      ]
+    },
+    {
+      "name": "Ciro Nieto",
+      "initial": "C",
+      "sex": "male",
+      "color": "#efc978",
+      "outfit": "cobre-panuelo",
+      "helmet": "cobre-sombrero",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 4
+        },
+        {
+          "kind": "room",
+          "room": "A"
+        },
+        {
+          "kind": "on",
+          "object": "S",
+          "asset": "cobre-taburete"
+        }
+      ]
+    },
+    {
+      "name": "Mara León",
+      "initial": "M",
+      "sex": "female",
+      "color": "#b9b3dd",
+      "outfit": "cobre-chaleco",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 1
+        },
+        {
+          "kind": "room",
+          "room": "B"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "cobre-freno"
+        }
+      ]
+    },
+    {
+      "name": "Esteban Ríos",
+      "initial": "E",
+      "sex": "male",
+      "color": "#e4a3a4",
+      "outfit": "cobre-chaleco",
+      "helmet": "cobre-sombrero",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 5
+        },
+        {
+          "kind": "room",
+          "room": "C"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "cobre-estribo"
+        }
+      ]
+    },
+    {
+      "name": "Fermín Roca",
+      "initial": "F",
+      "sex": "male",
+      "color": "#94c3d4",
+      "outfit": "cobre-panuelo",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 3
+        },
+        {
+          "kind": "room",
+          "room": "B"
+        },
+        {
+          "kind": "on",
+          "object": "S",
+          "asset": "cobre-taburete"
+        }
+      ]
+    },
+    {
+      "name": "Gema Aro",
+      "initial": "G",
+      "sex": "female",
+      "color": "#a9cb8d",
+      "outfit": "cobre-chaleco",
+      "helmet": "cobre-sombrero",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 7
+        },
+        {
+          "kind": "room",
+          "room": "C"
+        },
+        {
+          "kind": "column_distance",
+          "person": "F",
+          "distance": 2
+        }
+      ]
+    },
+    {
+      "name": "Pista",
+      "initial": "Z",
+      "color": "#e6b76d",
+      "clues": null,
+      "is_evidence": true
+    }
+  ],
+  "solution": {
+    "H": 56,
+    "L": 42,
+    "C": 25,
+    "M": 7,
+    "E": 37,
+    "F": 22,
+    "G": 52,
+    "Z": 11
+  }
+}
