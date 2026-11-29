@@ -5,19 +5,31 @@
   </header>
   <section class="tutorial-step">
     <h3 tabindex="-1">Coloca a todos los personajes, incluida la víctima.</h3>
-    <p id="instructions">Elige un personaje y mantén pulsada una casilla para colocarlo. Si solo tocas la casilla, anotas su inicial.</p>
-    <div class="tutorial-demo" aria-hidden="true">
-      <div class="tutorial-grid board tutorial-single">
-        <div class="cell" data-floor="madera"><span class="tutorial-note">A</span></div>
-      </div>
-      <span class="tutorial-arrow">→</span>
-      <div class="tutorial-grid board tutorial-single">
-        <div class="cell" data-floor="madera">
-          <div class="tokens"><span class="token">
-            <svg class="character-portrait" viewBox="0 10 120 120"><use href="#portrait-female-base-1"/><use href="#portrait-female-clothes-1"/><use href="#portrait-female-hair-1"/></svg>
-            <span class="portrait-initial">A</span>
-          </span></div>
+    <p id="instructions">Primero selecciona un personaje. Luego elige su casilla.</p>
+    <div class="tutorial-gestures">
+      <div class="tutorial-gesture tutorial-tap">
+        <strong>Toca y suelta</strong>
+        <div class="tutorial-grid board tutorial-single" aria-hidden="true">
+          <div class="cell" data-floor="madera">
+            <span class="note note-active">A</span>
+            <span class="tutorial-press"></span>
+          </div>
         </div>
+        <p>Anotas su inicial.</p>
+      </div>
+      <div class="tutorial-gesture tutorial-hold">
+        <strong>Mantén presionado</strong>
+        <div class="tutorial-grid board tutorial-single" aria-hidden="true">
+          <div class="cell" data-floor="madera">
+            <div class="tokens"><span class="token">
+              <svg class="character-portrait" viewBox="0 10 120 120"><use href="#portrait-female-base-1"/><use href="#portrait-female-clothes-1"/><use href="#portrait-female-hair-1"/></svg>
+              <span class="portrait-initial">A</span>
+            </span></div>
+            <span class="tutorial-press"></span>
+            <span class="hold-indicator"><span class="hold-fill"></span></span>
+          </div>
+        </div>
+        <p>Espera a que la barra se llene para colocar su ficha.</p>
       </div>
     </div>
   </section>

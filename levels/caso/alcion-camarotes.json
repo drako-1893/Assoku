@@ -1,0 +1,307 @@
+{
+  "version": 2,
+  "type": "caso",
+  "release": "1.3.2",
+  "id": "alcion-camarotes",
+  "order": 53,
+  "title": "Camarotes",
+  "description": "La reserva lleva al camarote de la víctima. Reconstruye la guardia de esa cubierta para descubrir qué dejó antes de salir.",
+  "difficulty": "easy",
+  "size": 8,
+  "cover": "cama.svg",
+  "rooms": [
+    {
+      "id": "A",
+      "name": "Camarote de babor",
+      "floor": "parquet",
+      "color": "#b690a1"
+    },
+    {
+      "id": "B",
+      "name": "Salón de descanso",
+      "floor": "madera",
+      "color": "#b18f7c"
+    },
+    {
+      "id": "C",
+      "name": "Pasillo de camarotes",
+      "floor": "madera",
+      "color": "#899da3"
+    },
+    {
+      "id": "D",
+      "name": "Camarote de estribor",
+      "floor": "parquet",
+      "color": "#959bbf"
+    },
+    {
+      "id": "E",
+      "name": "Enfermería",
+      "floor": "baldosa",
+      "color": "#81ab9c"
+    }
+  ],
+  "room_map": [
+    "AAACCDDD",
+    "AAACCDDD",
+    "AAACCDDD",
+    "AAACCDDD",
+    "BBBCCEEE",
+    "BBBCCEEE",
+    "BBBCCEEE",
+    "BBBCCEEE"
+  ],
+  "tiles": [
+    "C.....CC",
+    "C##.#.CC",
+    ".....S..",
+    "..S.....",
+    ".......C",
+    ".B.....C",
+    "##.B..S.",
+    "##...##."
+  ],
+  "scenery": [
+    {
+      "asset": "cama",
+      "row": 1,
+      "column": 1
+    },
+    {
+      "asset": "armario",
+      "row": 2,
+      "column": 2
+    },
+    {
+      "asset": "silla",
+      "row": 4,
+      "column": 3
+    },
+    {
+      "asset": "banco",
+      "row": 6,
+      "column": 2
+    },
+    {
+      "asset": "mesa-patio",
+      "row": 7,
+      "column": 1
+    },
+    {
+      "asset": "farol",
+      "row": 2,
+      "column": 5
+    },
+    {
+      "asset": "banco",
+      "row": 7,
+      "column": 4
+    },
+    {
+      "asset": "cama-doble",
+      "row": 1,
+      "column": 7
+    },
+    {
+      "asset": "silla",
+      "row": 3,
+      "column": 6
+    },
+    {
+      "asset": "cama",
+      "row": 5,
+      "column": 8
+    },
+    {
+      "asset": "silla",
+      "row": 7,
+      "column": 7
+    },
+    {
+      "asset": "armario",
+      "row": 8,
+      "column": 6
+    }
+  ],
+  "architecture": [
+    {
+      "row": 4,
+      "column": 3,
+      "side": "east",
+      "kind": "door"
+    },
+    {
+      "row": 1,
+      "column": 5,
+      "side": "east",
+      "kind": "door"
+    },
+    {
+      "row": 4,
+      "column": 3,
+      "side": "south",
+      "kind": "door"
+    },
+    {
+      "row": 4,
+      "column": 6,
+      "side": "south",
+      "kind": "door"
+    },
+    {
+      "row": 6,
+      "column": 3,
+      "side": "east",
+      "kind": "door"
+    },
+    {
+      "row": 7,
+      "column": 5,
+      "side": "east",
+      "kind": "door"
+    }
+  ],
+  "case_resolution": {
+    "kind": "lead",
+    "text": "La víctima denunció amenazas y citó a su invitado en la pasarela a las 02:17. El operador de radio grabó una discusión a esa hora.",
+    "evidence": {
+      "title": "Carta de la víctima",
+      "format": "envelope"
+    }
+  },
+  "rules": [
+    {
+      "kind": "room_exactly",
+      "room": "B",
+      "count": 1
+    }
+  ],
+  "participants": [
+    {
+      "name": "Alma",
+      "initial": "A",
+      "sex": "female",
+      "color": "#f2b28e",
+      "clues": [
+        {
+          "kind": "column",
+          "number": 6
+        },
+        {
+          "kind": "room",
+          "room": "D"
+        }
+      ]
+    },
+    {
+      "name": "Berta",
+      "initial": "B",
+      "sex": "female",
+      "color": "#adcddd",
+      "clues": [
+        {
+          "kind": "column",
+          "number": 8
+        },
+        {
+          "kind": "northeast",
+          "person": "G"
+        }
+      ]
+    },
+    {
+      "name": "Pista",
+      "initial": "C",
+      "color": "#e6b76d",
+      "clues": null,
+      "is_evidence": true
+    },
+    {
+      "name": "Dafne",
+      "initial": "D",
+      "sex": "female",
+      "color": "#b5b3e6",
+      "clues": [
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "armario"
+        },
+        {
+          "kind": "southwest",
+          "person": "F"
+        }
+      ]
+    },
+    {
+      "name": "Eloy",
+      "initial": "E",
+      "sex": "male",
+      "color": "#a9d4a1",
+      "clues": [
+        {
+          "kind": "on",
+          "object": "B",
+          "asset": "banco"
+        }
+      ]
+    },
+    {
+      "name": "Flora",
+      "initial": "F",
+      "sex": "female",
+      "color": "#e2a5be",
+      "clues": [
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "armario"
+        },
+        {
+          "kind": "column_distance",
+          "person": "G",
+          "distance": 2
+        }
+      ]
+    },
+    {
+      "name": "Gaspar",
+      "initial": "G",
+      "sex": "male",
+      "color": "#8dd3c8",
+      "clues": [
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "mesa-patio"
+        }
+      ]
+    },
+    {
+      "name": "Helena",
+      "initial": "H",
+      "sex": "female",
+      "color": "#e7a8a3",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 4
+        },
+        {
+          "kind": "southeast",
+          "person": "A"
+        }
+      ]
+    }
+  ],
+  "solution": {
+    "A": 13,
+    "B": 39,
+    "C": 60,
+    "D": 17,
+    "E": 51,
+    "F": 2,
+    "G": 40,
+    "H": 30
+  }
+}

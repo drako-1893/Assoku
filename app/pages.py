@@ -9,8 +9,9 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 
 from .accounts.store import ADMIN_ROLE, account_role, connect, current_user
+from .cases import case_scene_available, completed_case_scenes, next_playable_level
 from .config import APP_VERSION, GUEST_ONLY, STATIC_PREFIX, WEB
-from .levels.catalog import is_catalog_visible, next_catalog_level
+from .levels.catalog import is_catalog_visible
 from .levels.models import PORTRAIT_HELMETS, PORTRAIT_OUTFITS
 
 
@@ -20,6 +21,7 @@ SESSION = {
     "session_controls": "shared/session_controls",
     "session_dialogs": "shared/session_dialogs",
 }
+CATALOG = {**SESSION, "catalog_nav": "shared/catalog_nav"}
 
 
 @cache
@@ -49,18 +51,24 @@ def portrait_equipment_data() -> str:
 
 def render_page(
     page, title, description, *, components=None, body_class="", styles=(), level_id="", next_level_url="",
-    portrait_equipment="",
+    portrait_equipment="", case_sequence="", game_back_url="/levels", game_back_label="Niveles",
 ) -> HTMLResponse:
     # Template values come from these routes and local fragments, never from a request.
     fragments = {
         slot: (TEMPLATES / "components" / f"{name}.html").read_text(encoding="utf-8").rstrip()
         for slot, name in (components or {}).items()
     }
+    if "catalog_nav" in fragments:
+        fragments["catalog_nav"] = Template(fragments["catalog_nav"]).substitute(
+            levels_current=' aria-current="page"' if page == "levels" else "",
+            cases_current=' aria-current="page"' if page == "cases" else "",
+        )
     view = Template((TEMPLATES / "pages" / f"{page}.html").read_text(encoding="utf-8"))
     layout = Template((TEMPLATES / "layout.html").read_text(encoding="utf-8"))
     body = view.substitute(
         fragments, app_version=APP_VERSION, level_id=escape(level_id), next_level_url=escape(next_level_url),
-        portrait_equipment=portrait_equipment,
+        portrait_equipment=portrait_equipment, case_sequence=escape(case_sequence),
+        game_back_url=escape(game_back_url), game_back_label=escape(game_back_label),
     ).rstrip()
     if page == "game":
         body += "\n" + portrait_sprite()
@@ -88,9 +96,19 @@ def home():
 def levels_page():
     return render_page(
         "levels", "Niveles", "Selecciona un caso de deducción en Assoku.",
-        components={**SESSION, "card": "levels/card"},
+        components={**CATALOG, "card": "levels/card"},
         body_class="levels-page",
         styles=("levels",),
+    )
+
+
+@router.get("/cases", response_class=HTMLResponse)
+def cases_page():
+    return render_page(
+        "cases", "Casos", "Explora investigaciones que conectan varios tableros de Assoku.",
+        components=CATALOG,
+        body_class="cases-page",
+        styles=("cases",),
     )
 
 
@@ -124,7 +142,25 @@ def permanent_game_page(level_id: str, request: Request):
 
 
 def render_game_page(level, request: Request):
-    next_level = next_catalog_level(level, request.app.state.levels.values())
+    scenes = request.app.state.case_scenes
+    scene = scenes.get(level.id)
+    next_level = next_playable_level(level, request.app.state.levels, scenes)
+    navigation = {}
+    if scene:
+        package = scene.package
+        completed = completed_case_scenes(request)
+        if not case_scene_available(scene, completed):
+            return RedirectResponse(f"/cases#{package.id}", headers={"Cache-Control": "no-store"})
+        if next_level and not case_scene_available(scenes[next_level.id], completed):
+            next_level = None
+        navigation = {
+            "case_sequence": f"{package.title} · Escena {scene.number}",
+            "game_back_url": f"/cases#{package.id}",
+            "game_back_label": "Casos",
+        }
+    next_level_url = ""
+    if next_level:
+        next_level_url = next_level.url if scene else f"/level/{next_level.order}/"
     return render_page(
         "game", level.title, level.description,
         components={
@@ -140,7 +176,8 @@ def render_game_page(level, request: Request):
         body_class="game-page",
         styles=("scenery", "game"),
         level_id=level.id,
-        next_level_url=f"/level/{next_level.order}/" if next_level else "",
+        next_level_url=next_level_url,
+        **navigation,
     )
 
 

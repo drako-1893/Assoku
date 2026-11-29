@@ -1,0 +1,282 @@
+{
+  "version": 2,
+  "type": "caso",
+  "release": "1.3.2",
+  "id": "alcion-radio",
+  "order": 54,
+  "title": "Sala de radio",
+  "description": "Busca el registro original de la llamada captada por el canal interno a las 02:17.",
+  "difficulty": "easy",
+  "size": 8,
+  "cover": "microfono-pie.svg",
+  "rooms": [
+    {
+      "id": "A",
+      "name": "Sala de radio",
+      "floor": "baldosa",
+      "color": "#8fadc0"
+    },
+    {
+      "id": "B",
+      "name": "Cubierta de antenas",
+      "floor": "madera",
+      "color": "#a39a7a"
+    },
+    {
+      "id": "C",
+      "name": "Cuarto de baterías",
+      "floor": "piedra",
+      "color": "#7c9799"
+    }
+  ],
+  "room_map": [
+    "AAABBBBB",
+    "AAABBBB-",
+    "AAABBBB-",
+    "AAABBB--",
+    "CCCCC---",
+    "CCCC----",
+    "CCC-----",
+    "C-------"
+  ],
+  "tiles": [
+    "#....#..",
+    ".##...#-",
+    ".S...B.-",
+    "#....#--",
+    "..##.---",
+    "S...----",
+    "#..-----",
+    "B-------"
+  ],
+  "scenery": [
+    {
+      "asset": "microfono-pie",
+      "row": 1,
+      "column": 1
+    },
+    {
+      "asset": "mostrador",
+      "row": 2,
+      "column": 2
+    },
+    {
+      "asset": "silla",
+      "row": 3,
+      "column": 2
+    },
+    {
+      "asset": "caja",
+      "row": 4,
+      "column": 1
+    },
+    {
+      "asset": "farol",
+      "row": 1,
+      "column": 6
+    },
+    {
+      "asset": "salvavidas",
+      "row": 2,
+      "column": 7
+    },
+    {
+      "asset": "banco",
+      "row": 3,
+      "column": 6
+    },
+    {
+      "asset": "barril",
+      "row": 4,
+      "column": 6
+    },
+    {
+      "asset": "estante",
+      "row": 5,
+      "column": 3
+    },
+    {
+      "asset": "silla",
+      "row": 6,
+      "column": 1
+    },
+    {
+      "asset": "caja",
+      "row": 7,
+      "column": 1
+    },
+    {
+      "asset": "banco",
+      "row": 8,
+      "column": 1
+    }
+  ],
+  "architecture": [
+    {
+      "row": 4,
+      "column": 3,
+      "side": "east",
+      "kind": "door"
+    },
+    {
+      "row": 4,
+      "column": 2,
+      "side": "south",
+      "kind": "door"
+    },
+    {
+      "row": 4,
+      "column": 5,
+      "side": "south",
+      "kind": "door"
+    }
+  ],
+  "case_resolution": {
+    "kind": "lead",
+    "text": "La cinta recoge una confesión. El canal se abrió con el pase 27. El registro del puente tiene el nombre de su titular.",
+    "evidence": {
+      "title": "Cinta de las 02:17",
+      "format": "tape"
+    }
+  },
+  "rules": [
+    {
+      "kind": "room_exactly",
+      "room": "A",
+      "count": 1
+    }
+  ],
+  "participants": [
+    {
+      "name": "Alicia",
+      "initial": "A",
+      "sex": "female",
+      "color": "#f2b28e",
+      "clues": [
+        {
+          "kind": "column_distance",
+          "person": "B",
+          "distance": 1
+        },
+        {
+          "kind": "column_distance",
+          "person": "C",
+          "distance": 2
+        }
+      ]
+    },
+    {
+      "name": "Blas",
+      "initial": "B",
+      "sex": "male",
+      "color": "#adcddd",
+      "clues": [
+        {
+          "kind": "southwest",
+          "person": "A"
+        },
+        {
+          "kind": "row",
+          "number": 7
+        }
+      ]
+    },
+    {
+      "name": "Cora",
+      "initial": "C",
+      "sex": "female",
+      "color": "#e5c47d",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 4
+        },
+        {
+          "kind": "column_distance",
+          "person": "A",
+          "distance": 2
+        }
+      ]
+    },
+    {
+      "name": "Diego",
+      "initial": "D",
+      "sex": "male",
+      "color": "#b5b3e6",
+      "clues": [
+        {
+          "kind": "column",
+          "number": 7
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "salvavidas"
+        }
+      ]
+    },
+    {
+      "name": "Elsa",
+      "initial": "E",
+      "sex": "female",
+      "color": "#a9d4a1",
+      "clues": [
+        {
+          "kind": "northeast",
+          "person": "A"
+        }
+      ]
+    },
+    {
+      "name": "Félix",
+      "initial": "F",
+      "sex": "male",
+      "color": "#e2a5be",
+      "clues": [
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "estante"
+        },
+        {
+          "kind": "row",
+          "number": 5
+        }
+      ]
+    },
+    {
+      "name": "Greta",
+      "initial": "G",
+      "sex": "female",
+      "color": "#8dd3c8",
+      "clues": [
+        {
+          "kind": "northeast",
+          "person": "A"
+        },
+        {
+          "kind": "column_distance",
+          "person": "A",
+          "distance": 2
+        }
+      ]
+    },
+    {
+      "name": "Pista",
+      "initial": "I",
+      "color": "#e6b76d",
+      "clues": null,
+      "is_evidence": true
+    }
+  ],
+  "solution": {
+    "A": 43,
+    "B": 50,
+    "C": 25,
+    "D": 22,
+    "E": 7,
+    "F": 36,
+    "G": 13,
+    "I": 56
+  }
+}

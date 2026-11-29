@@ -1,0 +1,274 @@
+{
+  "version": 2,
+  "type": "caso",
+  "release": "1.3.2",
+  "id": "alcion-maquinas",
+  "order": 52,
+  "title": "Sala de máquinas",
+  "description": "La llave hallada en popa pertenece al taller. Reconstruye el turno de mantenimiento para averiguar quién pudo retirarla.",
+  "difficulty": "easy",
+  "size": 8,
+  "cover": "caja-herramientas.svg",
+  "rooms": [
+    {
+      "id": "A",
+      "name": "Taller mecánico",
+      "floor": "piedra",
+      "color": "#869b91"
+    },
+    {
+      "id": "B",
+      "name": "Sala de máquinas",
+      "floor": "asfalto",
+      "color": "#8a969b"
+    },
+    {
+      "id": "C",
+      "name": "Almacén técnico",
+      "floor": "madera",
+      "color": "#ac9f80"
+    }
+  ],
+  "room_map": [
+    "AAAABBBB",
+    "AAAABBBB",
+    "AAAABBBB",
+    "-AAABBBB",
+    "--AABBCC",
+    "---ABBCC",
+    "----CCCC",
+    "------CC"
+  ],
+  "tiles": [
+    "##....#.",
+    "........",
+    "S.#....#",
+    "-...##..",
+    "--.B.S..",
+    "---...##",
+    "----.#..",
+    "------.B"
+  ],
+  "scenery": [
+    {
+      "asset": "banco-trabajo",
+      "row": 1,
+      "column": 1
+    },
+    {
+      "asset": "caja-herramientas",
+      "row": 3,
+      "column": 3
+    },
+    {
+      "asset": "silla",
+      "row": 3,
+      "column": 1
+    },
+    {
+      "asset": "banco",
+      "row": 5,
+      "column": 4
+    },
+    {
+      "asset": "barril",
+      "row": 1,
+      "column": 7
+    },
+    {
+      "asset": "barril",
+      "row": 3,
+      "column": 8
+    },
+    {
+      "asset": "banco-trabajo",
+      "row": 4,
+      "column": 5
+    },
+    {
+      "asset": "silla",
+      "row": 5,
+      "column": 6
+    },
+    {
+      "asset": "estante",
+      "row": 6,
+      "column": 7
+    },
+    {
+      "asset": "caja",
+      "row": 7,
+      "column": 6
+    },
+    {
+      "asset": "banco",
+      "row": 8,
+      "column": 8
+    }
+  ],
+  "architecture": [
+    {
+      "row": 6,
+      "column": 4,
+      "side": "east",
+      "kind": "door"
+    },
+    {
+      "row": 4,
+      "column": 8,
+      "side": "south",
+      "kind": "door"
+    }
+  ],
+  "case_resolution": {
+    "kind": "lead",
+    "text": "Quien llevaba el pase 27 pidió la llave desde el comedor y la retiró antes de la muerte.",
+    "evidence": {
+      "title": "Vale de préstamo",
+      "format": "loan-slip"
+    }
+  },
+  "rules": [
+    {
+      "kind": "room_exactly",
+      "room": "C",
+      "count": 2
+    }
+  ],
+  "participants": [
+    {
+      "name": "Inés",
+      "initial": "I",
+      "sex": "female",
+      "color": "#f2b28e",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 3
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "banco-trabajo"
+        }
+      ]
+    },
+    {
+      "name": "Jaime",
+      "initial": "J",
+      "sex": "male",
+      "color": "#adcddd",
+      "clues": [
+        {
+          "kind": "northwest",
+          "person": "I"
+        },
+        {
+          "kind": "column_distance",
+          "person": "I",
+          "distance": 3
+        }
+      ]
+    },
+    {
+      "name": "Kiara",
+      "initial": "K",
+      "sex": "female",
+      "color": "#e5c47d",
+      "clues": [
+        {
+          "kind": "southwest",
+          "person": "I"
+        },
+        {
+          "kind": "southeast",
+          "person": "L"
+        }
+      ]
+    },
+    {
+      "name": "Lázaro",
+      "initial": "L",
+      "sex": "male",
+      "color": "#b5b3e6",
+      "clues": [
+        {
+          "kind": "room",
+          "room": "A"
+        },
+        {
+          "kind": "column_distance",
+          "person": "O",
+          "distance": 3
+        }
+      ]
+    },
+    {
+      "name": "Pista",
+      "initial": "M",
+      "color": "#e6b76d",
+      "clues": null,
+      "is_evidence": true
+    },
+    {
+      "name": "Nora",
+      "initial": "N",
+      "sex": "female",
+      "color": "#e2a5be",
+      "clues": [
+        {
+          "kind": "next_to",
+          "object": "B",
+          "asset": "banco"
+        },
+        {
+          "kind": "southeast",
+          "person": "J"
+        }
+      ]
+    },
+    {
+      "name": "Omar",
+      "initial": "O",
+      "sex": "male",
+      "color": "#8dd3c8",
+      "clues": [
+        {
+          "kind": "on",
+          "object": "B",
+          "asset": "banco"
+        },
+        {
+          "kind": "northwest",
+          "person": "K"
+        }
+      ]
+    },
+    {
+      "name": "Pia",
+      "initial": "P",
+      "sex": "female",
+      "color": "#e7a8a3",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 7
+        },
+        {
+          "kind": "southeast",
+          "person": "I"
+        }
+      ]
+    }
+  ],
+  "solution": {
+    "I": 21,
+    "J": 2,
+    "K": 44,
+    "L": 8,
+    "M": 25,
+    "N": 62,
+    "O": 35,
+    "P": 55
+  }
+}

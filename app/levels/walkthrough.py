@@ -53,7 +53,8 @@ class Walkthrough:
     def __init__(self, level: Level):
         self.level = level
         self.people = {p.initial: p for p in sorted(level.participants, key=lambda p: p.name)}
-        self.victim = next(p.initial for p in self.people.values() if p.clues is None)
+        self.evidence = next((p.initial for p in self.people.values() if p.is_evidence), None)
+        self.victim = next((p.initial for p in self.people.values() if p.clues is None and not p.is_evidence), None)
         self.zones = {room.id: room.name for room in level.rooms}
         self.free = {(y, x) for y, row in enumerate(level.tiles) for x, tile in enumerate(row) if tile not in BLOCKED_TILES}
         self.room_cells = {
@@ -212,7 +213,7 @@ class Walkthrough:
             if isinstance(rule, RoomAccessRule):
                 room = self.zones[rule.room]
                 options = ((p, domains[p] - self.room_cells[rule.room])
-                           for p, person in self.people.items() if person.group != rule.group)
+                           for p in domains if self.people[p].group != rule.group)
                 reason = f"solo el grupo «{rule.group}» puede estar en «{room}»"
                 fallback = f"se descartan las casillas de «{room}» para quienes no pertenecen a ese grupo"
                 yield from self.narrow_together(domains, options, reason, fallback=fallback)
@@ -244,7 +245,7 @@ class Walkthrough:
                     )
 
                 axis_domains = {p: {cell[axis] for cell in cells} for p, cells in domains.items()}
-                for index in range(self.level.size):
+                for index in range(self.level.size) if self.evidence is None else ():
                     candidates = [p for p, indices in axis_domains.items() if index in indices]
                     marker = ascii_uppercase[index] if axis else index + 1
                     if not candidates:
@@ -305,7 +306,7 @@ class Walkthrough:
             yield from self.apply_room_rules(domains)
 
             for zone, cells in self.room_cells.items():
-                if not domains[self.victim] & cells:
+                if self.victim is None or not domains[self.victim] & cells:
                     continue
                 others = [d for p, d in domains.items() if p != self.victim]
                 forced_in = sum(d <= cells for d in others)
@@ -323,7 +324,7 @@ class Walkthrough:
                 return
 
     def build(self) -> list[SolutionStep]:
-        domains = {p: self.free.copy() for p in self.people}
+        domains = {p: self.free.copy() for p in self.people if p != self.evidence}
         steps = []
         for initial, person in self.people.items():
             direct = [c for c in person.clues or () if not isinstance(c, PersonClue)]
@@ -359,8 +360,22 @@ class Walkthrough:
             raise ValueError(f"{self.level.id}: faltan deducciones directas para ubicar a {', '.join(unresolved)}.")
 
         result = {p: next(iter(cells)) for p, cells in domains.items()}
+        if self.evidence:
+            row, = set(range(self.level.size)) - {r for r, _ in result.values()}
+            column, = set(range(self.level.size)) - {c for _, c in result.values()}
+            if (row, column) not in self.free:
+                raise ValueError(f"{self.level.id}: el último hueco no admite la ficha Pista.")
+            result[self.evidence] = (row, column)
+            positions = {p: r * self.level.size + c for p, (r, c) in result.items()}
+            steps.append(SolutionStep(
+                title="Coloca la ficha Pista",
+                text=f"La fila {row + 1} y la columna {ascii_uppercase[column]} dejan libre {coordinates((row, column))}.",
+                positions=positions,
+            ))
         if {p: y * self.level.size + x for p, (y, x) in result.items()} != self.level.solution:
             raise ValueError(f"{self.level.id}: el recorrido deduce una solución distinta de la guardada.")
+        if self.level.is_case_scene:
+            return steps
         y, x = result[self.victim]
         zone = self.level.room_map[y][x]
         companion, = (p for p, (r, c) in result.items() if p != self.victim and self.level.room_map[r][c] == zone)

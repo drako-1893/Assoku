@@ -32,6 +32,7 @@ Define `GAME_ADMIN_PASSWORD` antes de arrancar para crear o actualizar la cuenta
 | `web/static/js/game/`, `web/static/js/shared/` | Controlador de partida, tablero y pistas, más módulos compartidos de sesión, progreso y escenografía. |
 | `web/static/css/`, `web/resources/` | Estilos compartidos y por pantalla, más los SVG accesibles desde `/Resources/`. |
 | `levels/<tipo>/<id>.json` | Un archivo autónomo por nivel, con sus datos, reglas y solución. |
+| `cases/<id>.json` | Un paquete de investigación con el orden de sus escenas y su distribución en el plano. |
 
 `/` lleva a la selección de niveles. Las páginas `/levels`, `/level/la-postal-sin-sello/` y `/resources` comparten `web/templates/layout.html`. Cada vista en `web/templates/pages/` declara su estructura y sus espacios `$nombre`. La ruta correspondiente en `app/pages.py` asigna esos espacios a fragmentos de `web/templates/components/`. El servidor entrega el HTML compuesto y el navegador carga el módulo de entrada con sus importaciones de JavaScript. No hay un paso de compilación del frontend.
 
@@ -58,6 +59,12 @@ Antes de publicar un nivel, ejecuta `python -m app.levels.walkthrough`. El verif
 Una pista «al lado» exige que la casilla vecina esté arriba, abajo, a la izquierda o a la derecha, dentro de la misma zona. Si el objeto bloquea la casilla, la pista debe identificarlo. Por ejemplo, `{"kind":"next_to","object":"#","asset":"caja"}` se muestra como «Estaba al lado de una caja» y la zona debe usar `caja` como `obstacle_asset`.
 
 Consulta [LevelCreatorRules.md](LevelCreatorRules.md) para ver las reglas de diseño, el formato JSON y la lista de verificación.
+
+### Casos con varias escenas
+
+La pestaña **Casos** muestra inicialmente la primera escena en el plano interactivo. Debajo, las escenas pendientes de desbloquear aparecen numeradas con un candado. Las zonas y sus nombres se descubren al resolver las escenas anteriores. En `cases/<id>.json`, `layout` ubica las zonas en el plano y `sequence` permite definir un orden de investigación distinto. `map_shape: "ship"` usa un contorno de barco. Los tableros de un paquete tienen el mismo tamaño y las casillas `-` recortan las zonas de cada escena.
+
+Las escenas se guardan en `levels/caso/` con `type: "caso"`. Una ficha con `is_evidence: true` se coloca en el cruce de la única fila y columna libres tras ubicar a las personas. `case_resolution` queda en el servidor y se entrega al comprobar correctamente todas las fichas. Los hallazgos intermedios usan `kind: "lead"` y la última escena usa `kind: "culprit"` para identificar al asesino. Cada escena usa su propio identificador para guardar el progreso.
 
 ## Verificación local
 

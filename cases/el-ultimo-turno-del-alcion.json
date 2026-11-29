@@ -1,0 +1,11 @@
+{
+  "id": "el-ultimo-turno-del-alcion",
+  "title": "La última cita · El arma de la pasarela",
+  "description": "La muerte en el muelle parecía una caída. Durante la ronda nocturna del Alción, quedó algo fuera de lugar junto al cabrestante. Reconstruye la guardia de popa para averiguar qué ocurrió.",
+  "map_shape": "ship",
+  "layout": [
+    ["alcion-popa", "alcion-comedor", "alcion-puente"],
+    ["alcion-maquinas", "alcion-camarotes", "alcion-radio"]
+  ],
+  "sequence": ["alcion-popa", "alcion-maquinas", "alcion-comedor", "alcion-camarotes", "alcion-radio", "alcion-puente"]
+}

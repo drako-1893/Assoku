@@ -40,6 +40,156 @@ test('El catálogo conserva los enlaces numerados y acepta los enlaces permanent
   }
 });
 
+test('El plano del Alción mantiene ocultas las escenas y las descubre en orden', async () => {
+  const context = await player(browser);
+  try {
+    const page = await context.newPage();
+    await open(page, app.origin, '/levels');
+    await page.getByRole('link', { name: 'Casos', exact: true }).click();
+    const pack = page.locator('#el-ultimo-turno-del-alcion');
+    const start = pack.getByRole('link', { name: 'Iniciar caso' });
+    await start.waitFor();
+    assert.equal(await pack.locator('figcaption h2').textContent(), 'La última cita · El arma de la pasarela');
+    assert.ok(await start.evaluate(link => link.previousElementSibling.matches('.package-map')
+      && link.nextElementSibling.matches('.package-scenes') && link.clientWidth === link.parentElement.clientWidth));
+    const deck = pack.locator('.map-ship');
+    await deck.waitFor();
+    assert.equal(await deck.locator('.map-sector').count(), 6);
+    assert.equal(await deck.getByRole('link').count(), 1);
+    assert.equal(await deck.locator('.map-hatch').count(), 5);
+    const lockedHatch = deck.getByRole('button', { name: /^Escena 2, bloqueada/ });
+    assert.ok(await lockedHatch.isDisabled());
+    const clipPath = sectors => getComputedStyle(sectors).clipPath;
+    const hullShape = await deck.locator('.map-sectors').evaluate(clipPath);
+    assert.match(hullShape, /^polygon\(/);
+    const sectorLayout = node => {
+      const sector = node.closest('.map-sector');
+      return [sector.offsetLeft, sector.offsetTop, sector.offsetWidth, sector.offsetHeight,
+        sector.style.getPropertyValue('--marker-x'), sector.style.getPropertyValue('--marker-y')];
+    };
+    const lockedLayout = await lockedHatch.evaluate(sectorLayout);
+    const fill = hatch => getComputedStyle(hatch).backgroundColor;
+    const restingFill = await lockedHatch.evaluate(fill);
+    await lockedHatch.locator('.scene-lock').hover();
+    assert.notEqual(await lockedHatch.evaluate(fill), restingFill);
+    assert.equal(await deck.locator('.map-tile').count(), 48);
+    const sceneList = pack.locator('.package-scenes');
+    assert.equal(await sceneList.locator('li').count(), 6);
+    assert.equal(await sceneList.getByRole('link').count(), 1);
+    assert.equal(await sceneList.locator('[aria-disabled="true"]').count(), 5);
+    assert.equal(await sceneList.getByText('Escena 2', { exact: true }).count(), 1);
+    assert.equal(await pack.getByText('Comedor', { exact: true }).count(), 0);
+    const [publicCase] = await (await context.request.get(`${app.origin}/api/cases`)).json();
+    assert.deepEqual(publicCase.scenes.map(scene => scene.id), ['alcion-popa']);
+    const locked = await context.request.get(`${app.origin}/level/alcion-comedor/`, { maxRedirects: 0 });
+    assert.equal(locked.headers().location, '/cases#el-ultimo-turno-del-alcion');
+    for (const path of ['54', 'alcion-comedor', 'alcion-comedor/hint', 'alcion-comedor/walkthrough']) {
+      assert.equal((await context.request.get(`${app.origin}/api/levels/${path}`)).status(), 404);
+    }
+    const first = deck.getByRole('link', { name: /Cubierta de popa/ });
+    await first.click();
+    await page.locator('#case-content').waitFor();
+    assert.match(await page.locator('#case-number').textContent(), /Escena 1$/);
+    assert.equal(await page.locator('#help-dialog .tutorial-step').count(), 4);
+    assert.equal(await page.locator('#replay-next').getAttribute('href'), '');
+
+    const level = require('../levels/caso/alcion-popa.json');
+    const piece = page.locator('#people .person.is-evidence');
+    assert.ok(await piece.isDisabled());
+    assert.equal(await piece.locator('.person-name-text').textContent(), 'Pista');
+    const publicBoard = await (await context.request.get(`${app.origin}/api/levels/${level.id}`)).json();
+    const walkthrough = await (await context.request.get(`${app.origin}/api/levels/${level.id}/walkthrough`)).json();
+    assert.equal(publicBoard.case_resolution, undefined);
+    assert.doesNotMatch(JSON.stringify([publicBoard, walkthrough]), /Llave inglesa con sangre|supuesto accidente/i);
+    const people = level.participants.filter(person => !person.is_evidence);
+    const [firstPerson, secondPerson, ...others] = people;
+    async function place(person, position = level.solution[person.initial]) {
+      const name = page.locator('.person-name-text', { hasText: new RegExp(`^${person.name}$`) });
+      await page.locator('#people .person').filter({ has: name }).click();
+      const row = Math.floor(position / level.size) + 1;
+      const column = 'ABCDEFGH'[position % level.size];
+      await page.locator(`#cells button[aria-label^="Fila ${row}, columna ${column}."]`).press('Shift+Enter');
+    }
+    for (const person of others) await place(person);
+    await place(firstPerson, level.solution[secondPerson.initial]);
+    await place(secondPerson, level.solution[firstPerson.initial]);
+    assert.equal(await page.locator('#count').textContent(), '7 / 8');
+    assert.ok(await page.locator('#check').isDisabled());
+    await piece.click();
+    assert.equal(await page.locator('#count').textContent(), '8 / 8');
+    assert.equal(await page.locator('#check-evidence').isVisible(), false);
+    const finalIndex = level.solution[level.participants.find(person => person.is_evidence).initial];
+    const row = Math.floor(finalIndex / level.size) + 1;
+    const column = 'ABCDEFGH'[finalIndex % level.size];
+    const lastTile = page.locator(`#cells button[aria-label^="Fila ${row}, columna ${column}."]`);
+    assert.equal(await lastTile.locator('.token.is-evidence').count(), 1);
+    const readActions = () => page.locator('#check-result form').evaluate(form => Object.fromEntries(
+      [...form.children].filter(action => !action.hidden).map(action => {
+        const { left, right, top, bottom } = action.getBoundingClientRect();
+        return [action.id, { left, right, top, bottom, color: getComputedStyle(action).backgroundColor }];
+      }),
+    ));
+    const assertSecondaryRow = actions => {
+      const exit = actions['check-levels'];
+      const board = actions['check-close'];
+      assert.ok(exit.right < board.left);
+      assert.equal(exit.top, board.top);
+      assert.notEqual(exit.color, board.color);
+    };
+    const rejectedAttempt = page.waitForResponse(response => response.url().endsWith('/api/levels/alcion-popa/check'));
+    await page.locator('#check').click();
+    const rejection = await rejectedAttempt;
+    assert.equal(rejection.status(), 200);
+    const rejectionData = await rejection.json();
+    assert.equal(rejectionData.misplaced.length, 2);
+    assert.equal(rejectionData.evidence, undefined);
+    await page.getByRole('heading', { name: 'Revisa las posiciones' }).waitFor();
+    await page.locator('#check-levels').waitFor();
+    assertSecondaryRow(await readActions());
+    assert.equal(await page.locator('#check-evidence').isVisible(), false);
+    await page.getByRole('button', { name: 'Volver al tablero' }).click();
+    for (let turn = 0; turn < 3; turn++) await page.locator('#undo').click();
+    await place(firstPerson);
+    await place(secondPerson);
+    await piece.click();
+    await page.locator('#check').click();
+    await page.getByRole('heading', { name: 'Pista recuperada' }).waitFor();
+    assert.equal(await page.locator('#check-evidence-title').textContent(), 'Llave inglesa con sangre');
+    assert.equal(await page.locator('.check-evidence-next').textContent(), 'Sala de máquinas');
+    assert.match(await page.locator('.check-evidence-art').getAttribute('src'), /\/evidence\/wrench\.svg$/);
+    assert.equal(await page.locator('#check-reveal').isVisible(), false);
+    await page.locator('#check-next').waitFor();
+    await page.locator('#check-levels').waitFor();
+    const actions = await readActions();
+    assertSecondaryRow(actions);
+    assert.equal(actions['check-next'].left, actions['check-levels'].left);
+    assert.equal(actions['check-next'].right, actions['check-close'].right);
+    assert.ok(actions['check-next'].bottom < actions['check-close'].top);
+    assert.equal(await page.locator('#check-next').getAttribute('href'), '/level/alcion-maquinas/');
+    await page.locator('#check-levels').click();
+    const resume = pack.getByRole('link', { name: 'Continuar caso' });
+    await resume.waitFor();
+    assert.equal(await resume.getAttribute('href'), '/level/alcion-maquinas/');
+    assert.equal(await pack.locator('.package-progress').textContent(), '1 escena resuelta');
+    assert.equal(await sceneList.locator('li').count(), 6);
+    assert.equal(await sceneList.getByRole('link').count(), 2);
+    assert.equal(await sceneList.locator('[aria-disabled="true"]').count(), 4);
+    assert.equal(await sceneList.getByRole('link', { name: /Sala de máquinas/ }).count(), 1);
+    assert.equal(await deck.getByRole('link').count(), 2);
+    assert.equal(await deck.locator('.map-hatch').count(), 4);
+    assert.equal(await lockedHatch.count(), 0);
+    assert.equal(await deck.locator('.map-sectors').evaluate(clipPath), hullShape);
+    assert.deepEqual(await deck.locator('a[href="/level/alcion-maquinas/"]').evaluate(sectorLayout), lockedLayout);
+    const machines = require('../levels/caso/alcion-maquinas.json');
+    assert.equal(await deck.locator('.map-tile').count(), 48 + machines.room_map.join('').replaceAll('-', '').length);
+    assert.equal((await context.request.get(`${app.origin}/api/levels/alcion-maquinas`)).status(), 200);
+    assert.equal((await context.request.get(`${app.origin}/api/levels/alcion-comedor`)).status(), 404);
+    assert.equal((await context.request.get(`${app.origin}/api/levels/alcion-puente`)).status(), 404);
+  } finally {
+    await context.close();
+  }
+});
+
 test('El tutorial y los gestos originales permiten anotar, colocar y deshacer', async () => {
   const level = catalog[0];
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
@@ -88,9 +238,23 @@ test('El consejo de objetos aparece una sola vez entre niveles con la misma etiq
     await tip.waitFor({ state: 'visible' });
     const [textColor, outlineColor] = await tip.evaluate(dialog => [
       getComputedStyle(dialog.querySelector('.color-tip-example strong')).backgroundColor,
-      getComputedStyle(dialog.querySelector('.color-tip-match'), '::after').borderTopColor,
+      getComputedStyle(dialog.querySelector('.clue-object-outline')).stroke,
     ]);
     assert.equal(textColor, outlineColor);
+    assert.deepEqual(await tip.locator('.color-tip-grid').evaluate(grid => grid.getAnimations({ subtree: true }).map(animation => animation.animationName)), []);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    const pulse = await tip.locator('.color-tip-grid').evaluate(grid => {
+      for (const animation of grid.getAnimations({ subtree: true })) {
+        animation.pause();
+        animation.currentTime = 600;
+      }
+      return {
+        stroke: getComputedStyle(grid.querySelector('.clue-object-outline')).strokeWidth,
+        seat: getComputedStyle(grid.querySelector('.color-tip-seat')).translate,
+        anchor: getComputedStyle(grid.querySelector('.color-tip-anchor')).translate,
+      };
+    });
+    assert.deepEqual(pulse, { stroke: '4px', seat: '2px', anchor: 'none' });
     await tip.getByRole('button', { name: 'Entendido' }).click();
     await tip.waitFor({ state: 'hidden' });
     await open(page, app.origin, level.url);
@@ -149,7 +313,7 @@ test('El plano irregular conserva sus huecos y las coordenadas de las fichas', a
     assert.equal(await cellAt(1, 'D').locator('.token use').last().getAttribute('href'), '#portrait-helmet-orbital-lila');
     assert.equal(await page.locator('#count').textContent(), '1 / 8');
     assert.equal(await cellAt(4, 'C').count(), 0);
-    assert.equal(await page.locator('.board-clue-outlines rect').count(), 2);
+    assert.equal(await page.locator('.board-viewport .board-clue-outlines rect').count(), 2);
 
     const from = cellAt(4, 'B');
     const end = cellAt(4, 'E');

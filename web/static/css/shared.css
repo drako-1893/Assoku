@@ -31,6 +31,14 @@
   --catalog-background: var(--page-background);
 }
 
+/* Fade the previous view over the live page so controls remain interactive. */
+:root.theme-changing { view-transition-name: none; }
+:root.theme-changing::view-transition { pointer-events: none; }
+:root.theme-changing::view-transition-group(root) {
+  animation-duration: 280ms;
+  animation-timing-function: ease-in-out;
+}
+
 @media (forced-colors: none) {
   :root { scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track); }
   * { scrollbar-width: thin; }
@@ -69,6 +77,26 @@ button:not(:disabled) { cursor: pointer; }
   border-bottom: 1px solid var(--line);
 }
 .toolbar-links { display: flex; align-items: center; gap: clamp(.45rem, 2vw, 1rem); }
+.catalog-nav {
+  display: flex;
+  justify-content: center;
+  gap: .3rem;
+  width: fit-content;
+  margin: 0 auto clamp(1.4rem, 3vw, 2.3rem);
+  padding: .25rem;
+  border: 1px solid var(--line);
+  border-radius: .7rem;
+  background: var(--surface);
+}
+.catalog-nav a {
+  padding: .5rem 1.1rem;
+  border-radius: .45rem;
+  color: var(--muted);
+  font-weight: 650;
+  text-decoration: none;
+}
+.catalog-nav a:hover { color: var(--ink); }
+.catalog-nav a[aria-current="page"] { color: var(--accent); background: var(--accent-soft); }
 .toolbar-brand {
   color: var(--accent);
   font: 700 clamp(.9rem, 2.5vw, 1.12rem)/1 ui-monospace, monospace;

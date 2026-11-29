@@ -488,7 +488,33 @@
 .tutorial-demo { display: flex; align-items: center; justify-content: center; gap: .85rem; }
 .tutorial-grid.tutorial-single { grid-template: 1fr / 1fr; width: 4rem; }
 .tutorial-arrow { font-size: 1.5rem; color: var(--accent); }
-.tutorial-note { padding: .15rem .25rem; border-radius: 3px; background: #131f24; color: var(--person-color); font: 800 .85rem/1 ui-monospace, monospace; }
+.tutorial-gestures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+.tutorial-gesture {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 3;
+  justify-items: center;
+  align-items: center;
+  gap: .5rem;
+  padding: .65rem .4rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  background: var(--surface-tint);
+}
+.tutorial-gesture p { align-self: start; font-size: .9rem; }
+.tutorial-tap .note { --note-side: 1.4rem; inline-size: var(--note-side); }
+.tutorial-hold .hold-fill { transform: scaleX(1); }
+.tutorial-press {
+  position: absolute;
+  z-index: 2;
+  width: 1.25rem;
+  aspect-ratio: 1;
+  border: 2px solid #fff3d4;
+  border-radius: 50%;
+  background: #17121f70;
+  box-shadow: 0 0 0 1px #17121f;
+  opacity: 0;
+}
 .tutorial-nav button:disabled { opacity: .48; }
 .level-tip-example {
   display: flex;
@@ -507,7 +533,6 @@
 .color-tip-grid .cell { --room-color: #537687; }
 .color-tip-anchor { --object: url("../resources/anclaje-magnetico-orbital.svg"); }
 .color-tip-seat { --object: url("../resources/asiento-pilotaje-orbital.svg"); }
-.color-tip-match::after { content: ""; position: absolute; inset: 2px; border: 2px solid var(--clue-color); border-radius: .25rem; box-shadow: 0 0 2px #172435; }
 .rules-tip-example figcaption p { margin: .35rem 0 0; color: var(--muted); font-size: .9rem; }
 .level-tip form { justify-content: end; }
 .level-tip button { min-height: 44px; }
@@ -547,6 +572,7 @@
 :root[data-theme="light"] .check-dialog[data-tone="retry"] { --result-tint: var(--action); }
 .check-heading { display: flex; align-items: start; gap: .9rem; }
 .check-heading p { margin: .35rem 0 0; color: var(--muted); line-height: 1.45; }
+.check-heading p:empty { margin: 0; }
 .check-dialog[data-tone="solved"] .check-heading { flex-direction: column; align-items: center; text-align: center; }
 .check-dialog[data-tone="solved"] .check-symbol { width: 3rem; }
 .check-symbol {
@@ -560,6 +586,42 @@
   color: var(--result-accent);
   font: 700 1.6rem/1 system-ui, sans-serif;
 }
+.check-evidence {
+  margin-top: 1rem;
+  padding: clamp(.7rem, 3vw, 1rem);
+  border: 1px solid light-dark(#d6b784, #655337);
+  border-radius: .7rem;
+  background: light-dark(#fff5e3, #302921);
+}
+.check-evidence-heading {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(.65rem, 2.5vw, 1rem);
+}
+.check-evidence-heading h3 { margin: 0; color: var(--ink); font-size: clamp(1rem, 4vw, 1.2rem); }
+.check-evidence-art {
+  display: block;
+  width: clamp(5.15rem, 27vw, 8rem);
+  height: auto;
+  aspect-ratio: 9 / 8;
+  border: 1px solid #9f8056;
+  border-radius: .55rem;
+  background: radial-gradient(ellipse at 38% 26%, #53616a, #232b38 76%);
+}
+.check-evidence-text { margin: .32rem 0 0; color: var(--ink); font-size: .9rem; line-height: 1.4; }
+.check-evidence-destination:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem .45rem;
+  margin: .7rem 0 0;
+  padding-top: .65rem;
+  border-top: 1px dashed light-dark(#c6a87d, #766044);
+  font-size: .82rem;
+  color: light-dark(#775021, #e7bf88);
+}
+.check-evidence-next { color: var(--ink); }
 .check-reveal, .check-score {
   margin-top: 1.15rem;
   padding: .75rem;
@@ -574,7 +636,8 @@
   max-width: 24rem;
   margin-inline: auto;
 }
-.check-person { display: grid; justify-items: center; gap: .45rem; margin: 0; text-align: center; }
+.check-reveal:has(#check-victim[hidden]) { grid-template-columns: minmax(0, 1fr); }
+.check-person:not([hidden]) { display: grid; justify-items: center; gap: .45rem; margin: 0; text-align: center; }
 .check-person figcaption { max-width: 100%; overflow-wrap: anywhere; }
 .check-caption { display: block; color: var(--muted); font-size: .8rem; }
 .check-person .check-portrait {
@@ -634,32 +697,34 @@
   border: 1px solid var(--line);
   border-radius: .5rem;
 }
-.check-dialog form { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: end; }
-.check-dialog[data-tone="solved"] form {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, max-content));
-  justify-content: center;
-  text-align: center;
+.check-dialog form { grid-template-columns: repeat(2, minmax(0, 1fr)); text-align: center; }
+#check-close {
+  grid-column: 2;
+  min-height: 44px;
+  border-color: light-dark(#8faab9, #658299);
+  background: light-dark(#dcebf2, #293e50);
+  color: light-dark(#234156, #d8ecf6);
+  font-weight: 650;
 }
-.check-dialog button { min-height: 44px; }
+#check-close:not(:disabled):hover { border-color: light-dark(#4a748c, #88b1cf); background: light-dark(#cbdfea, #354f66); }
 #check-levels:not([hidden]) {
   display: grid;
+  grid-column: 1;
   place-items: center;
   min-height: 44px;
   padding: .55rem .8rem;
-  border: 1px solid var(--line);
+  border: 1px solid light-dark(#c88c76, #9e6558);
   border-radius: .4rem;
-  background: var(--surface);
-  color: inherit;
+  background: light-dark(#fae4d8, #482e30);
+  color: light-dark(#733e31, #ffcfbb);
+  font-weight: 650;
   text-decoration: none;
 }
-#check-levels:hover { border-color: var(--accent); background: var(--surface-tint); }
+#check-levels:hover { border-color: light-dark(#a6624d, #dd9a82); background: light-dark(#f5d4c4, #5b383a); }
 .check-next:not([hidden]) {
   display: grid;
   grid-column: 1 / -1;
-  justify-self: center;
   place-items: center;
-  width: min(100%, 16rem);
   min-height: 44px;
   padding: .55rem .85rem;
   border: 1px solid var(--result-accent);
@@ -766,6 +831,17 @@
     color-mix(in srgb, var(--person-color) 20%, #101c21));
 }
 .portrait { width: 3.75rem; aspect-ratio: 1; border: var(--portrait-border-width) solid var(--portrait-border-color); font-size: .9rem; }
+.evidence-piece-icon {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  border-radius: inherit;
+  background: linear-gradient(150deg, #ffe3aa, #d7a257);
+  color: #3c281b;
+  font: 800 1.65em/1 ui-monospace, monospace;
+}
+.token.is-evidence { border-radius: .35rem; }
 :is(.portrait, .token, .token-exit, .check-portrait) .character-portrait {
   position: absolute;
   inset: 0;
@@ -937,7 +1013,7 @@
   .check-dialog h2 { font-size: clamp(1.4rem, 5.5vw, 1.8rem); }
   .check-heading { gap: .65rem; }
   .check-symbol { flex-basis: 2.5rem; height: 2.5rem; }
-  .check-dialog form { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+  .check-dialog form { gap: .5rem; }
   .walkthrough-body { grid-template-columns: 1fr; gap: .25rem; }
   .walkthrough-map { width: min(100%, 14rem); margin-inline: auto; }
   .portrait { font-size: .76rem; }
@@ -1012,14 +1088,55 @@
   .session-dialog[open]::backdrop { animation: backdrop-enter 200ms ease-out; }
   .check-culprit:not([hidden]) { animation: game-enter 320ms ease-out; }
   .tool { transition: background-color 130ms, border-color 130ms, transform 130ms; }
+  .theme-changing .tool { transition-property: transform; }
   .board-clue-outlines > * { animation: clue-stroke-pulse 6s ease-in-out infinite; }
+  .color-tip-seat { animation: color-tip-shake 6s ease-in-out infinite; }
   .cell.clue-person:not(.has-placement-conflict) .token { animation: clue-token-pulse 6s ease-in-out infinite; }
+
+  .tutorial-gestures { --gesture-cycle: 4.4s; }
+  .tutorial-tap .tutorial-press { animation: tutorial-tap-press var(--gesture-cycle) linear infinite; }
+  .tutorial-tap .note { animation: tutorial-note-reveal var(--gesture-cycle) linear infinite; }
+  .tutorial-hold :is(.tutorial-press, .hold-indicator) { animation: tutorial-hold-press var(--gesture-cycle) linear infinite; }
+  .tutorial-hold .hold-fill { animation: tutorial-hold-fill var(--gesture-cycle) linear infinite; }
+  .tutorial-hold .tokens { animation: tutorial-token-reveal var(--gesture-cycle) linear infinite; }
+}
+
+@keyframes tutorial-tap-press {
+  0%, 13%, 22%, 100% { opacity: 0; }
+  15%, 19% { opacity: 1; }
+}
+
+@keyframes tutorial-note-reveal {
+  0%, 22%, 93%, 100% { opacity: 0; }
+  25%, 89% { opacity: 1; }
+}
+
+@keyframes tutorial-hold-press {
+  0%, 13%, 49%, 100% { opacity: 0; }
+  15%, 47% { opacity: 1; }
+}
+
+@keyframes tutorial-hold-fill {
+  0%, 15% { transform: scaleX(0); }
+  44%, 100% { transform: scaleX(1); }
+}
+
+@keyframes tutorial-token-reveal {
+  0%, 49%, 93%, 100% { opacity: 0; }
+  53%, 89% { opacity: 1; }
 }
 
 /* Two 1.2s pulses followed by 3.6s at the resting width. */
 @keyframes clue-stroke-pulse {
   0%, 20%, 40%, 100% { stroke-width: 2.5px; }
   10%, 30% { stroke-width: 4px; }
+}
+
+@keyframes color-tip-shake {
+  0%, 7%, 13%, 27%, 33%, 100% { translate: 0; }
+  8.5%, 28.5% { translate: -2px; }
+  10%, 30% { translate: 2px; }
+  11.5%, 31.5% { translate: -1px; }
 }
 
 @keyframes clue-token-pulse {

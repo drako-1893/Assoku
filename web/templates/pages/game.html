@@ -1,4 +1,4 @@
-<main class="case" data-level-id="$level_id">
+<main class="case" data-level-id="$level_id" data-case-sequence="$case_sequence">
   <p id="level-load-status" role="status">Cargando nivel…</p>
   <div id="case-content" hidden>
     <p id="progress-notice" role="status" hidden>No se pudo confirmar el guardado del progreso.</p>
@@ -8,7 +8,7 @@
         <div class="page-toolbar game-toolbar">
           <nav class="toolbar-links" aria-label="Navegación">
             <a class="toolbar-brand game-home" href="/levels" aria-label="Assoku, volver a los niveles">Assoku</a>
-            <a class="game-levels-link" href="/levels"><span aria-hidden="true">←</span> Niveles</a>
+            <a class="game-levels-link" href="$game_back_url"><span aria-hidden="true">←</span> $game_back_label</a>
           </nav>
           $session_controls
         </div>
@@ -22,6 +22,7 @@
             <button id="check" type="button" class="tool check-tool" aria-label="Comprobar" title="Comprobar" disabled><svg class="tool-icon" aria-hidden="true"><use href="#icon-check"/></svg><span class="tool-label">Comprobar</span></button>
             <button id="show-walkthrough" type="button" class="tool" aria-label="Ver solución paso a paso" title="Ver solución paso a paso" aria-haspopup="dialog" aria-controls="walkthrough-dialog"><svg class="tool-icon" aria-hidden="true"><use href="#icon-walkthrough"/></svg><span class="tool-label">Solución</span></button>
             <div id="replay-actions" class="replay-actions" hidden>
+              <button id="review-evidence" type="button" class="tool" aria-label="Ver hallazgo" title="Ver hallazgo" aria-haspopup="dialog" aria-controls="check-result" hidden><svg class="tool-icon" aria-hidden="true"><use href="#icon-walkthrough"/></svg><span class="tool-label">Ver hallazgo</span></button>
               <button id="replay" type="button" class="tool check-tool" aria-label="Volver a jugar" title="Volver a jugar" aria-haspopup="dialog" aria-controls="replay-dialog"><svg class="tool-icon" aria-hidden="true"><use href="#icon-replay"/></svg><span class="tool-label">Volver a jugar</span></button>
               <a id="replay-next" class="tool replay-next" href="$next_level_url" hidden><svg class="tool-icon" aria-hidden="true"><use href="#icon-next"/></svg><span class="tool-label">Siguiente nivel</span></a>
             </div>

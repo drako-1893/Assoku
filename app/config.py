@@ -11,6 +11,7 @@ DATABASE = ROOT / Path(os.environ.get("GAME_DATABASE", "game.sqlite3")).expandus
 GUEST_ONLY = os.environ.get("GAME_GUEST_ONLY") == "true"
 PUBLIC_ACCOUNTS = not GUEST_ONLY and os.environ.get("GAME_PUBLIC_ACCOUNTS") == "true"
 LEVEL_DATA = ROOT / "levels"
+CASE_DATA = ROOT / "cases"
 WEB = ROOT / "web"
 STATIC = WEB / "static"
 RESOURCES = WEB / "resources"

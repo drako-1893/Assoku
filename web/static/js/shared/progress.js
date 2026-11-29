@@ -13,6 +13,13 @@ const gameProgress = (() => {
   let completed = read("guest");
   let queue = Promise.resolve();
 
+  function syncGuestProgress(levels) {
+    const ids = levels.filter(id => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)).join(".");
+    const secure = location.protocol === "https:" ? "; Secure" : "";
+    document.cookie = `assoku_guest_completed=${ids}; Path=/; SameSite=Lax; Max-Age=${ids ? 31536000 : 0}${secure}`;
+  }
+  syncGuestProgress(completed);
+
   function read(key) {
     try {
       const saved = JSON.parse(localStorage.getItem(prefix + key));
@@ -69,6 +76,7 @@ const gameProgress = (() => {
     const key = username ? "account:" + username : "guest";
     completed = merge(read(username ? "pending:" + username : "guest"), profile.completed);
     write(key, completed);
+    if (!username) syncGuestProgress(completed);
     document.dispatchEvent(new Event("gameprogress"));
   }
 
@@ -130,6 +138,7 @@ const gameProgress = (() => {
     }
     if (event.key === prefix + (username ? "account:" + username : "guest")) {
       completed = read(event.key.slice(prefix.length));
+      if (!username) syncGuestProgress(completed);
       document.dispatchEvent(new Event("gameprogress"));
     }
   });
@@ -198,6 +207,7 @@ const gameProgress = (() => {
         if (!username && !write(key, next)) throw new Error("El navegador no pudo guardar el progreso.");
         if (username) write("pending:" + username, merge(read("pending:" + username), [level]));
         completed = next;
+        if (!username) syncGuestProgress(completed);
         if (username) write(key, completed);
         document.dispatchEvent(new Event("gameprogress"));
         if (username) {
@@ -224,7 +234,9 @@ const gameProgress = (() => {
         const guest = merge(read("guest"), username ? [] : completed);
         accept(await request("auth/" + action, "POST", { ...credentials, completed: guest }));
         notifySessionChange();
-        write("guest", read("guest").filter(level => !guest.includes(level)));
+        const remaining = read("guest").filter(level => !guest.includes(level));
+        write("guest", remaining);
+        syncGuestProgress(remaining);
         await sync().catch(reportSyncError);
       });
     },

@@ -1,0 +1,294 @@
+{
+  "version": 2,
+  "type": "caso",
+  "release": "1.3.2",
+  "id": "alcion-comedor",
+  "order": 50,
+  "title": "Comedor",
+  "description": "El pedido de la herramienta salió del Comedor. Reconstruye el servicio de aquella noche alrededor de la mesa de la víctima.",
+  "difficulty": "easy",
+  "size": 8,
+  "cover": "mesa-redonda.svg",
+  "rooms": [
+    {
+      "id": "A",
+      "name": "Cocina",
+      "floor": "baldosa",
+      "color": "#d8b37b"
+    },
+    {
+      "id": "B",
+      "name": "Despensa",
+      "floor": "madera",
+      "color": "#ae8d61"
+    },
+    {
+      "id": "C",
+      "name": "Comedor",
+      "floor": "parquet",
+      "color": "#c7916d"
+    },
+    {
+      "id": "D",
+      "name": "Pasillo de servicio",
+      "floor": "madera",
+      "color": "#8ba5a1"
+    }
+  ],
+  "room_map": [
+    "AAAAABBB",
+    "AAAAABBB",
+    "AAAAABBB",
+    "CCCCCDDD",
+    "CCCCCDDD",
+    "CCCCCDDD",
+    "CCCCCDDD",
+    "CCCCCDDD"
+  ],
+  "tiles": [
+    "##.....#",
+    "......##",
+    "...S....",
+    "........",
+    "S##....B",
+    ".##S....",
+    "B....#..",
+    "....#..."
+  ],
+  "scenery": [
+    {
+      "asset": "mostrador",
+      "row": 1,
+      "column": 1
+    },
+    {
+      "asset": "barril",
+      "row": 1,
+      "column": 8
+    },
+    {
+      "asset": "estante",
+      "row": 2,
+      "column": 7
+    },
+    {
+      "asset": "silla",
+      "row": 3,
+      "column": 4
+    },
+    {
+      "asset": "mesa-redonda",
+      "row": 5,
+      "column": 2
+    },
+    {
+      "asset": "silla",
+      "row": 5,
+      "column": 1
+    },
+    {
+      "asset": "silla",
+      "row": 6,
+      "column": 4
+    },
+    {
+      "asset": "banco",
+      "row": 7,
+      "column": 1
+    },
+    {
+      "asset": "maceta",
+      "row": 8,
+      "column": 5
+    },
+    {
+      "asset": "banco",
+      "row": 5,
+      "column": 8
+    },
+    {
+      "asset": "caja",
+      "row": 7,
+      "column": 6
+    }
+  ],
+  "architecture": [
+    {
+      "row": 3,
+      "column": 5,
+      "side": "east",
+      "kind": "door"
+    },
+    {
+      "row": 3,
+      "column": 1,
+      "side": "south",
+      "kind": "door"
+    },
+    {
+      "row": 3,
+      "column": 6,
+      "side": "south",
+      "kind": "door"
+    },
+    {
+      "row": 6,
+      "column": 5,
+      "side": "east",
+      "kind": "door"
+    }
+  ],
+  "case_resolution": {
+    "kind": "lead",
+    "text": "La víctima reservó mesa para dos. El pase 27 figura como invitado y la cuenta señala el camarote de la víctima.",
+    "evidence": {
+      "title": "Reserva para dos",
+      "format": "reservation"
+    }
+  },
+  "rules": [
+    {
+      "kind": "room_exactly",
+      "room": "B",
+      "count": 1
+    }
+  ],
+  "participants": [
+    {
+      "name": "Iris",
+      "initial": "I",
+      "sex": "female",
+      "color": "#f2b28e",
+      "clues": [
+        {
+          "kind": "column",
+          "number": 2
+        }
+      ]
+    },
+    {
+      "name": "Joel",
+      "initial": "J",
+      "sex": "male",
+      "color": "#adcddd",
+      "clues": [
+        {
+          "kind": "column",
+          "number": 4
+        },
+        {
+          "kind": "northwest",
+          "person": "K"
+        },
+        {
+          "kind": "row",
+          "number": 1
+        }
+      ]
+    },
+    {
+      "name": "Kaia",
+      "initial": "K",
+      "sex": "female",
+      "color": "#e5c47d",
+      "clues": [
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "caja"
+        },
+        {
+          "kind": "southwest",
+          "person": "L"
+        }
+      ]
+    },
+    {
+      "name": "León",
+      "initial": "L",
+      "sex": "male",
+      "color": "#b5b3e6",
+      "clues": [
+        {
+          "kind": "column_distance",
+          "person": "K",
+          "distance": 1
+        },
+        {
+          "kind": "northeast",
+          "person": "K"
+        }
+      ]
+    },
+    {
+      "name": "Pista",
+      "initial": "M",
+      "color": "#e6b76d",
+      "clues": null,
+      "is_evidence": true
+    },
+    {
+      "name": "Néstor",
+      "initial": "N",
+      "sex": "male",
+      "color": "#e2a5be",
+      "clues": [
+        {
+          "kind": "next_to",
+          "object": "S",
+          "asset": "silla"
+        },
+        {
+          "kind": "same_room",
+          "person": "I"
+        },
+        {
+          "kind": "column",
+          "number": 5
+        }
+      ]
+    },
+    {
+      "name": "Olga",
+      "initial": "O",
+      "sex": "female",
+      "color": "#8dd3c8",
+      "clues": [
+        {
+          "kind": "southeast",
+          "person": "J"
+        },
+        {
+          "kind": "southwest",
+          "person": "L"
+        }
+      ]
+    },
+    {
+      "name": "Pablo",
+      "initial": "P",
+      "sex": "male",
+      "color": "#e7a8a3",
+      "clues": [
+        {
+          "kind": "column",
+          "number": 3
+        },
+        {
+          "kind": "row",
+          "number": 4
+        }
+      ]
+    }
+  ],
+  "solution": {
+    "I": 57,
+    "J": 3,
+    "K": 54,
+    "L": 23,
+    "M": 8,
+    "N": 44,
+    "O": 37,
+    "P": 26
+  }
+}
