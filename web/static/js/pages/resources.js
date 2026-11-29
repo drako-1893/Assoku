@@ -26,6 +26,16 @@ const surfaceFloors = {
   water: "agua",
 };
 const examples = {
+  "Avión comercial": {
+    size: [7, 4], floor: "piso-carga-aerea", entry: 3,
+    caption: "Bodega de carga, cabina de pasajeros y puesto de vuelo del Cóndor.",
+    layout: [
+      ["condor-contenedor", 0, 0], ["condor-red-estiba", 1, 0], ["condor-valija-correo", 0, 2],
+      ["condor-panel-carga", 1, 2], ["condor-carrito", 3, 1], ["condor-compartimento", 3, 0],
+      ["condor-butaca", 4, 2], ["condor-asiento-tripulacion", 5, 2],
+      ["condor-consola-vuelo", 5, 0], ["condor-radar", 6, 0],
+    ],
+  },
   "Ferrocarril del Viejo Oeste": {
     size: [8, 4], floor: "tablon-ferroviario", entry: 3,
     caption: "Bodega, salón y puestos de la locomotora del Cobre.",

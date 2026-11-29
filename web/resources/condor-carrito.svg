@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Carrito de servicio</title>
+  <ellipse cx="16" cy="27" rx="10.5" ry="2" fill="#392a3c" opacity=".24"/>
+  <g stroke="#392a3c" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="9.5" cy="25.5" r="2" fill="#46515a"/>
+    <circle cx="22.5" cy="25.5" r="2" fill="#46515a"/>
+    <rect x="6.5" y="8" width="19" height="16.5" rx="2" fill="#6d8294"/>
+    <rect x="6.5" y="5" width="19" height="15.5" rx="2" fill="#a9bac6"/>
+    <path d="M8 5.5h16" stroke="#e49b4f" stroke-width="2"/>
+    <rect x="9" y="9" width="14" height="4" rx=".8" fill="#7b93a6" stroke-width=".85"/>
+    <rect x="9" y="14.5" width="14" height="4" rx=".8" fill="#7b93a6" stroke-width=".85"/>
+  </g>
+</svg>

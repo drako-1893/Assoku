@@ -72,6 +72,13 @@
     #936956;
   box-shadow: 0 0 0 2px #c49a73, 0 0 0 5px #59404d;
 }
+.board-viewport.plane-board {
+  border-radius: .85rem;
+  background:
+    repeating-linear-gradient(90deg, #4b5d6c 0 1px, #778b9b 1px 11px, #687b8a 11px 18px),
+    #687b8a;
+  box-shadow: 0 0 0 2px #b6cad7, 0 0 0 5px #2c3c4b;
+}
 .board-layout { display: grid; aspect-ratio: 1; grid-template: var(--axis) minmax(0, 1fr) / var(--axis) minmax(0, 1fr); }
 .scene, .play-board { min-width: 0; }
 .play-area { display: flex; flex-direction: column; gap: .6rem; }

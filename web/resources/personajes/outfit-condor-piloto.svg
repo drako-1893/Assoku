@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140">
+  <title>Uniforme de piloto</title>
+  <g stroke="#30232d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M45 103Q60 114 75 103l18 5q16 7 18 24H9q2-17 18-24Z" fill="#233a54"/>
+    <path d="M46 103 60 121 74 103l-6 29H52Z" fill="#f5ede0"/>
+    <path d="m24 109 14-5 4 5-15 5zm72 0-14-5-4 5 15 5z" fill="#e8be6b" stroke-width="1.4"/>
+    <path d="m60 110 4 14-4 6-4-6z" fill="#18283b" stroke-width="1.5"/>
+    <path d="M76 119h12m-6-3 3 3 3-3" fill="none" stroke="#f0c875" stroke-width="1.5"/>
+    <circle cx="53" cy="126" r="1.4" fill="#e8be6b" stroke="none"/>
+    <circle cx="67" cy="126" r="1.4" fill="#e8be6b" stroke="none"/>
+  </g>
+</svg>
