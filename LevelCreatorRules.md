@@ -141,6 +141,9 @@ El tipo describe la deducción dominante. **Espacial** se apoya en zonas y objet
 - JSON versión 2 en `levels/<type>/<id>.json`. Lee un caso existente y `app/levels/models.py` para respetar campos, valores permitidos y recursos. Usa un ID nuevo y una portada existente. Indica en `release` la versión de Assoku en que se publica el nivel. Asigna los números de `order` por dificultad creciente y versión descendente, con la secuencia anterior como desempate.
 - El catálogo y la sugerencia de siguiente caso muestran niveles con `release` desde `1.1.0` inclusive. Conserva el ID de cada caso existente para mantener su progreso y su enlace estable. Asigna la versión de publicación actual a los casos nuevos o a los que se vuelvan a publicar tras revisar y validar su dificultad.
 - `room_map` contiene las letras declaradas de las salas. `tiles` usa `.` para suelo, `#` para obstáculo, `~` para agua bloqueada y `S`, `A`, `B`, `P`, `T`, `C` para silla, alfombra, banco, puf, sillón y cama. Toda la huella de una cama individual o doble es ocupable, usa `C` y requiere una entrada en `scenery`.
+- Para recortar el perímetro o abrir huecos interiores, marca cada casilla ausente con `-` en la misma coordenada de `room_map` y `tiles`. Conserva las dimensiones de ambos mapas y los índices de `solution`. Cada fila y columna debe poder alojar una ficha. Los huecos delimitan las salas y quedan fuera de las huellas de `scenery` y de los tramos de `architecture`.
+- Incluye `"tags": ["objetos-por-color"]` en los niveles de dificultad Media para mostrar el consejo visual sobre el color de las pistas y los contornos de los objetos. El consejo aparece al entrar por primera vez en un nivel con esa etiqueta. El navegador recuerda que ya se mostró para ese perfil y comparte el registro entre todos los niveles con la etiqueta.
+- Añade `reglas-del-caso` a `tags` cuando el nivel tenga reglas en `rules`. El consejo explica cómo usar esas condiciones y muestra un ejemplo de recuento en una sala. Cada etiqueta tiene su propio registro de primera visita. Si un nivel tiene varios consejos pendientes, se abren uno tras otro.
 - Para una zona de nado, define el suelo de la sala como `"floor": "agua"` y usa `.` en las casillas donde se puedan colocar fichas.
 - Usa `boundaries` para dar el mismo aspecto al borde compartido por dos zonas vecinas. Cada entrada declara las dos letras en `rooms` y un `kind`: `rim` para un borde de piscina o casco, `line` para una separación pintada y `railing` para una baranda. `architecture` permite sustituir un tramo concreto por un acceso, una puerta o una ventana.
 - Las iniciales del reparto son únicas. Asigna siempre a la víctima la última inicial en orden alfabético entre las letras usadas en el nivel. Por ejemplo, si el reparto usa de A a F, la víctima lleva F. En el JSON, la víctima lleva `clues: null`.
@@ -151,10 +154,38 @@ El tipo describe la deducción dominante. **Espacial** se apoya en zonas y objet
 - Reserva `rules` para las restricciones propias del caso. Usa `"rules": []` cuando las pistas individuales y las mecánicas comunes basten. Usa `seated_exactly` con `count` para los asientos S, B, P y T, `room_exactly` con `room` y `count` para el total de una sala y `empty_rooms_exactly` con `count` para el número de salas vacías. Un `room_exactly` con cero identifica una sala vacía concreta.
 - Las pistas personales `column_distance`, `same_room` y `alone_with` usan `person` para indicar la inicial de la otra persona. `column_distance` añade `distance`, la diferencia absoluta entre columnas. Por ejemplo, `distance: 2` admite dos columnas al este o al oeste. `same_room` exige compartir sala y permite más ocupantes. `alone_with` exige que esas dos personas sean las únicas de la sala, incluida la víctima si es una de las dos.
 - El JSON v2 admite `sex` como campo opcional. El juego elige una combinación estable para cada ficha a partir del ID del nivel, la inicial y el grupo de retratos indicado por `sex`. Las pistas filtradas por sexo requieren ampliar el motor para publicarse. Mientras tanto, descríbelas en la especificación del prototipo. `alone_with` especifica una inicial y `seated_exactly` cuenta a todas las personas sentadas.
-- Para asignar una prenda temática, añade `"outfit": "nombre"` al participante y su capa SVG en `web/resources/personajes/outfit-nombre.svg`. Usa la misma geometría de busto y el mismo `viewBox` de las prendas del catálogo.
+- Para vestir a un participante, usa `"outfit": "nombre"` con `web/resources/personajes/outfit-nombre.svg`. Para superponer un casco, usa `"helmet": "nombre"` con `web/resources/personajes/helmet-nombre.svg`. Ambos campos son opcionales. Usa el `viewBox="0 0 120 140"` del catálogo. El casco se dibuja encima del peinado. Un `fill-opacity` bajo en el visor permite ver el rostro. Incluye un `<title>` en cada SVG para que Recursos muestre su nombre y su ID.
 - Usa `room_access` con `room` y `group` para reservar el acceso de una sala a un grupo. Sus integrantes pueden estar en otras zonas. Identifica el grupo de cada participante con el campo opcional `group`. `everyone_accompanied` permite salas vacías y exige al menos dos personas en cada sala ocupada. Los recuentos y el acceso incluyen a la víctima.
 - El jugador puede colocar a la víctima en cualquier momento. Resalta las iniciales de quienes intervienen en cada deducción y graba en el plano de la explicación solo posiciones confirmadas hasta ese paso. Las coordenadas empiezan en 1. El índice en `solution` es `(fila - 1) * size + (columna - 1)`.
 - Ejecuta `python -m app.levels.walkthrough` después de incorporar los casos al catálogo. Para prototipos con reglas extendidas, especifica esas condiciones y usa un solucionador que las implemente.
+
+### Recursos de Estación orbital
+
+Consulta **Recursos → Estación orbital** para ver las huellas de los objetos y **Recursos → Texturas** para ver los suelos repetidos en 3 × 3. Usa `"theme": "space"` para mostrar el fondo estrellado detrás del plano. En un plano irregular, el fondo se ve a través de los huecos. El meteoro y el asteroide respetan la preferencia de movimiento reducido.
+
+| `asset` en `scenery` | Huella | Símbolo en `tiles` |
+| --- | --- | --- |
+| `consola-navegacion-orbital` | 2 × 1 | `#` |
+| `traje-eva-orbital` | 1 × 1 | `#` |
+| `estacion-diagnostico-orbital` | 2 × 1 | `#` |
+| `visor-panoramico-orbital` | 2 × 1 | `.` |
+| `anclaje-magnetico-orbital` | 1 × 1 | `B` |
+| `asiento-pilotaje-orbital` | 1 × 1 | `S` |
+| `asiento-emergencia-orbital` | 1 × 1 | `T` |
+| `plataforma-observacion-orbital` | 2 × 1 | `A` |
+
+Para nombrar un objeto en una pista, añade su `asset`, por ejemplo `{"kind":"on","object":"B","asset":"anclaje-magnetico-orbital"}`. La portada `consola-navegacion-orbital.svg` también se puede reutilizar.
+
+| `floor` de la sala | Aspecto |
+| --- | --- |
+| `cubierta-orbital` | Chapa lisa con juntas longitudinales |
+| `aleacion-orbital` | Paneles metálicos escalonados |
+| `rejilla-tecnica` | Suelo ventilado de taller |
+| `pasarela-orbital` | Franjas antideslizantes |
+
+Los cuatro suelos se repiten en ambos ejes. Usa `color` en la sala para teñirlos. Para registrar otro suelo, añade `suelo-<id>.svg`, una entrada en `floorTextures` de `web/static/data/scenery.json` y el ID en `Room.floor`. Comprueba en Recursos que los bordes opuestos coincidan al repetirlo.
+
+En **Recursos → Trajes y cascos** se pueden ver las capas y abrir sus SVG. Los trajes orbitales son `orbital-navegacion`, `orbital-mantenimiento` y `orbital-ciencias`. Los cascos con visores translúcidos son `orbital-cian`, `orbital-ambar` y `orbital-lila`. Puedes combinar cualquier traje con cualquier casco, por ejemplo `{"outfit":"orbital-ciencias","helmet":"orbital-cian"}`.
 
 ## Prompt reutilizable
 
@@ -174,7 +205,9 @@ la forma contribuya a una deducción y comprueba el espacio para los rótulos.
 Si un rótulo menciona un color, usa ese color para el suelo de la sala.
 Consulta Recursos y elige texturas y objetos propios de cada zona. Relaciona
 la portada con un elemento reconocible del plano y rota los recursos entre
-casos. Usa mesas donde tengan una función y agrupa las alfombras contiguas
+casos. Cuando crees un recurso, déjalo disponible en Recursos y documenta en
+esta guía su ID y cómo usarlo en otro nivel. Usa mesas donde tengan una función
+y agrupa las alfombras contiguas
 del mismo patrón como una sola pieza modular. En un muelle, coloca la lancha
 sobre el agua y los accesorios de trabajo donde se usen. Registra las huellas
 en scenery y apoya las pistas en los objetos que aparezcan en el tablero.
@@ -201,8 +234,9 @@ a la especificación del prototipo.
 En motor_actual, usa un tablero cuadrado del tamaño de la dificultad
 (very_easy 6, easy 8, medium 10, hard 12, expert 16). Coloca N personas con iniciales únicas,
 exactamente una por fila y columna y una víctima sin pista individual. Cada
-casilla pertenece a una zona conectada por lados y los obstáculos son
-inocupables. La víctima comparte zona con exactamente una persona.
+casilla del plano pertenece a una zona conectada por lados. Los obstáculos son
+inocupables. Usa `-` en ambos mapas si el diseño tiene huecos. La víctima comparte
+zona con exactamente una persona.
 Formula las pistas y reglas del caso con información propia de ese nivel.
 Omite las mecánicas comunes y sus consecuencias automáticas, como el límite
 de una persona por fila y columna o la ocupación de todos los ejes en N × N

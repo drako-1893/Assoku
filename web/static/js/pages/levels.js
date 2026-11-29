@@ -107,7 +107,9 @@ async function loadCatalog() {
       card.dataset.levelId = level.id;
       card.dataset.difficulty = level.difficulty;
       card.querySelector("img").src = new URL(`../../resources/${level.cover}`, import.meta.url).href;
-      card.querySelector(".level-difficulty").textContent = difficulties[level.difficulty];
+      const difficulty = difficulties[level.difficulty];
+      card.querySelector(".level-difficulty").textContent = level.type === "experimental"
+        ? `${difficulty} · Experimental` : difficulty;
       const release = card.querySelector(".level-release");
       release.textContent = `v${level.release}`;
       release.title = `Publicado en la versión ${level.release}`;

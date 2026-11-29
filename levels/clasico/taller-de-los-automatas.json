@@ -1,6 +1,7 @@
 {
   "version": 2,
   "type": "clasico",
+  "tags": ["reglas-del-caso"],
   "theme": "repair",
   "id": "taller-de-los-automatas",
   "order": 18,

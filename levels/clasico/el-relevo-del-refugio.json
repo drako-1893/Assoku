@@ -1,6 +1,7 @@
 {
   "version": 2,
   "type": "clasico",
+  "tags": ["reglas-del-caso"],
   "id": "el-relevo-del-refugio",
   "order": 37,
   "title": "El relevo del refugio",

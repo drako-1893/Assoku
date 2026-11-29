@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140">
+  <title>Traje orbital de ciencias</title>
+  <g stroke="#2b3a49" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M44 101q16 8 32 0l17 7q15 7 19 24H8q4-17 19-24Z" fill="#86ada5"/>
+    <path d="m28 108 12-5 8 15-4 14H16l5-14zm64 0-12-5-8 15 4 14h28l-5-14z" fill="#c3d5ce"/>
+    <path d="M43 102q17 8 34 0l-2 9q-15 7-30 0z" fill="#4e716f"/>
+    <path d="M51 116h18l4 16H47Z" fill="#638c89" stroke-width="1.5"/>
+    <path d="M59 119h2v3h3v2h-3v3h-2v-3h-3v-2h3z" fill="#d7f0dd" stroke="none"/>
+    <path d="M23 122h14m46 0h14" stroke="#7196a6" stroke-width="1.9"/>
+  </g>
+</svg>

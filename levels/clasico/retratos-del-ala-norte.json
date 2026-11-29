@@ -1,6 +1,7 @@
 {
   "version": 2,
   "type": "clasico",
+  "tags": ["objetos-por-color", "reglas-del-caso"],
   "theme": "museum",
   "id": "retratos-del-ala-norte",
   "order": 30,

@@ -1,6 +1,7 @@
 {
   "version": 2,
   "type": "clasico",
+  "tags": ["reglas-del-caso"],
   "id": "la-ultima-noche-de-la-emisora",
   "order": 39,
   "title": "La última noche de la emisora",

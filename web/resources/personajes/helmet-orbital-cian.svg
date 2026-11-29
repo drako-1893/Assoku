@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140">
+  <title>Casco orbital con visor cian</title>
+  <path d="M18 56C18 29 35 13 60 13s42 16 42 43v10c0 17-9 30-25 37l-12 3H55l-12-3C27 96 18 83 18 66Zm8 1c0-22 14-36 34-36s34 14 34 36v8c0 14-8 24-22 30l-7 2H55l-7-2C34 89 26 79 26 65Z" fill="#afc7d4" fill-rule="evenodd" stroke="#26384d" stroke-width="2.6"/>
+  <path d="M26 57c0-22 14-36 34-36s34 14 34 36v8c0 14-8 24-22 30l-7 2H55l-7-2C34 89 26 79 26 65Z" fill="#83ddec" fill-opacity=".23" stroke="#457b92" stroke-width="1.4"/>
+  <path d="M31 47q4-13 15-19m5-2 5-1m23 62q9-6 11-17" fill="none" stroke="#eefcff" stroke-linecap="round" stroke-width="2.7" opacity=".86"/>
+  <path d="M17 54h8l2 5v12l-3 5h-7l-3-5V59Zm86 0h-8l-2 5v12l3 5h7l3-5V59Z" fill="#60869d" stroke="#26384d" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M18 61h4m76 0h4M52 101h16" fill="none" stroke="#b9f4f4" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

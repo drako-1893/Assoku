@@ -1,0 +1,109 @@
+{
+  "version": 2,
+  "type": "clasico",
+  "tags": ["objetos-por-color"],
+  "id": "la-estacion-en-espiral",
+  "order": 48,
+  "title": "La estación en espiral",
+  "description": "Cuatro módulos y tres pasarelas rodean el vacío. Cuando se apagó la baliza, encontraron a Helena sin vida. Reconstruye dónde estaba la tripulación en ese momento.",
+  "difficulty": "easy",
+  "release": "1.3.3",
+  "size": 8,
+  "cover": "consola-navegacion-orbital.svg",
+  "theme": "space",
+  "rooms": [
+    {"id": "A", "name": "Puente", "floor": "cubierta-orbital", "color": "#476789"},
+    {"id": "B", "name": "Oeste", "floor": "pasarela-orbital", "color": "#3c566d"},
+    {"id": "C", "name": "Control", "floor": "cubierta-orbital", "color": "#5e557a"},
+    {"id": "D", "name": "Taller", "floor": "rejilla-tecnica", "color": "#675c55"},
+    {"id": "E", "name": "Este", "floor": "pasarela-orbital", "color": "#3c566d"},
+    {"id": "F", "name": "Mirador", "floor": "cubierta-orbital", "color": "#396d70"},
+    {"id": "G", "name": "Enlace", "floor": "pasarela-orbital", "color": "#3c566d"}
+  ],
+  "room_map": [
+    "AAAA-CCC",
+    "AAA--CCC",
+    "AAA--CCC",
+    "-B--CCE-",
+    "DB----EF",
+    "DDD--FFF",
+    "DDDGGFFF",
+    "DDD--FFF"
+  ],
+  "tiles": [
+    "....-##.",
+    "B..--S..",
+    "#B.--..S",
+    "-.--S..-",
+    "..----..",
+    ".##--..T",
+    "..T.....",
+    "...--AA."
+  ],
+  "scenery": [
+    {"asset": "consola-navegacion-orbital", "row": 1, "column": 6},
+    {"asset": "anclaje-magnetico-orbital", "row": 2, "column": 1},
+    {"asset": "asiento-pilotaje-orbital", "row": 2, "column": 6},
+    {"asset": "traje-eva-orbital", "row": 3, "column": 1},
+    {"asset": "anclaje-magnetico-orbital", "row": 3, "column": 2},
+    {"asset": "asiento-pilotaje-orbital", "row": 3, "column": 8},
+    {"asset": "asiento-pilotaje-orbital", "row": 4, "column": 5},
+    {"asset": "estacion-diagnostico-orbital", "row": 6, "column": 2},
+    {"asset": "visor-panoramico-orbital", "row": 6, "column": 6},
+    {"asset": "asiento-emergencia-orbital", "row": 6, "column": 8},
+    {"asset": "asiento-emergencia-orbital", "row": 7, "column": 3},
+    {"asset": "plataforma-observacion-orbital", "row": 8, "column": 6}
+  ],
+  "architecture": [
+    {"row": 3, "column": 2, "side": "south", "kind": "opening"},
+    {"row": 3, "column": 7, "side": "south", "kind": "opening"},
+    {"row": 5, "column": 1, "side": "east", "kind": "opening"},
+    {"row": 5, "column": 7, "side": "south", "kind": "opening"},
+    {"row": 7, "column": 3, "side": "east", "kind": "opening"},
+    {"row": 7, "column": 5, "side": "east", "kind": "opening"}
+  ],
+  "participants": [
+    {
+      "name": "Ada", "initial": "A", "sex": "female", "color": "#91cfce",
+      "outfit": "orbital-navegacion", "helmet": "orbital-cian",
+      "clues": [{"kind": "row", "number": 3}, {"kind": "on", "object": "B", "asset": "anclaje-magnetico-orbital"}]
+    },
+    {
+      "name": "Bruno", "initial": "B", "sex": "male", "color": "#c8ace5",
+      "outfit": "orbital-mantenimiento", "helmet": "orbital-ambar",
+      "clues": [{"kind": "row", "number": 7}, {"kind": "on", "object": "T", "asset": "asiento-emergencia-orbital"}]
+    },
+    {
+      "name": "Celia", "initial": "C", "sex": "female", "color": "#e8bc88",
+      "outfit": "orbital-ciencias", "helmet": "orbital-lila",
+      "clues": [{"kind": "room", "room": "C"}, {"kind": "on", "object": "S", "asset": "asiento-pilotaje-orbital"}, {"kind": "room_corner"}]
+    },
+    {
+      "name": "Diana", "initial": "D", "sex": "female", "color": "#a5d795",
+      "outfit": "orbital-navegacion", "helmet": "orbital-lila",
+      "clues": [{"kind": "row", "number": 1}, {"kind": "room", "room": "A"}]
+    },
+    {
+      "name": "Emilio", "initial": "E", "sex": "male", "color": "#e596a2",
+      "outfit": "orbital-mantenimiento", "helmet": "orbital-cian",
+      "clues": [{"kind": "next_to", "object": "#", "asset": "estacion-diagnostico-orbital"}]
+    },
+    {
+      "name": "Félix", "initial": "F", "sex": "male", "color": "#aabdf1",
+      "outfit": "orbital-ciencias", "helmet": "orbital-cian",
+      "clues": [{"kind": "room", "room": "C"}, {"kind": "on", "object": "S", "asset": "asiento-pilotaje-orbital"}, {"kind": "north", "person": "C"}]
+    },
+    {
+      "name": "Gael", "initial": "G", "sex": "male", "color": "#e8dc8e",
+      "outfit": "orbital-ciencias", "helmet": "orbital-ambar",
+      "clues": [{"kind": "room", "room": "F"}, {"kind": "on", "object": "A", "asset": "plataforma-observacion-orbital"}]
+    },
+    {
+      "name": "Helena", "initial": "H", "sex": "female", "color": "#edafd3",
+      "outfit": "orbital-navegacion", "helmet": "orbital-ambar",
+      "clues": null
+    }
+  ],
+  "rules": [],
+  "solution": {"A": 17, "B": 50, "C": 28, "D": 3, "E": 40, "F": 13, "G": 62, "H": 39}
+}

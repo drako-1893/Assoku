@@ -16,6 +16,8 @@ catalog = json.loads((STATIC / "data" / "scenery.json").read_text(encoding="utf-
 SCENERY_ASSETS = {asset["id"]: asset for group in catalog["assetRooms"].values() for asset in group}
 PORTRAIT_OUTFITS = frozenset(path.stem.removeprefix("outfit-")
                             for path in (RESOURCES / "personajes").glob("outfit-*.svg"))
+PORTRAIT_HELMETS = frozenset(path.stem.removeprefix("helmet-")
+                            for path in (RESOURCES / "personajes").glob("helmet-*.svg"))
 
 
 def scenery_symbol(asset: dict) -> str:
@@ -28,7 +30,8 @@ RoomId = Annotated[str, Field(pattern=r"^[A-Z]$")]
 RoomTypeId = Annotated[str, Field(pattern=LEVEL_SLUG)]
 Difficulty = Literal["very_easy", "easy", "medium", "hard", "expert"]
 BOARD_SIZES = {"very_easy": 6, "easy": 8, "medium": 10, "hard": 12, "expert": 16}
-BLOCKED_TILES = frozenset("#~")
+MISSING_CELL = "-"
+BLOCKED_TILES = frozenset({"#", "~", MISSING_CELL})
 DIRECTION_ORDER = {
     "north": ((0, True),),
     "south": ((0, False),),
@@ -48,7 +51,8 @@ class LevelModel(BaseModel):
 class LevelSummary(LevelModel):
     id: LevelId = Field(pattern=LEVEL_SLUG)
     type: str = Field(default=DEFAULT_LEVEL_TYPE, pattern=LEVEL_SLUG)
-    theme: Literal["archive", "greenhouse", "museum", "arcade", "repair"] = "archive"
+    tags: list[Annotated[str, Field(pattern=LEVEL_SLUG)]] = Field(default_factory=list)
+    theme: Literal["archive", "greenhouse", "museum", "arcade", "repair", "space"] = "archive"
     order: int = Field(ge=1)
     release: str = Field(default=FIRST_RELEASE, pattern=r"^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$")
     title: str = Field(min_length=1)
@@ -82,6 +86,7 @@ class Room(LevelModel):
     room_type: RoomTypeId | None = None
     floor: Literal[
         "arena", "piedra", "cesped", "madera", "baldosa", "asfalto", "agua", "pista", "parquet", "adoquin",
+        "aleacion-orbital", "cubierta-orbital", "rejilla-tecnica", "pasarela-orbital",
     ] = "baldosa"
     obstacle_asset: str = "caja"
     rug_asset: Literal["alfombra", "alfombra-cuadros"] = "alfombra"
@@ -231,11 +236,14 @@ class Participant(LevelModel):
     clues: list[Clue] | None = Field(min_length=1)
     group: str | None = Field(default=None, min_length=1)
     outfit: str | None = None
+    helmet: str | None = None
 
     @model_validator(mode="after")
-    def validate_outfit(self):
+    def validate_portrait_equipment(self):
         if self.outfit is not None and self.outfit not in PORTRAIT_OUTFITS:
             raise ValueError("La vestimenta debe identificar una capa de retrato existente.")
+        if self.helmet is not None and self.helmet not in PORTRAIT_HELMETS:
+            raise ValueError("El casco debe identificar una capa de retrato existente.")
         return self
 
 
@@ -268,7 +276,7 @@ class PlayableLevel(LevelSummary):
             if len(grid) != self.size or any(len(row) != self.size for row in grid):
                 raise ValueError("Cada mapa debe tener las dimensiones indicadas en size.")
         codes = {room.id for room in self.rooms}
-        if len(codes) != len(self.rooms) or set("".join(self.room_map)) != codes:
+        if len(codes) != len(self.rooms) or set("".join(self.room_map)) - {MISSING_CELL} != codes:
             raise ValueError("El mapa debe utilizar exactamente los identificadores de sala declarados.")
         type_ids = {room_type.id for room_type in self.room_types}
         if len(type_ids) != len(self.room_types):
@@ -276,14 +284,18 @@ class PlayableLevel(LevelSummary):
         used_type_ids = {room.room_type for room in self.rooms if room.room_type is not None}
         if used_type_ids - type_ids:
             raise ValueError("Una sala hace referencia a un tipo de sala no declarado.")
-        if set("".join(self.tiles)) - set(".#~SABPTC"):
+        if set("".join(self.tiles)) - (set(".SABPTC") | BLOCKED_TILES):
             raise ValueError("El mapa de objetos contiene símbolos desconocidos.")
+        if any((room == MISSING_CELL) != (tile == MISSING_CELL)
+               for rooms, tiles in zip(self.room_map, self.tiles) for room, tile in zip(rooms, tiles)):
+            raise ValueError("Las casillas ausentes deben marcarse con '-' en room_map y tiles.")
         neighboring_rooms = {
             frozenset((room, self.room_map[yy][xx]))
             for y, row in enumerate(self.room_map)
             for x, room in enumerate(row)
             for yy, xx in ((y + 1, x), (y, x + 1))
             if yy < self.size and xx < self.size and room != self.room_map[yy][xx]
+            and room != MISSING_CELL and self.room_map[yy][xx] != MISSING_CELL
         }
         pairs = [frozenset(boundary.rooms) for boundary in self.boundaries]
         if len(set(pairs)) != len(pairs) or set(pairs) - neighboring_rooms:
@@ -292,7 +304,10 @@ class PlayableLevel(LevelSummary):
         for edge in self.architecture:
             y, x = edge.row - 1, edge.column - 1
             next_y, next_x = y + (edge.side == "south"), x + (edge.side == "east")
-            if next_y >= self.size or next_x >= self.size or self.room_map[y][x] == self.room_map[next_y][next_x]:
+            if next_y >= self.size or next_x >= self.size:
+                raise ValueError("Cada elemento de architecture debe separar dos salas del tablero.")
+            adjacent = {self.room_map[y][x], self.room_map[next_y][next_x]}
+            if len(adjacent) != 2 or MISSING_CELL in adjacent:
                 raise ValueError("Cada elemento de architecture debe separar dos salas del tablero.")
             if (y, x, edge.side) in edges:
                 raise ValueError("Dos elementos de architecture ocupan el mismo borde.")
@@ -302,6 +317,8 @@ class PlayableLevel(LevelSummary):
         for y, x in self.scenery_cells:
             if not (0 <= y < self.size and 0 <= x < self.size):
                 raise ValueError("Un recurso de scenery sale del tablero.")
+            if self.tiles[y][x] == MISSING_CELL:
+                raise ValueError("Un recurso de scenery ocupa una casilla ausente.")
         for placement in self.scenery:
             asset = SCENERY_ASSETS[placement.asset]
             cells = placement.footprint()

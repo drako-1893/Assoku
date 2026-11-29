@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140">
+  <title>Traje orbital de navegación</title>
+  <g stroke="#253649" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M44 101q16 8 32 0l16 6q16 7 20 25H8q4-18 20-25Z" fill="#94b7c7"/>
+    <path d="m28 107 12-4 8 13-7 16H16l6-17zm64 0-12-4-8 13 7 16h25l-6-17z" fill="#deeaed"/>
+    <path d="M42 102q18 8 36 0l-3 8q-15 8-30 0z" fill="#4c667d"/>
+    <path d="M56 115h8l3 17H53Z" fill="#597f96" stroke-width="1.5"/>
+    <path d="M22 118h15m46 0h15" stroke="#4d95a8" stroke-width="2"/>
+    <path d="M78 118h9v7h-9Z" fill="#457285" stroke-width="1.4"/>
+    <path d="M80 121.5h5" stroke="#a8f0eb" stroke-width="1.35"/>
+  </g>
+</svg>

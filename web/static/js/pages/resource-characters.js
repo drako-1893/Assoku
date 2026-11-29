@@ -1,4 +1,4 @@
-import { createPortrait, portraitLayerUrl } from "../shared/portraits.js";
+import { createPortrait, portraitAssetUrl, portraitLayerUrl } from "../shared/portraits.js";
 
 const variantNumbers = (count) => Array.from({ length: count }, (_, index) => index + 1);
 const layerGroups = [
@@ -68,5 +68,26 @@ export function renderCharacterCatalog(container) {
       section.append(...combinations(sex, base));
     }
     container.append(section);
+  }
+}
+
+export function renderPortraitEquipment(container) {
+  const equipment = JSON.parse(container.dataset.equipment);
+  for (const [kind, label] of [["outfit", "Trajes"], ["helmet", "Cascos"]]) {
+    const heading = document.createElement("h3");
+    heading.textContent = label;
+    const list = document.createElement("ul");
+    list.className = "character-grid character-equipment-grid";
+    for (const { id, name } of equipment[kind]) {
+      const sample = document.createElement("li");
+      const link = document.createElement("a");
+      link.textContent = name;
+      link.href = portraitAssetUrl(`${kind}-${id}`);
+      const identifier = document.createElement("code");
+      identifier.textContent = id;
+      sample.append(createPortrait("female", 2, 3, 4, { [kind]: id }), link, identifier);
+      list.append(sample);
+    }
+    container.append(heading, list);
   }
 }

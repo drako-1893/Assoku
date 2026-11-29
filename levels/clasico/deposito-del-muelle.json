@@ -1,6 +1,7 @@
 {
   "version": 2,
   "type": "clasico",
+  "tags": ["reglas-del-caso"],
   "theme": "archive",
   "id": "deposito-del-muelle",
   "order": 20,

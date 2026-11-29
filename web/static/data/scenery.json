@@ -9,6 +9,16 @@
       {"id":"torre-playa","name":"Torre de vigilancia","role":"obstacle","size":[2,2],"clueLabel":"una torre de vigilancia"},
       {"id":"tabla-surf","name":"Tabla de surf","role":"obstacle","clueLabel":"una tabla de surf"}
     ],
+    "Estación orbital": [
+      {"id":"consola-navegacion-orbital","name":"Consola de navegación","role":"obstacle","size":[2,1],"clueLabel":"una consola de navegación"},
+      {"id":"traje-eva-orbital","name":"Traje EVA en soporte","role":"obstacle","clueLabel":"un traje EVA"},
+      {"id":"estacion-diagnostico-orbital","name":"Estación de diagnóstico","role":"obstacle","size":[2,1],"clueLabel":"una estación de diagnóstico"},
+      {"id":"visor-panoramico-orbital","name":"Visor panorámico","role":"decor","size":[2,1]},
+      {"id":"anclaje-magnetico-orbital","name":"Anclaje magnético","role":"support","tile":"B","clueLabel":"un anclaje magnético"},
+      {"id":"asiento-pilotaje-orbital","name":"Asiento de pilotaje","role":"support","tile":"S","clueLabel":"un asiento de pilotaje"},
+      {"id":"asiento-emergencia-orbital","name":"Asiento de emergencia","role":"support","tile":"T","clueLabel":"un asiento de emergencia"},
+      {"id":"plataforma-observacion-orbital","name":"Plataforma de observación","role":"support","tile":"A","size":[2,1],"clueLabel":"una plataforma de observación"}
+    ],
     "Sala X · Generales": [
       {"id":"silla","name":"Silla","role":"support","tile":"S"},
       {"id":"alfombra","name":"Alfombra · Rombos","role":"support","modular":true,"shape":["#"],"tile":"A"},
@@ -162,6 +172,10 @@
     {"id":"agua","name":"Agua","color":"#326878"},
     {"id":"pista","name":"Pista de atletismo","color":"#985749"},
     {"id":"parquet","name":"Parquet","color":"#b08167"},
-    {"id":"adoquin","name":"Adoquines","color":"#9c897b"}
+    {"id":"adoquin","name":"Adoquines","color":"#9c897b"},
+    {"id":"aleacion-orbital","name":"Paneles de aleación","color":"#526b83"},
+    {"id":"cubierta-orbital","name":"Cubierta orbital lisa","color":"#526b83"},
+    {"id":"rejilla-tecnica","name":"Rejilla técnica","color":"#55585e"},
+    {"id":"pasarela-orbital","name":"Pasarela presurizada","color":"#466477"}
   ]
 }

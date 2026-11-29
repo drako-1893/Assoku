@@ -1,6 +1,7 @@
 {
   "version": 2,
   "type": "clasico",
+  "tags": ["objetos-por-color", "reglas-del-caso"],
   "theme": "arcade",
   "id": "feria-de-los-faroles",
   "order": 31,

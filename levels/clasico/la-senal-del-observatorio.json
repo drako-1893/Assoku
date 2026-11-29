@@ -1,6 +1,7 @@
 {
   "version": 2,
   "type": "clasico",
+  "tags": ["reglas-del-caso"],
   "theme": "repair",
   "id": "la-senal-del-observatorio",
   "order": 46,

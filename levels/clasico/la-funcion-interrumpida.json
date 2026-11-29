@@ -1,6 +1,7 @@
 {
   "version": 2,
   "type": "clasico",
+  "tags": ["reglas-del-caso"],
   "theme": "arcade",
   "id": "la-funcion-interrumpida",
   "order": 45,

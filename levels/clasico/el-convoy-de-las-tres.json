@@ -1,6 +1,7 @@
 {
   "version": 2,
   "type": "clasico",
+  "tags": ["reglas-del-caso"],
   "id": "el-convoy-de-las-tres",
   "order": 44,
   "title": "El convoy de las 03:17",

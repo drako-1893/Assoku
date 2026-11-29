@@ -1,6 +1,7 @@
 from contextlib import closing
 from functools import cache
 from html import escape
+from json import dumps
 from string import Template
 from xml.etree import ElementTree
 
@@ -10,6 +11,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 from .accounts.store import ADMIN_ROLE, account_role, connect, current_user
 from .config import APP_VERSION, GUEST_ONLY, STATIC_PREFIX, WEB
 from .levels.catalog import is_catalog_visible, next_catalog_level
+from .levels.models import PORTRAIT_HELMETS, PORTRAIT_OUTFITS
 
 
 router = APIRouter(include_in_schema=False)
@@ -33,8 +35,21 @@ def portrait_sprite() -> str:
     return '<svg class="tool-symbols" aria-hidden="true"><defs>' + "".join(layers) + '</defs></svg>'
 
 
+@cache
+def portrait_equipment_data() -> str:
+    directory = WEB / "resources" / "personajes"
+    equipment = {}
+    for kind, variants in (("outfit", PORTRAIT_OUTFITS), ("helmet", PORTRAIT_HELMETS)):
+        equipment[kind] = []
+        for variant in sorted(variants):
+            artwork = ElementTree.parse(directory / f"{kind}-{variant}.svg")
+            equipment[kind].append({"id": variant, "name": artwork.findtext("{*}title") or variant})
+    return escape(dumps(equipment, ensure_ascii=False))
+
+
 def render_page(
     page, title, description, *, components=None, body_class="", styles=(), level_id="", next_level_url="",
+    portrait_equipment="",
 ) -> HTMLResponse:
     # Template values come from these routes and local fragments, never from a request.
     fragments = {
@@ -45,6 +60,7 @@ def render_page(
     layout = Template((TEMPLATES / "layout.html").read_text(encoding="utf-8"))
     body = view.substitute(
         fragments, app_version=APP_VERSION, level_id=escape(level_id), next_level_url=escape(next_level_url),
+        portrait_equipment=portrait_equipment,
     ).rstrip()
     if page == "game":
         body += "\n" + portrait_sprite()
@@ -117,6 +133,7 @@ def render_game_page(level, request: Request):
             "board": "game/board",
             "roster": "game/roster",
             "help": "game/help",
+            "level_tip": "game/level_tip",
             "result": "game/result",
             "walkthrough": "game/walkthrough",
         },
@@ -142,7 +159,8 @@ def resources_page(request: Request):
                                 headers={"Cache-Control": "no-store"})
     response = render_page(
         "resources", "Catálogo de recursos", "Explora los recursos gráficos de Assoku.",
-        styles=("scenery", "resources"),
+        styles=("scenery", "resources", "character-catalog"),
+        portrait_equipment=portrait_equipment_data(),
     )
     response.headers["Cache-Control"] = "no-store"
     return response

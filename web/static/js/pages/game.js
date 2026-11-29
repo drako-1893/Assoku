@@ -1,4 +1,5 @@
 import { startGame } from "../game/controller.js";
+import { showLevelTips } from "../game/level-tip.js";
 import { mountWalkthrough } from "../game/walkthrough.js";
 import { hasSavedDraft } from "../shared/drafts.js";
 import { gameProgress } from "../shared/progress.js";
@@ -42,6 +43,7 @@ async function loadGame(welcomeFinished) {
         openTutorial();
       }
       gameProgress.rememberTutorial();
+      showLevelTips(level.tags ?? []);
     });
   } catch (error) {
     console.error("No se pudo cargar el nivel.", error);

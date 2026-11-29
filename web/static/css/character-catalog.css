@@ -27,3 +27,5 @@
   border-radius: .25rem;
   background: #514450;
 }
+.character-equipment-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.25rem), 1fr)); }
+.character-equipment-grid code { display: block; margin-top: .25rem; color: var(--muted); overflow-wrap: anywhere; }

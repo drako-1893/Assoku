@@ -1,6 +1,7 @@
 {
   "version": 2,
   "type": "clasico",
+  "tags": ["reglas-del-caso"],
   "theme": "greenhouse",
   "id": "vivero-bajo-la-lluvia",
   "order": 17,
