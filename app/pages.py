@@ -10,7 +10,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 
 from .accounts.store import ADMIN_ROLE, account_role, connect, current_user
 from .cases import case_scene_available, completed_case_scenes, next_playable_level
-from .config import APP_VERSION, GUEST_ONLY, STATIC_PREFIX, WEB
+from .config import APP_VERSION, DEV_MODE, GUEST_ONLY, STATIC_PREFIX, WEB
 from .levels.catalog import is_catalog_visible
 from .levels.models import PORTRAIT_HELMETS, PORTRAIT_OUTFITS
 
@@ -63,6 +63,8 @@ def render_page(
             levels_current=' aria-current="page"' if page == "levels" else "",
             cases_current=' aria-current="page"' if page == "cases" else "",
         )
+    if page == "game":
+        fragments.setdefault("developer_panel", "")
     view = Template((TEMPLATES / "pages" / f"{page}.html").read_text(encoding="utf-8"))
     layout = Template((TEMPLATES / "layout.html").read_text(encoding="utf-8"))
     body = view.substitute(
@@ -172,6 +174,7 @@ def render_game_page(level, request: Request):
             "level_tip": "game/level_tip",
             "result": "game/result",
             "walkthrough": "game/walkthrough",
+            **({"developer_panel": "game/developer_panel"} if DEV_MODE else {}),
         },
         body_class="game-page",
         styles=("scenery", "game"),

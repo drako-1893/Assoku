@@ -11,6 +11,15 @@ python -m uvicorn backend:app
 
 Abre [la selección de niveles](http://127.0.0.1:8000/levels). Puedes jugar como invitado o crear una cuenta con un usuario y una contraseña. El catálogo permite ocultar niveles resueltos y cambiar el orden.
 
+El panel **Developer** está desactivado por defecto y se debe activar únicamente en el servidor local. Para probarlo, inicia Assoku desde PowerShell con estos comandos.
+
+```powershell
+$env:GAME_DEV_MODE = "true"
+python -m uvicorn backend:app
+```
+
+El panel aparece abajo a la derecha al abrir una partida. **Completar nivel** guarda el progreso habitual. Antes de hacer push, detén el servidor de desarrollo con Ctrl+C, establece `$env:GAME_DEV_MODE = "false"` y comprueba que el modo siga desactivado en la configuración de despliegue. El Blueprint de Render fija `GAME_DEV_MODE` en `false`.
+
 En la partida, mantén pulsado **Borrar** o usa **Mayús + Intro** sobre el botón para reiniciar el tablero. Se retiran todas las fichas, notas y marcas. **Deshacer** recupera el estado anterior.
 
 Define `GAME_ADMIN_PASSWORD` antes de arrancar para crear o actualizar la cuenta `admin` con acceso a **Recursos**. Al cambiar la contraseña se conservan el perfil y el progreso y se cierran las sesiones administrativas anteriores. Si una instalación local todavía usa la contraseña de arranque antigua, se invalida hasta que configures una nueva.
