@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Boca del fogón</title>
+  <ellipse cx="16" cy="26" rx="11.5" ry="2" fill="#392a3c" opacity=".24"/>
+  <g stroke="#392a3c" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4" y="9" width="24" height="18" rx="4" fill="#555a6d"/>
+    <rect x="4" y="5" width="24" height="18" rx="4" fill="#899593"/>
+    <rect x="7" y="8" width="18" height="12" rx="3" fill="#583b49" stroke-width=".9"/>
+    <path d="m9 17 3-4 3 2 2-4 3 3 3 2-2 2H11Z" fill="#c16c58" stroke="none"/>
+    <path d="m12 17 3-1 3 1 2-2" fill="none" stroke="#f3bd7f" stroke-width="1.1"/>
+    <path d="M8 21h16m-11 3h6" stroke="#c3c8b4" stroke-width=".8"/>
+  </g>
+</svg>

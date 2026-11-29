@@ -17,6 +17,111 @@ after(async () => {
   await app?.close();
 });
 
+test('El Cobre conserva su plano cenital y revela el asesinato al cerrar la sexta escena', async () => {
+  const pack = require('../cases/la-ultima-parada-del-cobre.json');
+  const levels = pack.sequence.map(id => require(`../levels/caso/${id}.json`));
+  for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]) {
+    const context = await player(browser, { viewport, hasTouch: viewport.width < 600 });
+    try {
+      const page = await context.newPage();
+      const train = page.locator(`#${pack.id}`);
+      const map = train.getByRole('region', { name: 'Plano del tren' });
+      const sectors = map.locator('.map-sector');
+      const sectorPositions = () => sectors.evaluateAll(nodes => nodes.map(
+        node => [node.offsetLeft, node.offsetTop, node.offsetWidth, node.offsetHeight],
+      ));
+      await open(page, app.origin, '/cases');
+      await train.getByRole('link', { name: 'Iniciar caso' }).waitFor();
+      const positions = await sectorPositions();
+      assert.equal(positions.length, 6);
+      assert.equal(new Set(positions.map(([, y]) => y)).size, 1);
+      for (const gap of [2, 4]) {
+        const [left, , width] = positions[gap - 1];
+        assert.ok(positions[gap][0] > left + width + 4);
+      }
+      assert.equal(await map.evaluate(node => node.scrollWidth > node.clientWidth), viewport.width < 600);
+      assert.match(await map.locator('.map-train').evaluate(node => getComputedStyle(node).backgroundImage), /cobre-tren\.svg/);
+      await map.scrollIntoViewIfNeeded();
+      assert.deepEqual(await map.locator('.map-train').evaluate(node => {
+        const rect = node.getBoundingClientRect();
+        return [[23, 56], [55, 67], [319, 115]].map(([x, y]) => Boolean(document.elementFromPoint(
+          rect.left + x * rect.width / 1000,
+          rect.top + y * rect.height / 230,
+        )?.closest('.map-sector')));
+      }), [false, true, false]);
+      const boardCell = cell => {
+        const row = Math.floor(cell / 8) + 1;
+        const column = 'ABCDEFGH'[cell % 8];
+        return page.locator(`#cells button[aria-label^="Fila ${row}, columna ${column}."]`);
+      };
+      const place = async (person, cell) => {
+        const name = page.locator('.person-name-text').and(page.getByText(person.name, { exact: true }));
+        await page.locator('#people .person').filter({ has: name }).click();
+        await boardCell(cell).press('Shift+Enter');
+      };
+      for (const [index, level] of levels.entries()) {
+        assert.equal(await map.locator('a.map-sector').count(), index + 1);
+        assert.equal(await sectors.locator('.map-hatch').count(), 5 - index);
+        assert.deepEqual(await sectorPositions(), positions);
+        const next = levels[index + 1];
+        if (next) assert.equal((await context.request.get(`${app.origin}/api/levels/${next.id}`)).status(), 404);
+        await train.locator('.package-play').click();
+        await page.locator('.train-board').waitFor();
+        const evidence = page.locator('#people .person.is-evidence');
+        const evidenceCell = boardCell(level.solution[level.participants.find(person => person.is_evidence).initial]);
+        const placeEvidence = async () => {
+          await evidence.click();
+          assert.equal(await evidence.getAttribute('aria-pressed'), 'true');
+          assert.equal(await page.locator('#cells .token.is-evidence').count(), 0);
+          assert.ok(await page.locator('#check').isDisabled());
+          if (viewport.width < 600) await evidenceCell.tap();
+          else await evidenceCell.click();
+        };
+        assert.ok(await evidence.isDisabled());
+        assert.equal(await page.locator('#check-evidence').isVisible(), false);
+        const people = level.participants.filter(person => !person.is_evidence);
+        if (index === 0) {
+          const [first, second, ...others] = people;
+          await place(first, level.solution[second.initial]);
+          await place(second, level.solution[first.initial]);
+          for (const person of others) await place(person, level.solution[person.initial]);
+          await placeEvidence();
+          await page.locator('#check').click();
+          await page.getByRole('heading', { name: 'Revisa las posiciones' }).waitFor();
+          assert.equal(await page.locator('#check-evidence').isVisible(), false);
+          assert.equal((await context.request.get(`${app.origin}/api/levels/${next.id}`)).status(), 404);
+          await page.getByRole('button', { name: 'Volver al tablero' }).click();
+          for (let turn = 0; turn < 8; turn++) await page.locator('#undo').click();
+        }
+        for (const person of people) await place(person, level.solution[person.initial]);
+        await placeEvidence();
+        assert.equal(await evidenceCell.locator('.token.is-evidence').textContent(), '?');
+        await page.locator('#check').click();
+        await page.getByRole('heading', { name: next ? 'Pista recuperada' : 'Caso resuelto' }).waitFor();
+        assert.equal(await page.locator('#check-evidence-title').textContent(), level.case_resolution.evidence.title);
+        assert.equal(await page.locator('#feedback').textContent(), next ? 'Escena resuelta.' : 'Caso resuelto.');
+        const art = page.locator('.check-evidence-art');
+        assert.ok(await art.evaluate(node => node.decode().then(() => node.naturalWidth > 0)));
+        assert.equal(await page.locator('#check-reveal').isVisible(), !next);
+        if (next) {
+          await page.locator('#check-next').waitFor();
+          assert.equal(await page.locator('#check-next').getAttribute('href'), `/level/${next.id}/`);
+        } else {
+          assert.equal(await page.locator('#check-culprit figcaption strong').textContent(), 'Elías Vega');
+          assert.equal(await page.locator('#check-next').isVisible(), false);
+        }
+        await page.locator('#check-levels').click();
+        await train.getByText(
+          index === 0 ? '1 escena resuelta' : `${index + 1} escenas resueltas`,
+          { exact: true },
+        ).waitFor();
+      }
+    } finally {
+      await context.close();
+    }
+  }
+});
+
 test('El catálogo conserva los enlaces numerados y acepta los enlaces permanentes', async () => {
   const reordered = await startApp({ module: 'tests.reordered_app:app' });
   const context = await player(browser);
@@ -115,13 +220,18 @@ test('El plano del Alción mantiene ocultas las escenas y las descubre en orden'
     await place(secondPerson, level.solution[firstPerson.initial]);
     assert.equal(await page.locator('#count').textContent(), '7 / 8');
     assert.ok(await page.locator('#check').isDisabled());
+    const finalIndex = level.solution[level.participants.find(person => person.is_evidence).initial];
+    const tileAt = index => page.locator(
+      `#cells button[aria-label^="Fila ${Math.floor(index / level.size) + 1}, columna ${'ABCDEFGH'[index % level.size]}."]`,
+    );
+    const lastTile = tileAt(finalIndex);
     await piece.click();
+    assert.equal(await page.locator('#count').textContent(), '7 / 8');
+    await lastTile.press('Shift+Enter');
+    assert.equal(await lastTile.locator('.token.is-evidence').count(), 0);
+    await lastTile.click();
     assert.equal(await page.locator('#count').textContent(), '8 / 8');
     assert.equal(await page.locator('#check-evidence').isVisible(), false);
-    const finalIndex = level.solution[level.participants.find(person => person.is_evidence).initial];
-    const row = Math.floor(finalIndex / level.size) + 1;
-    const column = 'ABCDEFGH'[finalIndex % level.size];
-    const lastTile = page.locator(`#cells button[aria-label^="Fila ${row}, columna ${column}."]`);
     assert.equal(await lastTile.locator('.token.is-evidence').count(), 1);
     const readActions = () => page.locator('#check-result form').evaluate(form => Object.fromEntries(
       [...form.children].filter(action => !action.hidden).map(action => {
@@ -152,6 +262,22 @@ test('El plano del Alción mantiene ocultas las escenas y las descubre en orden'
     await place(firstPerson);
     await place(secondPerson);
     await piece.click();
+    const differentIndex = [...level.tiles.join('')].findIndex((tile, index) =>
+      tile === '.' && !Object.values(level.solution).includes(index));
+    const differentTile = tileAt(differentIndex);
+    await differentTile.click();
+    assert.equal(await differentTile.locator('.token.is-evidence').textContent(), '?');
+    const wrongEvidence = page.waitForResponse(response => response.url().endsWith('/api/levels/alcion-popa/check'));
+    await page.locator('#check').click();
+    const wrongEvidenceResult = await (await wrongEvidence).json();
+    assert.equal(wrongEvidenceResult.misplaced.length, 1);
+    assert.equal(wrongEvidenceResult.evidence, undefined);
+    await page.getByRole('heading', { name: 'Revisa las posiciones' }).waitFor();
+    await page.getByRole('button', { name: 'Volver al tablero' }).click();
+    await page.locator('#undo').click();
+    assert.equal(await differentTile.locator('.note').count(), 0);
+    await piece.click();
+    await lastTile.click();
     await page.locator('#check').click();
     await page.getByRole('heading', { name: 'Pista recuperada' }).waitFor();
     assert.equal(await page.locator('#check-evidence-title').textContent(), 'Llave inglesa con sangre');
@@ -590,6 +716,9 @@ test('El catálogo original de Recursos abre para un administrador', async () =>
     assert.match(await page.getByRole('link', { name: 'Casco orbital con visor cian' }).getAttribute('href'), /helmet-orbital-cian\.svg$/);
     assert.match(await page.getByRole('link', { name: 'Traje orbital de ciencias' }).getAttribute('href'), /outfit-orbital-ciencias\.svg$/);
     assert.match(await page.getByRole('link', { name: 'Paneles de aleación' }).getAttribute('href'), /suelo-aleacion-orbital\.svg$/);
+    assert.match(await page.getByRole('link', { name: 'Báscula de carga', exact: true }).getAttribute('href'), /cobre-bascula\.svg$/);
+    assert.match(await page.getByRole('link', { name: 'Hierro remachado', exact: true }).getAttribute('href'), /suelo-hierro-remachado\.svg$/);
+    assert.match(await page.getByRole('link', { name: 'Sombrero de ala ancha', exact: true }).getAttribute('href'), /helmet-cobre-sombrero\.svg$/);
   } finally {
     await context.close();
     await accounts.close();

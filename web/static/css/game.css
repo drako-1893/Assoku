@@ -65,6 +65,13 @@
 :where(.board-heading-actions) #board-help:hover { border-color: var(--accent); }
 .board-frame { padding: .65rem .9rem .75rem .45rem; border: 1px solid var(--line); background: var(--surface); border-radius: 6px; box-shadow: 5px 5px var(--shadow); }
 .board-viewport { container-type: inline-size; overflow: clip; }
+.board-viewport.train-board {
+  border-radius: .85rem;
+  background:
+    repeating-linear-gradient(90deg, #6f4d4c 0 1px, #a47760 1px 9px, #936956 9px 16px),
+    #936956;
+  box-shadow: 0 0 0 2px #c49a73, 0 0 0 5px #59404d;
+}
 .board-layout { display: grid; aspect-ratio: 1; grid-template: var(--axis) minmax(0, 1fr) / var(--axis) minmax(0, 1fr); }
 .scene, .play-board { min-width: 0; }
 .play-area { display: flex; flex-direction: column; gap: .6rem; }

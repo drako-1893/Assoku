@@ -53,7 +53,7 @@ class LevelSummary(LevelModel):
     id: LevelId = Field(pattern=LEVEL_SLUG)
     type: str = Field(default=DEFAULT_LEVEL_TYPE, pattern=LEVEL_SLUG)
     tags: list[Annotated[str, Field(pattern=LEVEL_SLUG)]] = Field(default_factory=list)
-    theme: Literal["archive", "greenhouse", "museum", "arcade", "repair", "space"] = "archive"
+    theme: Literal["archive", "greenhouse", "museum", "arcade", "repair", "space", "train"] = "archive"
     order: int = Field(ge=1)
     release: str = Field(default=FIRST_RELEASE, pattern=r"^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$")
     title: str = Field(min_length=1)
@@ -92,6 +92,7 @@ class Room(LevelModel):
     floor: Literal[
         "arena", "piedra", "cesped", "madera", "baldosa", "asfalto", "agua", "pista", "parquet", "adoquin",
         "aleacion-orbital", "cubierta-orbital", "rejilla-tecnica", "pasarela-orbital",
+        "tablon-ferroviario", "hierro-remachado",
     ] = "baldosa"
     obstacle_asset: str = "caja"
     rug_asset: Literal["alfombra", "alfombra-cuadros"] = "alfombra"
@@ -396,7 +397,10 @@ class PlayableLevel(LevelSummary):
 
 class SceneEvidence(LevelModel):
     title: str = Field(min_length=1)
-    format: Literal["wrench", "loan-slip", "reservation", "envelope", "tape", "ledger"]
+    format: Literal[
+        "wrench", "loan-slip", "reservation", "envelope", "tape", "ledger",
+        "train-jack", "train-freight-slip", "train-reservation", "train-hold", "train-order", "train-ledger",
+    ]
     deduction: str | None = Field(default=None, min_length=1)
 
 

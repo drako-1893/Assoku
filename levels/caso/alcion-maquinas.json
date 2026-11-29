@@ -122,7 +122,7 @@
   ],
   "case_resolution": {
     "kind": "lead",
-    "text": "Quien llevaba el pase 27 pidió la llave desde el comedor y la retiró antes de la muerte.",
+    "text": "Quien usó el pase 27 pidió la llave desde el comedor y la retiró antes de la muerte.",
     "evidence": {
       "title": "Vale de préstamo",
       "format": "loan-slip"

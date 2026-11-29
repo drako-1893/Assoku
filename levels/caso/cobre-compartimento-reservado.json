@@ -1,0 +1,314 @@
+{
+  "version": 2,
+  "type": "caso",
+  "release": "1.4.0",
+  "id": "cobre-compartimento-reservado",
+  "order": 58,
+  "title": "Compartimento reservado",
+  "description": "12:04 · Inés se instaló en el compartimento reservado. Poco después alguien preguntó por un sobre. Reconstruye quién estaba en el corredor cuando Inés guardó el papel.",
+  "difficulty": "easy",
+  "theme": "train",
+  "size": 8,
+  "cover": "cobre-perchero.svg",
+  "rooms": [
+    {
+      "id": "A",
+      "name": "Asientos reservados",
+      "floor": "tablon-ferroviario",
+      "color": "#b58159"
+    },
+    {
+      "id": "B",
+      "name": "Corredor",
+      "floor": "tablon-ferroviario",
+      "color": "#b36f52"
+    },
+    {
+      "id": "C",
+      "name": "Guardarropa",
+      "floor": "tablon-ferroviario",
+      "color": "#a68a63"
+    }
+  ],
+  "room_map": [
+    "-AAABBBB",
+    "AAAABBBB",
+    "AAAABBBB",
+    "AAAABBBB",
+    "AAAABBBB",
+    "AAAACCCC",
+    "AAAACCCC",
+    "-AAACCCC"
+  ],
+  "tiles": [
+    "-.....#.",
+    "..SS...#",
+    "....#...",
+    "#......B",
+    "..B.....",
+    "......S.",
+    ".#......",
+    "-...BB.."
+  ],
+  "scenery": [
+    {
+      "asset": "cobre-banco",
+      "row": 5,
+      "column": 3
+    },
+    {
+      "asset": "cobre-perchero",
+      "row": 7,
+      "column": 2
+    },
+    {
+      "asset": "cobre-taburete",
+      "row": 2,
+      "column": 4
+    },
+    {
+      "asset": "cobre-taburete",
+      "row": 2,
+      "column": 3
+    },
+    {
+      "asset": "cobre-estufa",
+      "row": 3,
+      "column": 5
+    },
+    {
+      "asset": "cobre-portaequipajes",
+      "row": 1,
+      "column": 7
+    },
+    {
+      "asset": "cobre-banco",
+      "row": 8,
+      "column": 5
+    },
+    {
+      "asset": "cobre-banco",
+      "row": 8,
+      "column": 6
+    },
+    {
+      "asset": "cobre-taburete",
+      "row": 6,
+      "column": 7
+    },
+    {
+      "asset": "cobre-escritorio",
+      "row": 4,
+      "column": 1
+    },
+    {
+      "asset": "cobre-banco",
+      "row": 4,
+      "column": 8
+    },
+    {
+      "asset": "cobre-portaequipajes",
+      "row": 2,
+      "column": 8
+    }
+  ],
+  "architecture": [
+    {
+      "row": 4,
+      "column": 4,
+      "side": "east",
+      "kind": "opening"
+    },
+    {
+      "row": 5,
+      "column": 7,
+      "side": "south",
+      "kind": "door"
+    }
+  ],
+  "case_resolution": {
+    "kind": "lead",
+    "text": "La orden de Mateo, de las 11:57, retenía el tren hasta pesar la caja 17 ante dos testigos. Inés guardó la copia. Luego vio con Emilio que un empleado llevaba otro papel a la locomotora.",
+    "evidence": {
+      "title": "Sobre con la orden de retención",
+      "format": "train-hold"
+    }
+  },
+  "rules": [],
+  "participants": [
+    {
+      "name": "Inés Salcedo",
+      "initial": "I",
+      "sex": "female",
+      "color": "#e9b38b",
+      "outfit": "cobre-panuelo",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 5
+        },
+        {
+          "kind": "room",
+          "room": "A"
+        },
+        {
+          "kind": "on",
+          "object": "B",
+          "asset": "cobre-banco"
+        }
+      ]
+    },
+    {
+      "name": "Rafael Prado",
+      "initial": "R",
+      "sex": "male",
+      "color": "#b5d7cb",
+      "outfit": "cobre-chaleco",
+      "helmet": "cobre-sombrero",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 7
+        },
+        {
+          "kind": "room",
+          "room": "A"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "cobre-perchero"
+        }
+      ]
+    },
+    {
+      "name": "Candela Ruiz",
+      "initial": "C",
+      "sex": "female",
+      "color": "#efc978",
+      "outfit": "cobre-chaleco",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 2
+        },
+        {
+          "kind": "room",
+          "room": "A"
+        },
+        {
+          "kind": "on",
+          "object": "S",
+          "asset": "cobre-taburete"
+        }
+      ]
+    },
+    {
+      "name": "Dora Sierra",
+      "initial": "D",
+      "sex": "female",
+      "color": "#b9b3dd",
+      "outfit": "cobre-panuelo",
+      "helmet": "cobre-sombrero",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 3
+        },
+        {
+          "kind": "room",
+          "room": "B"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "cobre-estufa"
+        }
+      ]
+    },
+    {
+      "name": "Emilio Soto",
+      "initial": "E",
+      "sex": "male",
+      "color": "#e4a3a4",
+      "outfit": "cobre-chaleco",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 1
+        },
+        {
+          "kind": "room",
+          "room": "B"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "cobre-portaequipajes"
+        }
+      ]
+    },
+    {
+      "name": "Felisa Mora",
+      "initial": "F",
+      "sex": "female",
+      "color": "#94c3d4",
+      "outfit": "cobre-chaleco",
+      "helmet": "cobre-sombrero",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 8
+        },
+        {
+          "kind": "room",
+          "room": "C"
+        },
+        {
+          "kind": "on",
+          "object": "B",
+          "asset": "cobre-banco"
+        }
+      ]
+    },
+    {
+      "name": "Gaspar Díaz",
+      "initial": "G",
+      "sex": "male",
+      "color": "#a9cb8d",
+      "outfit": "cobre-panuelo",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 6
+        },
+        {
+          "kind": "room",
+          "room": "C"
+        },
+        {
+          "kind": "column_distance",
+          "person": "R",
+          "distance": 6
+        }
+      ]
+    },
+    {
+      "name": "Pista",
+      "initial": "Z",
+      "color": "#e6b76d",
+      "clues": null,
+      "is_evidence": true
+    }
+  ],
+  "solution": {
+    "I": 34,
+    "R": 48,
+    "C": 11,
+    "D": 21,
+    "E": 7,
+    "F": 60,
+    "G": 46,
+    "Z": 25
+  }
+}
