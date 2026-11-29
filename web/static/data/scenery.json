@@ -141,6 +141,7 @@
       {"id":"escalera-piscina","name":"Escalera de piscina","role":"obstacle","clueLabel":"una escalera de piscina"},
       {"id":"mesa-patio","name":"Mesa de patio","role":"obstacle","size":[2,2],"clueLabel":"una mesa de patio"},
       {"id":"bote-salvavidas","name":"Bote salvavidas","role":"obstacle","size":[2,1],"clueLabel":"un bote salvavidas"},
+      {"id":"bita","name":"Bita de amarre","role":"obstacle","clueLabel":"una bita de amarre"},
       {"id":"sombrilla-piscina","name":"Sombrilla","role":"obstacle","clueLabel":"una sombrilla"},
       {"id":"bar-cocteles","name":"Bebidas","role":"obstacle","clueLabel":"una bandeja de bebidas"},
       {"id":"puesto-timon","name":"Timón","role":"obstacle","size":[2,1],"clueLabel":"el timón"}

@@ -71,7 +71,7 @@ export function mountWalkthrough(level, loadWalkthrough) {
       badge.className = "walkthrough-initial";
       badge.style.setProperty("--person-color", person.color);
       badge.title = person.name;
-      badge.textContent = person.initial;
+      badge.textContent = person.is_evidence ? "?" : person.initial;
       reference.append(badge);
       content.append(reference);
     }
@@ -101,7 +101,7 @@ export function mountWalkthrough(level, loadWalkthrough) {
     });
     planCells.forEach((cell, number) => {
       const initial = occupants.get(number);
-      cell.textContent = initial ?? "";
+      cell.textContent = people.get(initial)?.is_evidence ? "?" : initial ?? "";
       cell.classList.toggle("is-confirmed", Boolean(initial));
       cell.classList.toggle("is-new", Boolean(initial) && !Object.hasOwn(preceding, initial));
       if (initial) cell.style.setProperty("--person-color", people.get(initial).color);

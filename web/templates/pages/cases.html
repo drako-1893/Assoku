@@ -1,0 +1,31 @@
+<main class="cases">
+  <header class="cases-header">
+    <div class="page-toolbar">
+      <div class="toolbar-links">
+        <a class="toolbar-brand" href="/levels">Assoku</a>
+        <small class="cases-release">v$app_version</small>
+        <a href="/resources#personajes" data-admin-resources hidden>Recursos</a>
+      </div>
+      $session_controls
+    </div>
+    $catalog_nav
+    <h1>Casos</h1>
+  </header>
+  <p id="cases-status" role="status">Cargando casos…</p>
+  <div id="case-packages"></div>
+  <template id="case-package-template">
+    <article class="case-package">
+      <figure class="package-map">
+        <figcaption>
+          <h2 class="package-title"></h2>
+          <p class="package-description"></p>
+          <p class="package-progress" role="status"></p>
+        </figcaption>
+        <div class="map-deck"><div class="map-sectors"></div></div>
+      </figure>
+      <a class="package-play"></a>
+      <ol class="package-scenes" aria-label="Escenas del caso"></ol>
+    </article>
+  </template>
+</main>
+$session_dialogs

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 128">
+  <defs>
+    <linearGradient id="paper" x2="0" y2="1">
+      <stop stop-color="#ffefd1"/>
+      <stop offset="1" stop-color="#e1c39b"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="72" cy="106" rx="51" ry="8" fill="#111722" opacity=".48"/>
+  <g transform="rotate(10 73 64)">
+    <rect x="19" y="33" width="111" height="66" rx="4" fill="#121923" opacity=".66"/>
+    <rect x="16" y="28" width="111" height="66" rx="4" fill="url(#paper)" stroke="#654c42" stroke-width="2"/>
+    <rect x="22" y="34" width="99" height="54" rx="2" fill="none" stroke="#a9755e" stroke-width="1.4"/>
+    <path d="M24 39h39v43H24z" fill="#97515c"/>
+    <path d="M68 40h46M68 81h46" stroke="#6d4c47" opacity=".5"/>
+    <text x="91" y="65" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="27" fill="#6e3546">2</text>
+    <circle cx="44" cy="61" r="10" fill="#f3dcb5" stroke="#ffe9c4" stroke-width="1.1"/>
+    <circle cx="44" cy="61" r="6.3" fill="none" stroke="#97515c" opacity=".55"/>
+    <path d="M30 53v16m-2-16v5h4v-5m26 0-2 8h3m0-8v16" fill="none" stroke="#ffe9c4" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

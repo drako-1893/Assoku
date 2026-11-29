@@ -8,7 +8,7 @@ from .models import Level, LevelId
 
 
 def is_catalog_visible(level: Level) -> bool:
-    return tuple(map(int, level.release.split("."))) >= MIN_CATALOG_RELEASE
+    return not level.is_case_scene and tuple(map(int, level.release.split("."))) >= MIN_CATALOG_RELEASE
 
 
 def next_catalog_level(level: Level, ordered_levels: Iterable[Level]) -> Level | None:

@@ -18,6 +18,12 @@ async function loadGame(welcomeFinished) {
     if (!response.ok) throw new Error("Error al cargar el nivel.");
     const level = await response.json();
     await Promise.all([gameProgress.ready, loadModularArtwork(level.scenery ?? [])]);
+    if (level.type === "caso") {
+      const enteredAs = gameProgress.username;
+      document.addEventListener("gameprogress", () => {
+        if (gameProgress.username !== enteredAs) location.reload();
+      });
+    }
     let walkthrough;
     const loadWalkthrough = () => {
       walkthrough ??= fetch("/api/levels/" + encodeURIComponent(level.id) + "/walkthrough", {

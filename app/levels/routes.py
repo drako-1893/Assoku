@@ -6,9 +6,10 @@ from fastapi import APIRouter, HTTPException, Query, Request
 from pydantic import BaseModel, Field
 
 from ..accounts.store import COOKIE, connect, current_user, profile, save_progress
+from ..cases import next_playable_level, require_case_scene
 from ..config import GUEST_ONLY
-from .catalog import is_catalog_visible, next_catalog_level
-from .models import BOARD_SIZES, LEVEL_SLUG, MISSING_CELL, Level, LevelSummary, PlayableLevel, RoomId
+from .catalog import is_catalog_visible
+from .models import BOARD_SIZES, LEVEL_SLUG, MISSING_CELL, Level, LevelSummary, PlayableLevel, RoomId, SceneCulprit, SceneLead
 from .walkthrough import SolutionStep
 
 
@@ -40,6 +41,7 @@ def find_level(level_id: str, request: Request) -> Level:
     level = request.app.state.levels.get(level_id) or request.app.state.levels_by_number.get(level_id)
     if level is None:
         raise HTTPException(404, "Ese nivel no existe.")
+    require_case_scene(level, request)
     return level
 
 
@@ -70,7 +72,7 @@ def check_level(level_id: str, attempt: Attempt, request: Request):
     level = find_level(level_id, request)
     if (attempt.positions.keys() != level.solution.keys()
             or any(not 0 <= index < level.size ** 2 for index in attempt.positions.values())):
-        raise HTTPException(422, "Coloca a todas las personas antes de comprobar el caso.")
+        raise HTTPException(422, "Coloca todas las fichas antes de comprobar el tablero.")
     if any(level.tiles[index // level.size][index % level.size] == MISSING_CELL
            for index in attempt.positions.values()):
         raise HTTPException(422, "Cada ficha debe ocupar una casilla del tablero.")
@@ -78,12 +80,18 @@ def check_level(level_id: str, attempt: Attempt, request: Request):
         person.initial for person in level.participants
         if attempt.positions[person.initial] != level.solution[person.initial]
     ]
-    result = {
-        "misplaced": misplaced,
-        "culprit": None if misplaced else level.victim_companions()[0].initial,
-    }
+    result = {"misplaced": misplaced, "culprit": None}
     if not misplaced:
-        next_level = next_catalog_level(level, request.app.state.levels.values())
+        resolution = level.case_resolution
+        if isinstance(resolution, SceneLead):
+            result["lead"] = resolution.text
+        elif isinstance(resolution, SceneCulprit):
+            result["culprit"] = level.scene_culprit(resolution)
+        else:
+            result["culprit"] = level.victim_companions()[0].initial
+        if resolution and resolution.evidence:
+            result["evidence"] = resolution.evidence
+        next_level = next_playable_level(level, request.app.state.levels, request.app.state.case_scenes)
         result["next_level"] = (
             {"order": next_level.order, "title": next_level.title, "url": next_level.url} if next_level else None
         )

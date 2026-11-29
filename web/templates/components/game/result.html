@@ -6,6 +6,18 @@
       <p id="check-message" role="status"></p>
     </div>
   </header>
+  <section id="check-evidence" class="check-evidence" aria-labelledby="check-evidence-title" hidden>
+    <div class="check-evidence-heading">
+      <img class="check-evidence-art" alt="" width="144" height="128">
+      <div>
+        <h3 id="check-evidence-title"></h3>
+        <p class="check-evidence-text" hidden></p>
+      </div>
+    </div>
+    <p class="check-evidence-destination" hidden>
+      <span aria-hidden="true">→</span> Siguiente destino <strong class="check-evidence-next"></strong>
+    </p>
+  </section>
   <div id="check-reveal" class="check-reveal" hidden>
     <figure id="check-culprit" class="check-person">
       <div class="check-portrait" aria-hidden="true"></div>
@@ -32,8 +44,8 @@
   </details>
   <form method="dialog">
     <a id="check-next" class="check-next" hidden>Siguiente nivel</a>
-    <button id="check-close" type="submit">Volver al tablero</button>
     <a id="check-levels" href="/levels" hidden>Volver a los niveles</a>
+    <button id="check-close" type="submit">Volver al tablero</button>
   </form>
 </dialog>
 <dialog id="replay-dialog" class="session-dialog" aria-labelledby="replay-title">

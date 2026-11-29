@@ -34,7 +34,9 @@ function mountPhoneLayout(title, clock, helpButton) {
 
 export function startGame(level, loadWalkthrough) {
   const { size } = level;
-  const participants = [...level.participants].sort((a, b) => a.name.localeCompare(b.name, "es"));
+  const participants = [...level.participants].sort((a, b) =>
+    Number(a.is_evidence) - Number(b.is_evidence) || a.name.localeCompare(b.name, "es"));
+  const evidencePiece = participants.find(piece => piece.is_evidence);
   const placementHoldTime = 480;
   const eraseHoldTime = 800;
   const holdRevealDelay = 150;
@@ -48,14 +50,23 @@ export function startGame(level, loadWalkthrough) {
   holdFill.className = "hold-fill";
   holdIndicator.append(holdFill);
   const caseType = level.type === "experimental" ? "Experimental · " : "";
-  document.querySelector("#case-number").textContent = `Assoku · ${caseType}Nivel ${level.order}`;
+  const caseSequence = document.querySelector(".case").dataset.caseSequence;
+  const solvedTitle = caseSequence ? "Escena resuelta" : "Caso resuelto";
+  document.querySelector("#case-number").textContent = caseSequence || `Assoku · ${caseType}Nivel ${level.order}`;
   const title = document.querySelector("#case-title");
   title.textContent = level.title;
   document.querySelector("#case-description").textContent = level.description;
   document.querySelector("#board-size").textContent = size + " × " + size;
   const { rooms, boardViewport, cellButtons, rowOf, columnOf, roomOf, sceneryAt, highlightClues } = mountBoard(level);
   const peopleByInitial = new Map(participants.map(person => [person.initial, person]));
-  const portraitsByInitial = new Map(participants.map(person => [person.initial, participantPortrait(level.id, person)]));
+  const portraitsByInitial = new Map(participants.map(person => {
+    if (!person.is_evidence) return [person.initial, participantPortrait(level.id, person)];
+    const icon = document.createElement("span");
+    icon.className = "evidence-piece-icon";
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = "?";
+    return [person.initial, icon];
+  }));
   const helpButton = document.querySelector("#board-help");
   const helpDialog = document.querySelector("#help-dialog");
   const helpSteps = [...helpDialog.querySelectorAll(".tutorial-step")];
@@ -76,6 +87,7 @@ export function startGame(level, loadWalkthrough) {
   const resultList = document.querySelector("#check-misplaced");
   const resultClose = document.querySelector("#check-close");
   const resultSymbol = document.querySelector("#check-symbol");
+  const resultEvidence = document.querySelector("#check-evidence");
   const resultReveal = document.querySelector("#check-reveal");
   const resultCulprit = document.querySelector("#check-culprit");
   const resultVictim = document.querySelector("#check-victim");
@@ -85,6 +97,7 @@ export function startGame(level, loadWalkthrough) {
   const resultLevels = document.querySelector("#check-levels");
   const resultNext = document.querySelector("#check-next");
   const replayButton = document.querySelector("#replay");
+  const reviewEvidence = document.querySelector("#review-evidence");
   const replayActions = document.querySelector("#replay-actions");
   const replayNext = document.querySelector("#replay-next");
   replayNext.hidden = !replayNext.getAttribute("href");
@@ -98,6 +111,23 @@ export function startGame(level, loadWalkthrough) {
   const personButtons = new Map();
   const firstPerson = participants.find(person => person.clues).initial;
   const draftNotice = document.querySelector("#draft-notice");
+  if (caseSequence) {
+    const back = document.querySelector(".game-levels-link");
+    resultLevels.href = back.href;
+    resultLevels.textContent = "Volver al plano del caso";
+    resultNext.textContent = "Siguiente escena";
+    replayNext.querySelector(".tool-label").textContent = "Siguiente escena";
+    replayDialog.querySelector("h2").textContent = solvedTitle;
+    helpSteps[0].querySelector("h3").textContent = "Coloca a todas las personas de la escena.";
+    helpSteps.pop().remove();
+  }
+  if (evidencePiece) {
+    document.querySelector("#people-title").textContent = "Participantes y pista";
+    roster.setAttribute("aria-label", "Selecciona una ficha");
+    count.parentElement.setAttribute("aria-label", "Fichas colocadas");
+    count.nextElementSibling.textContent = "Fichas colocadas";
+    helpSteps[0].querySelector("h3").textContent = "Ubica a las siete personas. La Pista ocupa el último hueco.";
+  }
   let state;
   let selected = firstPerson;
   let mode = "person";
@@ -139,6 +169,35 @@ export function startGame(level, loadWalkthrough) {
     return Number.isInteger(index) && Boolean(cellButtons[index]) && sceneryAt(index)?.role !== "obstacle";
   }
 
+  function lastEvidenceCell() {
+    const occupied = [...state.positions].filter(([initial]) => initial !== evidencePiece.initial).map(([, index]) => index);
+    if (occupied.length !== size - 1) return null;
+    const rows = new Set(occupied.map(rowOf));
+    const columns = new Set(occupied.map(columnOf));
+    if (rows.size !== size - 1 || columns.size !== size - 1) return null;
+    const all = Array.from({ length: size }, (_, index) => index);
+    const index = all.find(row => !rows.has(row)) * size + all.find(column => !columns.has(column));
+    return isPlayableCell(index) && level.tiles[rowOf(index)][columnOf(index)] !== "~" ? index : null;
+  }
+
+  function reconcileEvidence() {
+    if (evidencePiece && state.positions.has(evidencePiece.initial)
+        && state.positions.get(evidencePiece.initial) !== lastEvidenceCell()) {
+      state.positions.delete(evidencePiece.initial);
+      refreshHiddenCrosses();
+    }
+  }
+
+  function placeEvidence() {
+    const index = lastEvidenceCell();
+    if (index === null || state.positions.has(evidencePiece.initial)) return;
+    saveChange(() => {
+      state.positions.set(evidencePiece.initial, index);
+      state.crosses.delete(index);
+      refreshHiddenCrosses();
+    }, `Pista colocada en ${columnLabel(columnOf(index))}${rowOf(index) + 1}. Comprueba para revelar el hallazgo.`);
+  }
+
   function restoreDraft() {
     emptyDraft();
     const saved = readDraft(draftKey(draftProfile, level.id));
@@ -163,8 +222,9 @@ export function startGame(level, loadWalkthrough) {
     state.hiddenCrosses = new Set(entries(saved.hiddenCrosses).filter(index =>
       isPlayableCell(index) && !occupantAt(index) && isLocked(index),
     ));
+    reconcileEvidence();
     state.verified = saved.verified === true && state.positions.size === participants.length;
-    if (peopleByInitial.has(saved.selected)) selected = saved.selected;
+    if (peopleByInitial.has(saved.selected) && saved.selected !== evidencePiece?.initial) selected = saved.selected;
     if (["person", "cross", "erase"].includes(saved.mode)) mode = saved.mode;
     return Boolean(state.positions.size || state.notes.size || state.crosses.size);
   }
@@ -224,7 +284,7 @@ export function startGame(level, loadWalkthrough) {
   async function restoreProfile(ask) {
     const ticket = ++revision;
     const resumed = restoreDraft();
-    solved = gameProgress.has(level.id) || (!draftProfile && state.verified);
+    solved = gameProgress.has(level.id) || (!draftProfile && state.verified === true);
     timer.load(`${draftKey(draftProfile, level.id)}:elapsed:${size}`);
     render();
     if (!solved) {
@@ -232,8 +292,8 @@ export function startGame(level, loadWalkthrough) {
       return;
     }
     if (state.verified) {
-      announce("Caso resuelto.", "solved");
-      if (ask) void pageLoadingFinished.then(() => {
+      announce(solvedTitle + ".", "solved");
+      if (ask && !evidencePiece) void pageLoadingFinished.then(() => {
         if (ticket === revision) askReplay();
       });
       return;
@@ -250,12 +310,12 @@ export function startGame(level, loadWalkthrough) {
       state.verified = true;
       saveDraft();
       render();
-      announce("Caso resuelto.", "solved");
+      announce(solvedTitle + ".", "solved");
     } catch {
       if (ticket !== revision) return;
-      announce("Caso resuelto. No se pudo cargar el tablero completo.", "solved");
+      announce(solvedTitle + ". No se pudo cargar el tablero completo.", "solved");
     }
-    if (ask) void pageLoadingFinished.then(() => {
+    if (ask && !evidencePiece) void pageLoadingFinished.then(() => {
       if (ticket === revision) askReplay();
     });
   }
@@ -328,8 +388,8 @@ export function startGame(level, loadWalkthrough) {
     void Promise.allSettled(animations.map(animation => animation.finished)).then(clear);
   }
 
-  async function checkCase() {
-    if (solved || state.positions.size !== participants.length || resultDialog.open) return;
+  async function checkCase(review = false) {
+    if (solved !== review || state.positions.size !== participants.length || resultDialog.open) return;
 
     cancelGesture();
     const ticket = revision;
@@ -340,6 +400,9 @@ export function startGame(level, loadWalkthrough) {
     resultDetails.open = false;
     resultDetails.hidden = true;
     resultList.replaceChildren();
+    resultEvidence.hidden = true;
+    const evidenceArt = resultEvidence.querySelector(".check-evidence-art");
+    evidenceArt.removeAttribute("src");
     resultReveal.hidden = true;
     resultScore.hidden = true;
     resultLevels.hidden = true;
@@ -355,7 +418,7 @@ export function startGame(level, loadWalkthrough) {
         signal: AbortSignal.timeout(10000),
       });
       if (!response.ok) throw new Error("No se pudo comprobar el caso.");
-      const { misplaced, culprit, progress, next_level: nextLevel } = await response.json();
+      const { misplaced, culprit, lead, evidence, progress, next_level: nextLevel } = await response.json();
       if (ticket !== revision) return;
       if (misplaced.length) {
         setResultTone("retry", "!");
@@ -383,31 +446,59 @@ export function startGame(level, loadWalkthrough) {
       }
 
       setResultTone("solved", "✓");
-      resultTitle.textContent = "Caso resuelto";
-      const victim = participants.find(person => !person.clues);
+      resultTitle.textContent = lead ? "Pista recuperada" : "Caso resuelto";
+      const victim = participants.find(person => !person.clues && !person.is_evidence);
       const culpritPerson = peopleByInitial.get(culprit);
-      const message = culpritPerson.name + " estaba a solas con " + victim.name + ".";
-      resultMessage.textContent = message;
+      const message = lead ?? (victim ? `${culpritPerson.name} estaba a solas con ${victim.name}.`
+        : `${culpritPerson.name} es el asesino.`);
+      resultMessage.textContent = evidence ? "" : message;
+      if (evidence) {
+        evidenceArt.src = new URL(`../../evidence/${evidence.format}.svg`, import.meta.url);
+        resultEvidence.querySelector("#check-evidence-title").textContent = evidence.title;
+        const clue = resultEvidence.querySelector(".check-evidence-text");
+        clue.textContent = lead ?? evidence.deduction ?? "";
+        clue.hidden = !clue.textContent;
+        const destination = resultEvidence.querySelector(".check-evidence-destination");
+        destination.querySelector(".check-evidence-next").textContent = nextLevel?.title ?? "";
+        destination.hidden = !nextLevel;
+        resultEvidence.hidden = false;
+      }
       for (const [figure, person] of [[resultCulprit, culpritPerson], [resultVictim, victim]]) {
+        figure.hidden = !person;
+        if (!person) continue;
         figure.style.setProperty("--person-color", person.color);
         figure.querySelector(".check-portrait").replaceChildren(portraitsByInitial.get(person.initial).cloneNode(true));
         figure.querySelector("figcaption strong").textContent = person.name;
       }
-      resultReveal.hidden = false;
+      resultReveal.hidden = !culpritPerson;
+      if (review) {
+        if (nextLevel) {
+          resultNext.href = nextLevel.url;
+          resultNext.hidden = false;
+        }
+        return;
+      }
       celebrateSolved();
       state.positions = positions;
       state.verified = true;
       solved = true;
       saveDraft();
       render();
-      announce("Caso resuelto. " + message, "solved");
-      if (nextLevel) {
+      announce(`${resultTitle.textContent}. ${message}`, "solved");
+      if (nextLevel && !caseSequence) {
         resultNext.href = `/level/${nextLevel.order}/`;
         resultNext.hidden = false;
       }
       const notice = document.querySelector("#progress-notice");
       await gameProgress.complete(level.id, progress).then(
-        () => { notice.hidden = true; },
+        () => {
+          notice.hidden = true;
+          if (!caseSequence || !nextLevel) return;
+          resultNext.href = nextLevel.url;
+          resultNext.hidden = false;
+          replayNext.href = nextLevel.url;
+          replayNext.hidden = false;
+        },
         () => { notice.hidden = false; },
       );
     } catch {
@@ -432,6 +523,7 @@ export function startGame(level, loadWalkthrough) {
       });
     }
     update();
+    reconcileEvidence();
     saveDraft();
     render({ animate: true });
     announce(message);
@@ -523,7 +615,7 @@ export function startGame(level, loadWalkthrough) {
     const person = peopleByInitial.get(selected);
     if (held) {
       if (occupant === selected) return;
-      if (occupant) {
+      if (occupant && occupant !== evidencePiece?.initial) {
         announce("La casilla está ocupada.");
         return;
       }
@@ -571,10 +663,21 @@ export function startGame(level, loadWalkthrough) {
     checkButton.disabled = solved || state.positions.size !== participants.length;
     checkButton.hidden = solved;
     replayActions.hidden = !solved;
+    reviewEvidence.hidden = !evidencePiece || !solved || state.positions.size !== participants.length;
     count.textContent = `${state.positions.size} / ${participants.length}`;
+    const clueCell = evidencePiece ? lastEvidenceCell() : null;
     for (const [initial, { button, indicator }] of personButtons) {
       const placed = state.positions.has(initial);
-      button.disabled = solved;
+      const isEvidence = initial === evidencePiece?.initial;
+      button.disabled = solved || (isEvidence && (placed || clueCell === null));
+      if (isEvidence) {
+        const instruction = button.querySelector(".clue");
+        if (solved) instruction.textContent = "Consulta la evidencia con Ver hallazgo.";
+        else if (placed) instruction.textContent = "Comprueba el tablero para revelar el hallazgo.";
+        else if (clueCell !== null) instruction.textContent = "Pulsa para colocarla en el último hueco.";
+        else if (state.positions.size === size - 1) instruction.textContent = "Revisa las posiciones para dejar una casilla libre válida.";
+        else instruction.textContent = "Ubica a las siete personas para colocar la Pista.";
+      }
       button.setAttribute("aria-pressed", String(!solved && mode === "person" && selected === initial));
       button.classList.toggle("is-placed", placed);
       indicator.hidden = !placed;
@@ -635,12 +738,14 @@ export function startGame(level, loadWalkthrough) {
       const person = peopleByInitial.get(occupant);
       const token = document.createElement("span");
       token.className = "token";
+      token.classList.toggle("is-evidence", person.is_evidence);
       token.style.setProperty("--person-color", person.color);
       const initial = document.createElement("span");
       initial.className = "portrait-initial";
       initial.textContent = person.initial;
-      token.append(portraitsByInitial.get(occupant).cloneNode(true), initial);
-      if (scenery?.role === "support") {
+      token.append(portraitsByInitial.get(occupant).cloneNode(true));
+      if (!person.is_evidence) token.append(initial);
+      if (!person.is_evidence && scenery?.role === "support") {
         const objectIcon = document.createElement("img");
         objectIcon.className = "token-object";
         objectIcon.src = resourceUrl(`${scenery.id}.svg`);
@@ -934,9 +1039,12 @@ export function startGame(level, loadWalkthrough) {
 
   for (const person of participants) {
     const button = personTemplate.content.firstElementChild.cloneNode(true);
+    button.classList.toggle("is-evidence", person.is_evidence);
     button.style.setProperty("--person-color", person.color);
     button.querySelector(".portrait").prepend(portraitsByInitial.get(person.initial));
-    button.querySelector(".portrait-initial").textContent = person.initial;
+    const badge = button.querySelector(".portrait-initial");
+    if (person.is_evidence) badge.remove();
+    else badge.textContent = person.initial;
     button.querySelector(".person-name-text").textContent = person.name;
     const sex = button.querySelector(".person-sex");
     if (person.sex === "male" || person.sex === "female") {
@@ -972,12 +1080,14 @@ export function startGame(level, loadWalkthrough) {
           clue.append(highlight);
         }
       } else {
-        clue.textContent = "Estaba a solas con el asesino";
+        clue.textContent = person.is_evidence
+          ? "Colócala en el último hueco después de ubicar a las siete personas."
+          : "Estaba a solas con el asesino";
       }
       clues.append(clue);
     }
     personButtons.set(person.initial, { button, indicator: button.querySelector(".placed-indicator"), highlights });
-    button.addEventListener("click", () => selectMode("person", person.initial));
+    button.addEventListener("click", person.is_evidence ? placeEvidence : () => selectMode("person", person.initial));
     roster.append(button);
   }
 
@@ -1014,11 +1124,12 @@ export function startGame(level, loadWalkthrough) {
     event.preventDefault();
     if (!event.repeat) resetBoard();
   });
-  checkButton.addEventListener("click", checkCase);
+  checkButton.addEventListener("click", () => checkCase());
+  reviewEvidence.addEventListener("click", () => checkCase(true));
   resultDialog.addEventListener("cancel", event => {
     if (resultClose.disabled) event.preventDefault();
   });
-  resultDialog.addEventListener("close", () => (solved ? replayButton : checkButton).focus());
+  resultDialog.addEventListener("close", () => (solved ? (reviewEvidence.hidden ? replayButton : reviewEvidence) : checkButton).focus());
   replayButton.addEventListener("click", askReplay);
   replayConfirm.addEventListener("click", replay);
   replayDialog.addEventListener("cancel", event => {

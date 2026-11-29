@@ -82,6 +82,7 @@
   text-align: left;
   transition: border-color .18s, background-color .18s;
 }
+.theme-changing .level-card { transition: none; }
 .level-card[hidden] { display: none; }
 
 .level-card:hover { border-color: var(--muted); }

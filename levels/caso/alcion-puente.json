@@ -1,0 +1,274 @@
+{
+  "version": 2,
+  "type": "caso",
+  "release": "1.3.2",
+  "id": "alcion-puente",
+  "order": 51,
+  "title": "Puente de mando",
+  "description": "El pase 27 vincula el arma y la confesión. Reconstruye la guardia del puente para encontrar el registro que le pone nombre.",
+  "difficulty": "easy",
+  "size": 8,
+  "cover": "puesto-timon.svg",
+  "rooms": [
+    {
+      "id": "A",
+      "name": "Cartografía",
+      "floor": "parquet",
+      "color": "#9cabb9"
+    },
+    {
+      "id": "B",
+      "name": "Puente de mando",
+      "floor": "baldosa",
+      "color": "#879db2"
+    },
+    {
+      "id": "C",
+      "name": "Mirador de proa",
+      "floor": "madera",
+      "color": "#b39c75"
+    }
+  ],
+  "room_map": [
+    "A-------",
+    "AAA-----",
+    "AAAA----",
+    "AAAAA---",
+    "BBBCCC--",
+    "BBBCCCC-",
+    "BBBCCCC-",
+    "BBBCCCCC"
+  ],
+  "tiles": [
+    ".-------",
+    "..#-----",
+    "##..----",
+    "..S..---",
+    "##....--",
+    ".S..#.B-",
+    "...S...-",
+    "B.....#."
+  ],
+  "scenery": [
+    {
+      "asset": "farol",
+      "row": 2,
+      "column": 3
+    },
+    {
+      "asset": "mostrador",
+      "row": 3,
+      "column": 1
+    },
+    {
+      "asset": "silla",
+      "row": 4,
+      "column": 3
+    },
+    {
+      "asset": "puesto-timon",
+      "row": 5,
+      "column": 1
+    },
+    {
+      "asset": "silla",
+      "row": 6,
+      "column": 2
+    },
+    {
+      "asset": "banco",
+      "row": 8,
+      "column": 1
+    },
+    {
+      "asset": "salvavidas",
+      "row": 6,
+      "column": 5
+    },
+    {
+      "asset": "banco",
+      "row": 6,
+      "column": 7
+    },
+    {
+      "asset": "silla",
+      "row": 7,
+      "column": 4
+    },
+    {
+      "asset": "bita",
+      "row": 8,
+      "column": 7
+    }
+  ],
+  "architecture": [
+    {
+      "row": 4,
+      "column": 3,
+      "side": "south",
+      "kind": "door"
+    },
+    {
+      "row": 4,
+      "column": 4,
+      "side": "south",
+      "kind": "door"
+    },
+    {
+      "row": 7,
+      "column": 3,
+      "side": "east",
+      "kind": "door"
+    }
+  ],
+  "case_resolution": {
+    "kind": "culprit",
+    "person": "C",
+    "evidence": {
+      "title": "Libro de pases",
+      "format": "ledger",
+      "deduction": "El pase 27 tiene un solo titular. Es quien retiró la llave, acudió a la cita y confesó por radio."
+    }
+  },
+  "rules": [],
+  "participants": [
+    {
+      "name": "Abril",
+      "initial": "A",
+      "sex": "female",
+      "color": "#f2b28e",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 5
+        },
+        {
+          "kind": "column_distance",
+          "person": "H",
+          "distance": 1
+        }
+      ]
+    },
+    {
+      "name": "Beltrán",
+      "initial": "B",
+      "sex": "male",
+      "color": "#adcddd",
+      "clues": [
+        {
+          "kind": "next_to",
+          "object": "B",
+          "asset": "banco"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "bita"
+        }
+      ]
+    },
+    {
+      "name": "Carmen",
+      "initial": "C",
+      "sex": "female",
+      "color": "#e5c47d",
+      "clues": [
+        {
+          "kind": "northeast",
+          "person": "A"
+        },
+        {
+          "kind": "southeast",
+          "person": "F"
+        }
+      ]
+    },
+    {
+      "name": "Damián",
+      "initial": "D",
+      "sex": "male",
+      "color": "#b5b3e6",
+      "clues": [
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "salvavidas"
+        },
+        {
+          "kind": "same_room",
+          "person": "B"
+        }
+      ]
+    },
+    {
+      "name": "Pista",
+      "initial": "E",
+      "color": "#e6b76d",
+      "clues": null,
+      "is_evidence": true
+    },
+    {
+      "name": "Fabio",
+      "initial": "F",
+      "sex": "male",
+      "color": "#e2a5be",
+      "clues": [
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "farol"
+        },
+        {
+          "kind": "column_distance",
+          "person": "C",
+          "distance": 3
+        }
+      ]
+    },
+    {
+      "name": "Gema",
+      "initial": "G",
+      "sex": "female",
+      "color": "#8dd3c8",
+      "clues": [
+        {
+          "kind": "column_distance",
+          "person": "B",
+          "distance": 1
+        },
+        {
+          "kind": "southeast",
+          "person": "D"
+        }
+      ]
+    },
+    {
+      "name": "Hernán",
+      "initial": "H",
+      "sex": "male",
+      "color": "#e7a8a3",
+      "clues": [
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "mostrador"
+        },
+        {
+          "kind": "column_distance",
+          "person": "A",
+          "distance": 1
+        }
+      ]
+    }
+  ],
+  "solution": {
+    "A": 35,
+    "B": 54,
+    "C": 28,
+    "D": 45,
+    "E": 0,
+    "F": 9,
+    "G": 63,
+    "H": 18
+  }
+}

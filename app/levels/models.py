@@ -9,6 +9,7 @@ from ..config import FIRST_RELEASE, RESOURCES, STATIC
 
 
 DEFAULT_LEVEL_TYPE = "clasico"
+CASE_LEVEL_TYPE = "caso"
 LEVEL_SLUG = r"^[a-z0-9]+(?:-[a-z0-9]+)*$"
 LevelId = str
 SupportTile = Literal["S", "A", "B", "P", "T", "C"]
@@ -60,6 +61,10 @@ class LevelSummary(LevelModel):
     difficulty: Difficulty
     size: int = Field(ge=min(BOARD_SIZES.values()), le=max(BOARD_SIZES.values()))
     cover: str = Field(pattern=r"^[a-z0-9-]+\.svg$")
+
+    @property
+    def is_case_scene(self) -> bool:
+        return self.type == CASE_LEVEL_TYPE
 
     @computed_field
     @property
@@ -237,9 +242,12 @@ class Participant(LevelModel):
     group: str | None = Field(default=None, min_length=1)
     outfit: str | None = None
     helmet: str | None = None
+    is_evidence: bool = False
 
     @model_validator(mode="after")
     def validate_portrait_equipment(self):
+        if self.is_evidence and (self.clues is not None or self.group or self.sex or self.outfit or self.helmet):
+            raise ValueError("La ficha Pista no tiene pistas propias ni atributos de una persona.")
         if self.outfit is not None and self.outfit not in PORTRAIT_OUTFITS:
             raise ValueError("La vestimenta debe identificar una capa de retrato existente.")
         if self.helmet is not None and self.helmet not in PORTRAIT_HELMETS:
@@ -342,9 +350,14 @@ class PlayableLevel(LevelSummary):
             if cells:
                 raise ValueError(f"La sala {code} debe estar conectada por lados.")
         initials = {person.initial for person in self.participants}
-        victims = [person for person in self.participants if person.clues is None]
-        if len(self.participants) != self.size or len(victims) != 1 or len(initials) != self.size:
-            raise ValueError("Debe haber una persona por fila, iniciales únicas y una sola víctima.")
+        victims = [person for person in self.participants if person.clues is None and not person.is_evidence]
+        if len(self.participants) != self.size or len(initials) != self.size:
+            raise ValueError("Debe haber una persona por fila e iniciales únicas.")
+        if len(victims) != (0 if self.is_case_scene else 1):
+            raise ValueError("Las escenas de un caso no tienen ficha de víctima. Los niveles individuales requieren una.")
+        evidence = [piece.initial for piece in self.participants if piece.is_evidence]
+        if len(evidence) > int(self.is_case_scene):
+            raise ValueError("Solo las escenas de un caso pueden tener una ficha Pista.")
         for person in self.participants:
             for clue in person.clues or []:
                 if isinstance(clue, AxisClue) and clue.number > self.size:
@@ -353,7 +366,8 @@ class PlayableLevel(LevelSummary):
                     raise ValueError("La pista hace referencia a una sala inexistente.")
                 if isinstance(clue, RoomTypeClue) and clue.room_type not in used_type_ids:
                     raise ValueError("La pista hace referencia a un tipo sin salas en el plano.")
-                if isinstance(clue, PersonClue) and (clue.person == person.initial or clue.person not in initials):
+                if isinstance(clue, PersonClue) and (clue.person == person.initial or clue.person not in initials
+                                                     or clue.person in evidence):
                     raise ValueError("La pista debe hacer referencia a otra persona del nivel.")
                 if isinstance(clue, ColumnDistanceClue) and clue.distance >= self.size:
                     raise ValueError("La distancia de columnas indicada supera el tablero.")
@@ -380,11 +394,48 @@ class PlayableLevel(LevelSummary):
         return cells
 
 
+class SceneEvidence(LevelModel):
+    title: str = Field(min_length=1)
+    format: Literal["wrench", "loan-slip", "reservation", "envelope", "tape", "ledger"]
+    deduction: str | None = Field(default=None, min_length=1)
+
+
+class SceneLead(LevelModel):
+    kind: Literal["lead"]
+    text: str = Field(min_length=1)
+    evidence: SceneEvidence | None = None
+
+
+class SceneCulprit(LevelModel):
+    kind: Literal["culprit"]
+    room: RoomId | None = None
+    person: RoomId | None = None
+    evidence: SceneEvidence | None = None
+
+    @model_validator(mode="after")
+    def validate_identity(self):
+        if (self.room is None) == (self.person is None):
+            raise ValueError("El desenlace debe identificar a una persona o la sala donde estaba.")
+        return self
+
+
 class Level(PlayableLevel):
     solution: dict[RoomId, int]
+    case_resolution: Annotated[SceneLead | SceneCulprit, Field(discriminator="kind")] | None = None
 
     @model_validator(mode="after")
     def validate_solution(self):
+        if self.is_case_scene != (self.case_resolution is not None):
+            raise ValueError("Cada escena de un caso debe declarar su desenlace.")
+        living = {person.initial for person in self.participants if not person.is_evidence}
+        if isinstance(resolution := self.case_resolution, SceneCulprit):
+            if resolution.person is not None and resolution.person not in living:
+                raise ValueError("El desenlace debe identificar a una persona de la escena.")
+            if resolution.room and not any(
+                isinstance(rule, RoomCountRule) and rule.room == resolution.room and rule.count == 1
+                for rule in self.rules
+            ):
+                raise ValueError("La sala que identifica al culpable debe tener exactamente una persona.")
         if self.solution.keys() != {person.initial for person in self.participants}:
             raise ValueError("La solución debe ubicar a todas las personas.")
         if any(index < 0 or index >= self.size ** 2 for index in self.solution.values()):
@@ -411,16 +462,18 @@ class Level(PlayableLevel):
                     yy, xx = positions[clue.person]
                     matches = self.room_map[yy][xx] == zone
                     if clue.kind == "alone_with":
-                        matches = matches and sum(self.room_map[r][c] == zone for r, c in positions.values()) == 2
+                        matches = matches and sum(self.room_map[r][c] == zone for initial, (r, c) in positions.items()
+                                                  if initial in living) == 2
                 else:
                     matches = self.matches_position_clue(clue, (y, x))
                 if not matches:
                     raise ValueError(f"La solución contradice una pista de {person.name}.")
-        if not self.matches_board_rules(positions) or len(self.victim_companions()) != 1:
+        if not self.matches_board_rules(positions) or (not self.is_case_scene and len(self.victim_companions()) != 1):
             raise ValueError("La solución contradice las reglas generales o de la víctima.")
         return self
 
     def matches_board_rules(self, positions: dict[str, tuple[int, int]]) -> bool:
+        positions = {person.initial: positions[person.initial] for person in self.participants if not person.is_evidence}
         occupied = {person: self.room_map[y][x] for person, (y, x) in positions.items()}
         counts = {room.id: sum(zone == room.id for zone in occupied.values()) for room in self.rooms}
         for rule in self.rules:
@@ -432,7 +485,7 @@ class Level(PlayableLevel):
                 matches = sum(count == 0 for count in counts.values()) == rule.count
             elif isinstance(rule, RoomAccessRule):
                 matches = all(person.group == rule.group for person in self.participants
-                              if occupied[person.initial] == rule.room)
+                              if occupied.get(person.initial) == rule.room)
             else:
                 matches = all(count != 1 for count in counts.values())
             if not matches:
@@ -476,3 +529,13 @@ class Level(PlayableLevel):
             if person.initial != victim.initial
             and self.room_map[self.solution[person.initial] // self.size][self.solution[person.initial] % self.size] == room
         ]
+
+    def scene_culprit(self, resolution: SceneCulprit) -> str:
+        if resolution.person:
+            return resolution.person
+        culprit, = (
+            person.initial for person in self.participants
+            if not person.is_evidence and self.room_map[self.solution[person.initial] // self.size]
+            [self.solution[person.initial] % self.size] == resolution.room
+        )
+        return culprit

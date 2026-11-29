@@ -5,6 +5,7 @@ from fastapi.staticfiles import StaticFiles
 
 from .accounts.routes import router as accounts_router
 from .accounts.store import initialize_database
+from .cases import load_case_packages, router as cases_router
 from .config import APP_VERSION, GUEST_ONLY, RESOURCES, STATIC, STATIC_PREFIX
 from .levels.catalog import load_levels
 from .levels.routes import router as levels_router
@@ -15,6 +16,7 @@ from .pages import router as pages_router
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     app.state.levels = load_levels()
+    app.state.case_packages, app.state.case_scenes = load_case_packages(app.state.levels)
     app.state.levels_by_number = {str(level.order): level for level in app.state.levels.values()}
     app.state.walkthroughs = {
         level.id: build_walkthrough(level) for level in app.state.levels.values()
@@ -47,6 +49,7 @@ async def heartbeat():
 
 
 app.include_router(levels_router)
+app.include_router(cases_router)
 if not GUEST_ONLY:
     app.include_router(accounts_router)
 app.include_router(pages_router)
