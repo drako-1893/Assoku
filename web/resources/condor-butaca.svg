@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Butaca de vuelo</title>
+  <ellipse cx="16" cy="26.5" rx="11" ry="2" fill="#392a3c" opacity=".24"/>
+  <g stroke="#392a3c" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="6" y="11" width="20" height="14.5" rx="3" fill="#2c4a68"/>
+    <rect x="6.5" y="8" width="19" height="14" rx="3" fill="#467099"/>
+    <rect x="7.5" y="4.5" width="17" height="7" rx="2.5" fill="#385b7f"/>
+    <rect x="9.5" y="5.5" width="13" height="4" rx="1.5" fill="#d9e4ec" stroke-width=".85"/>
+    <rect x="4" y="12" width="3" height="10" rx="1.2" fill="#8fa2b2"/>
+    <rect x="25" y="12" width="3" height="10" rx="1.2" fill="#8fa2b2"/>
+    <path d="M9.5 17.5h13" stroke="#e4a951" stroke-width="1.2"/>
+  </g>
+</svg>

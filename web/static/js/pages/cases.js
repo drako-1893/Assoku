@@ -82,16 +82,17 @@ function renderPackage(pack) {
   const deck = article.querySelector(".map-deck");
   const sectors = deck.querySelector(".map-sectors");
   const isTrain = pack.map.shape === "train";
+  const isPlane = pack.map.shape === "plane";
   deck.style.setProperty("--map-columns", pack.map.columns);
   deck.style.setProperty("--map-rows", pack.map.rows);
-  if (isTrain) {
-    deck.classList.add("map-train");
+  if (isTrain || isPlane) {
+    deck.classList.add(isPlane ? "map-plane" : "map-train");
     const track = document.createElement("div");
-    track.className = "train-scroll";
+    track.className = isPlane ? "plane-scroll" : "train-scroll";
     track.tabIndex = 0;
     track.setAttribute("role", "region");
-    track.setAttribute("aria-label", "Plano del tren");
-    deck.parentNode.classList.add("package-train");
+    track.setAttribute("aria-label", isPlane ? "Plano del avión" : "Plano del tren");
+    deck.parentNode.classList.add(isPlane ? "package-plane" : "package-train");
     deck.before(track);
     track.append(deck);
   }
@@ -121,9 +122,9 @@ function renderPackage(pack) {
     }
     const sector = scene ? sceneMap(scene, number, state) : lockedMapSector(number);
     const slot = pack.map.slots[index];
-    sector.style.gridRow = isTrain ? 2 : Math.floor(slot / pack.map.columns) + 1;
+    sector.style.gridRow = isTrain || isPlane ? 2 : Math.floor(slot / pack.map.columns) + 1;
     const column = slot % pack.map.columns;
-    sector.style.gridColumn = isTrain ? column + 2 + Math.floor(column / 2) : column + 1;
+    sector.style.gridColumn = isTrain ? column + 2 + Math.floor(column / 2) : isPlane ? column * 2 + 2 : column + 1;
     if (ship) {
       const { marker: [x, y], inset } = ship.slots[slot];
       sector.style.setProperty("--marker-x", `${x}%`);

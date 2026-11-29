@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Contenedor aéreo</title>
+  <ellipse cx="16" cy="26.5" rx="11.5" ry="2" fill="#392a3c" opacity=".24"/>
+  <g stroke="#392a3c" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4.5 9h23v13l-4 5H4.5Z" fill="#778995"/>
+    <path d="M4.5 5.5h23v14l-4 4.5H4.5Z" fill="#a8b8c2"/>
+    <path d="M7.5 8h17v10h-17Z" fill="#c9d6dc" stroke-width=".9"/>
+    <path d="M6 21.5h16m-14-16v14m15-14v14" fill="none" stroke="#5c6d78" stroke-width=".85"/>
+    <rect x="10" y="10.5" width="7" height="4.5" rx=".8" fill="#e59b4c" stroke-width=".85"/>
+  </g>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140">
+  <title>Gorra de comandante</title>
+  <g stroke="#30232d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M31 39q29 9 58 0-6 11-29 11T31 39Z" fill="#1c2736"/>
+    <path d="m26 32 7-15q27-8 54 0l7 15q-34 7-68 0Z" fill="#27415e"/>
+    <path d="M32 32q28 5 56 0l1 6q-29 5-58 0Z" fill="#1e2d40" stroke-width="1.6"/>
+    <path d="M33 34q27 5 54 0" fill="none" stroke="#e8be6b" stroke-width="2"/>
+    <path d="m52 26 8-3 8 3-5 3h-6Z" fill="#f1ca78" stroke-width="1.3"/>
+  </g>
+</svg>

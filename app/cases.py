@@ -19,9 +19,10 @@ router = APIRouter(prefix="/api/cases")
 
 class CasePackage(LevelModel):
     id: Slug
+    order: int | None = Field(default=None, ge=1)
     title: str = Field(min_length=1)
     description: str = Field(min_length=1)
-    map_shape: Literal["grid", "ship", "train"] = "grid"
+    map_shape: Literal["grid", "ship", "train", "plane"] = "grid"
     layout: list[CaseRow] = Field(min_length=1)
     sequence: list[Slug] | None = None
 
@@ -35,6 +36,8 @@ class CasePackage(LevelModel):
             raise ValueError("El plano del caso debe ser rectangular.")
         if self.map_shape == "train" and (len(self.layout) != 1 or len(self.layout[0]) != 6):
             raise ValueError("El plano del tren necesita una fila de seis escenas.")
+        if self.map_shape == "plane" and (len(self.layout) != 1 or len(self.layout[0]) != 3):
+            raise ValueError("El plano del avión necesita una fila de tres escenas.")
         ids = [scene_id for row in self.layout for scene_id in row]
         if len(set(ids)) != len(ids):
             raise ValueError("Cada escena debe aparecer una sola vez en el plano.")
@@ -72,6 +75,7 @@ def load_case_packages(
         packages.append(package)
     if missing := {level.id for level in levels.values() if level.is_case_scene} - scenes.keys():
         raise ValueError(f"Escenas sin caso: {', '.join(sorted(missing))}.")
+    packages.sort(key=lambda item: (item.order is None, item.order or 0, item.id))
     return packages, scenes
 
 

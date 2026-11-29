@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Piso de carga aérea</title>
+  <rect width="32" height="32" fill="#829098"/>
+  <path d="M0 0h32v16H0z" fill="#8e9ca3"/>
+  <path d="M-1 .5h34m-34 16h34M16 0v32" fill="none" stroke="#5d6c75" stroke-width=".8"/>
+  <path d="M-1 1.7h34m-34 16h34M17.2 0v32" fill="none" stroke="#b9c6cb" stroke-width=".65"/>
+  <path d="M0 8h32M0 24h32" fill="none" stroke="#64747e" stroke-width="2.4"/>
+  <path d="M0 8h32M0 24h32" fill="none" stroke="#a6b6bc" stroke-width=".8"/>
+  <g fill="#d5c696" stroke="#5b6871" stroke-width=".65">
+    <rect x="4" y="6.8" width="2.4" height="2.4" rx=".6"/>
+    <rect x="11" y="6.8" width="2.4" height="2.4" rx=".6"/>
+    <rect x="20" y="6.8" width="2.4" height="2.4" rx=".6"/>
+    <rect x="27" y="6.8" width="2.4" height="2.4" rx=".6"/>
+    <rect x="4" y="22.8" width="2.4" height="2.4" rx=".6"/>
+    <rect x="11" y="22.8" width="2.4" height="2.4" rx=".6"/>
+    <rect x="20" y="22.8" width="2.4" height="2.4" rx=".6"/>
+    <rect x="27" y="22.8" width="2.4" height="2.4" rx=".6"/>
+  </g>
+</svg>
