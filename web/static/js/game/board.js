@@ -64,6 +64,7 @@ export function mountBoard(level) {
   const boardViewport = document.querySelector(".board-viewport");
   const cellButtons = [];
 
+  boardViewport.classList.toggle("train-board", level.theme === "train");
   if (level.theme === "space") {
     const sky = document.createElement("div");
     sky.className = "board-space space-texture";

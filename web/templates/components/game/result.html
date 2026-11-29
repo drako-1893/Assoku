@@ -15,7 +15,7 @@
       </div>
     </div>
     <p class="check-evidence-destination" hidden>
-      <span aria-hidden="true">→</span> Siguiente destino <strong class="check-evidence-next"></strong>
+      Sigue en <strong class="check-evidence-next"></strong>
     </p>
   </section>
   <div id="check-reveal" class="check-reveal" hidden>
@@ -39,18 +39,18 @@
     <meter id="check-meter" min="0"></meter>
   </div>
   <details id="check-details" hidden>
-    <summary>Ver quién está mal ubicado</summary>
+    <summary>Ver fichas incorrectas</summary>
     <ul id="check-misplaced"></ul>
   </details>
   <form method="dialog">
     <a id="check-next" class="check-next" hidden>Siguiente nivel</a>
-    <a id="check-levels" href="/levels" hidden>Volver a los niveles</a>
+    <a id="check-levels" href="/levels" hidden>Niveles</a>
     <button id="check-close" type="submit">Volver al tablero</button>
   </form>
 </dialog>
 <dialog id="replay-dialog" class="session-dialog" aria-labelledby="replay-title">
   <h2 id="replay-title">Caso resuelto</h2>
-  <p>¿Quieres volver a jugar? Se borrará el estado resuelto y el tablero empezará vacío.</p>
+  <p>Reiniciar borra el progreso de este tablero.</p>
   <p id="replay-status" role="status" hidden></p>
   <form method="dialog">
     <button id="replay-no" type="submit" autofocus>Conservar resuelto</button>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Hierro remachado</title>
+  <rect width="32" height="32" fill="#899697"/>
+  <path d="M0 0h32v16H0z" fill="#96a3a1"/>
+  <path d="M-1 .4h34m-34 16h34M12 0v16m9 0v16" fill="none" stroke="#63737c" stroke-width=".8"/>
+  <path d="M-1 1.7h34m-34 16h34M13.3 2v14m9 2v14" fill="none" stroke="#c2c7b7" stroke-width=".65"/>
+  <path d="M4 9h4m10 3h6M5 25h8m12 1h4" stroke="#73838b" stroke-width=".65" stroke-linecap="round" opacity=".65"/>
+  <g fill="#c6bc9f" stroke="#67737a" stroke-width=".65">
+    <circle cx="3" cy="4" r=".9"/><circle cx="16" cy="4" r=".9"/>
+    <circle cx="3" cy="20" r=".9"/><circle cx="25" cy="20" r=".9"/>
+  </g>
+</svg>

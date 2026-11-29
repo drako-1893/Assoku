@@ -23,7 +23,8 @@
 .scenery-floor[data-floor="pista"] { --floor-texture-strength: 55%; }
 .scenery-floor:is([data-floor="parquet"], [data-floor="adoquin"]) { --floor-texture-strength: 38%; }
 .scenery-floor:is([data-floor="aleacion-orbital"], [data-floor="cubierta-orbital"],
-  [data-floor="rejilla-tecnica"], [data-floor="pasarela-orbital"]) {
+  [data-floor="rejilla-tecnica"], [data-floor="pasarela-orbital"],
+  [data-floor="tablon-ferroviario"], [data-floor="hierro-remachado"]) {
   --floor-texture-strength: 34%;
 }
 

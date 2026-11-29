@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Cajón de carga</title>
+  <ellipse cx="16" cy="26" rx="12" ry="2" fill="#392a3c" opacity=".24"/>
+  <g stroke="#392a3c" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4" y="8" width="24" height="19" rx="2" fill="#98664e"/>
+    <rect x="4" y="5" width="24" height="19" rx="2" fill="#c08a61"/>
+    <path d="M6 8h20v13H6z" fill="#d3a071" stroke-width=".85"/>
+    <path d="M7 12h18M7 16h18" fill="none" stroke="#a77755" stroke-width=".8"/>
+    <path d="M7 20 22 7h4v2L11 22H7Z" fill="#e4b987" stroke-width=".85"/>
+    <path d="M7.5 9h.01m16 11h.01m-14 0h.01m14-11h.01" stroke="#785949" stroke-width="1.3"/>
+  </g>
+</svg>

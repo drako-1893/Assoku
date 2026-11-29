@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Escritorio ferroviario</title>
+  <ellipse cx="16" cy="26" rx="11.5" ry="2" fill="#392a3c" opacity=".24"/>
+  <g stroke="#392a3c" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4" y="7" width="24" height="20" rx="2" fill="#a96e57"/>
+    <rect x="4" y="5" width="24" height="19" rx="2" fill="#c98e66"/>
+    <rect x="6" y="7" width="20" height="15" rx="1" fill="#e5b890" stroke-width=".85"/>
+    <path d="m9 9 8 1-1 10-8-1z" fill="#f5e6c8" stroke-width=".8"/>
+    <path d="m10 12 4 .5m-4 2 4 .5m-4 2 3 .4" fill="none" stroke="#a96e57" stroke-width=".75"/>
+    <rect x="20" y="9" width="4" height="4" rx="1" fill="#637f96" stroke-width=".85"/>
+    <path d="m19 20 4-5" stroke="#70516a" stroke-width="1.5"/>
+  </g>
+</svg>

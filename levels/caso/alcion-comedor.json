@@ -140,7 +140,7 @@
   ],
   "case_resolution": {
     "kind": "lead",
-    "text": "La víctima reservó mesa para dos. El pase 27 figura como invitado y la cuenta señala el camarote de la víctima.",
+    "text": "La víctima reservó para dos. Su invitado usó el pase 27. La cuenta indica el camarote de la víctima.",
     "evidence": {
       "title": "Reserva para dos",
       "format": "reservation"

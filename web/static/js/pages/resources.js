@@ -26,6 +26,19 @@ const surfaceFloors = {
   water: "agua",
 };
 const examples = {
+  "Ferrocarril del Viejo Oeste": {
+    size: [8, 4], floor: "tablon-ferroviario", entry: 3,
+    caption: "Bodega, salón y puestos de la locomotora del Cobre.",
+    layout: [
+      ["cobre-caja", 0, 0], ["cobre-bascula", 1, 0], ["cobre-gato", 2, 0],
+      ["cobre-ventanilla", 0, 2], ["cobre-escritorio", 1, 2],
+      ["cobre-cajon-carga", 0, 3], ["cobre-sacos", 1, 3], ["cobre-carretilla", 2, 3],
+      ["cobre-portaequipajes", 3, 0], ["cobre-estufa", 4, 1],
+      ["cobre-perchero", 4, 0], ["cobre-banco", 3, 2], ["cobre-taburete", 4, 2],
+      ["cobre-fogon", 6, 0], ["cobre-carbon", 7, 0],
+      ["cobre-freno", 6, 2], ["cobre-estribo", 7, 3],
+    ],
+  },
   "Exploración y viajes": {
     size: [6, 4], floor: "baldosa",
     layout: [["panel-espacial", 0, 0], ["capsula-espacial", 2, 0], ["traje-espacial", 4, 0],

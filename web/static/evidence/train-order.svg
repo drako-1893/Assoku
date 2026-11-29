@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 128">
+  <title>Orden de marcha del Cobre</title>
+  <defs>
+    <linearGradient id="paper" x2="20%" y2="100%">
+      <stop stop-color="#fdf0cb"/>
+      <stop offset="1" stop-color="#dbb882"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="72" cy="108" rx="51" ry="8" fill="#111722" opacity=".48"/>
+  <g transform="rotate(-7 72 64)" stroke-linejoin="round">
+    <path d="M32 20h85v91H32z" fill="#151d27" opacity=".65"/>
+    <path d="M27 16h85v89H27z" fill="url(#paper)" stroke="#524336" stroke-width="2"/>
+    <rect x="33" y="22" width="73" height="23" rx="2" fill="#765057"/>
+    <text x="69.5" y="32" text-anchor="middle" font-family="serif" font-weight="bold" font-size="7" fill="#f5e9c5">FERROCARRIL DEL COBRE</text>
+    <text x="69.5" y="40" text-anchor="middle" font-family="serif" font-weight="bold" font-size="7" fill="#f5e9c5">ORDEN DE MARCHA</text>
+    <path d="M35 52h68m-68 8h68m-68 8h55m-55 8h25m-25 18h40" stroke="#90674d" opacity=".66"/>
+    <path d="M37 91c6-5 9-9 10-7 3 3-7 7 1 6l12-4 6 2" fill="none" stroke="#435563" stroke-width="1.65" stroke-linecap="round"/>
+    <circle cx="90" cy="86" r="12" fill="#efd1aa" stroke="#9e4a50" stroke-width="1.5"/>
+    <text x="90" y="90" text-anchor="middle" font-family="monospace" font-weight="700" font-size="12" fill="#8f3946">27</text>
+  </g>
+</svg>

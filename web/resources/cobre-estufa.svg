@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Estufa de hierro</title>
+  <ellipse cx="16" cy="26" rx="11.5" ry="2" fill="#392a3c" opacity=".24"/>
+  <g stroke="#392a3c" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 21h3v6h-3zm9 0h3v6h-3z" fill="#586575"/>
+    <rect x="7" y="10" width="18" height="14" rx="4" fill="#586575"/>
+    <rect x="7" y="7" width="18" height="14" rx="4" fill="#869594"/>
+    <ellipse cx="16" cy="14" rx="5.5" ry="3.6" fill="#56616c" stroke-width=".85"/>
+    <path d="M12.5 14h7" stroke="#a3aaa0" stroke-width=".8"/>
+    <path d="M18 7h5v4h-5z" fill="#63717c" stroke-width=".85"/>
+    <ellipse cx="20.5" cy="7" rx="2.5" ry="1.6" fill="#aab6aa" stroke-width=".85"/>
+    <path d="M12 22h8" stroke="#e4bb86" stroke-width=".9"/>
+  </g>
+</svg>

@@ -1,0 +1,325 @@
+{
+  "version": 2,
+  "type": "caso",
+  "release": "1.4.0",
+  "id": "cobre-salon-de-pasajeros",
+  "order": 57,
+  "title": "Salón de pasajeros",
+  "description": "11:58 · Mateo entregó un sobre desde el pasillo. Dos bancos junto al portaequipajes coinciden con el recuerdo del mozo. Reconstruye la ronda de revisión de boletos para encontrar a la pasajera.",
+  "difficulty": "easy",
+  "theme": "train",
+  "size": 8,
+  "cover": "cobre-banco.svg",
+  "rooms": [
+    {
+      "id": "A",
+      "name": "Bancos del salón",
+      "floor": "tablon-ferroviario",
+      "color": "#b58159"
+    },
+    {
+      "id": "B",
+      "name": "Pasillo del vagón",
+      "floor": "tablon-ferroviario",
+      "color": "#b36f52"
+    },
+    {
+      "id": "C",
+      "name": "Vestíbulo",
+      "floor": "tablon-ferroviario",
+      "color": "#a68a63"
+    }
+  ],
+  "room_map": [
+    "AAAABBB-",
+    "AAAABBBB",
+    "AAAABBBB",
+    "AAAABBBB",
+    "AAAABBBB",
+    "AAAABBBB",
+    "AAAABBBB",
+    "-AAACCCC"
+  ],
+  "tiles": [
+    ".....#.-",
+    "#.......",
+    "..#.....",
+    "......BB",
+    "##......",
+    "BB.....B",
+    ".......#",
+    "-..#.S.."
+  ],
+  "scenery": [
+    {
+      "asset": "cobre-portaequipajes",
+      "row": 2,
+      "column": 1
+    },
+    {
+      "asset": "cobre-estufa",
+      "row": 3,
+      "column": 3
+    },
+    {
+      "asset": "cobre-banco",
+      "row": 6,
+      "column": 1
+    },
+    {
+      "asset": "cobre-banco",
+      "row": 6,
+      "column": 2
+    },
+    {
+      "asset": "cobre-perchero",
+      "row": 7,
+      "column": 8
+    },
+    {
+      "asset": "cobre-escritorio",
+      "row": 1,
+      "column": 6
+    },
+    {
+      "asset": "cobre-banco",
+      "row": 4,
+      "column": 8
+    },
+    {
+      "asset": "cobre-banco",
+      "row": 4,
+      "column": 7
+    },
+    {
+      "asset": "cobre-taburete",
+      "row": 8,
+      "column": 6
+    },
+    {
+      "asset": "cobre-portaequipajes",
+      "row": 5,
+      "column": 1
+    },
+    {
+      "asset": "cobre-portaequipajes",
+      "row": 5,
+      "column": 2
+    },
+    {
+      "asset": "cobre-banco",
+      "row": 6,
+      "column": 8
+    },
+    {
+      "asset": "cobre-estufa",
+      "row": 8,
+      "column": 4
+    }
+  ],
+  "architecture": [
+    {
+      "row": 4,
+      "column": 4,
+      "side": "east",
+      "kind": "opening"
+    },
+    {
+      "row": 7,
+      "column": 6,
+      "side": "south",
+      "kind": "door"
+    }
+  ],
+  "case_resolution": {
+    "kind": "lead",
+    "text": "Inés Salcedo recibió el sobre de Mateo. Él volvió a la bodega. La reserva indica que Inés se mudó al compartimento reservado.",
+    "evidence": {
+      "title": "Reserva con cambio de asiento",
+      "format": "train-reservation"
+    }
+  },
+  "rules": [],
+  "participants": [
+    {
+      "name": "Jacinta Peña",
+      "initial": "J",
+      "sex": "female",
+      "color": "#e9b38b",
+      "outfit": "cobre-chaleco",
+      "helmet": "cobre-sombrero",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 2
+        },
+        {
+          "kind": "room",
+          "room": "A"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "cobre-portaequipajes"
+        }
+      ]
+    },
+    {
+      "name": "Lucio Vera",
+      "initial": "L",
+      "sex": "male",
+      "color": "#b5d7cb",
+      "outfit": "cobre-panuelo",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 3
+        },
+        {
+          "kind": "room",
+          "room": "A"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "cobre-estufa"
+        }
+      ]
+    },
+    {
+      "name": "Inés Salcedo",
+      "initial": "I",
+      "sex": "female",
+      "color": "#efc978",
+      "outfit": "cobre-chaleco",
+      "helmet": "cobre-sombrero",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 6
+        },
+        {
+          "kind": "room",
+          "room": "A"
+        },
+        {
+          "kind": "on",
+          "object": "B",
+          "asset": "cobre-banco"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "cobre-portaequipajes"
+        }
+      ]
+    },
+    {
+      "name": "Bruno Gil",
+      "initial": "B",
+      "sex": "male",
+      "color": "#b9b3dd",
+      "outfit": "cobre-chaleco",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 7
+        },
+        {
+          "kind": "room",
+          "room": "B"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "cobre-perchero"
+        }
+      ]
+    },
+    {
+      "name": "Elvira Roa",
+      "initial": "E",
+      "sex": "female",
+      "color": "#e4a3a4",
+      "outfit": "cobre-panuelo",
+      "helmet": "cobre-sombrero",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 1
+        },
+        {
+          "kind": "room",
+          "room": "B"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "cobre-escritorio"
+        }
+      ]
+    },
+    {
+      "name": "Fabián Lara",
+      "initial": "F",
+      "sex": "male",
+      "color": "#94c3d4",
+      "outfit": "cobre-chaleco",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 4
+        },
+        {
+          "kind": "room",
+          "room": "B"
+        },
+        {
+          "kind": "on",
+          "object": "B",
+          "asset": "cobre-banco"
+        }
+      ]
+    },
+    {
+      "name": "Nora Leiva",
+      "initial": "N",
+      "sex": "female",
+      "color": "#a9cb8d",
+      "outfit": "cobre-chaleco",
+      "helmet": "cobre-sombrero",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 8
+        },
+        {
+          "kind": "room",
+          "room": "C"
+        },
+        {
+          "kind": "column_distance",
+          "person": "B",
+          "distance": 1
+        }
+      ]
+    },
+    {
+      "name": "Pista",
+      "initial": "Z",
+      "color": "#e6b76d",
+      "clues": null,
+      "is_evidence": true
+    }
+  ],
+  "solution": {
+    "J": 9,
+    "L": 19,
+    "I": 40,
+    "B": 54,
+    "E": 4,
+    "F": 31,
+    "N": 61,
+    "Z": 34
+  }
+}

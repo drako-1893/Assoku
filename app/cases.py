@@ -21,7 +21,7 @@ class CasePackage(LevelModel):
     id: Slug
     title: str = Field(min_length=1)
     description: str = Field(min_length=1)
-    map_shape: Literal["grid", "ship"] = "grid"
+    map_shape: Literal["grid", "ship", "train"] = "grid"
     layout: list[CaseRow] = Field(min_length=1)
     sequence: list[Slug] | None = None
 
@@ -33,6 +33,8 @@ class CasePackage(LevelModel):
     def validate_layout(self):
         if any(len(row) != len(self.layout[0]) for row in self.layout):
             raise ValueError("El plano del caso debe ser rectangular.")
+        if self.map_shape == "train" and (len(self.layout) != 1 or len(self.layout[0]) != 6):
+            raise ValueError("El plano del tren necesita una fila de seis escenas.")
         ids = [scene_id for row in self.layout for scene_id in row]
         if len(set(ids)) != len(ids):
             raise ValueError("Cada escena debe aparecer una sola vez en el plano.")

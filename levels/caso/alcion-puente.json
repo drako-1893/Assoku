@@ -127,7 +127,7 @@
     "evidence": {
       "title": "Libro de pases",
       "format": "ledger",
-      "deduction": "El pase 27 tiene un solo titular. Es quien retiró la llave, acudió a la cita y confesó por radio."
+      "deduction": "El titular del pase 27 retiró la llave, acudió a la cita y confesó por radio."
     }
   },
   "rules": [],

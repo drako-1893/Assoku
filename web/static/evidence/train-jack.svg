@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 128">
+  <title>Palanca del gato y precinto 17</title>
+  <defs>
+    <linearGradient id="steel" x2="0%" y2="100%">
+      <stop stop-color="#eee6d4"/>
+      <stop offset=".45" stop-color="#a9b5b7"/>
+      <stop offset="1" stop-color="#65767e"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="72" cy="107" rx="51" ry="8" fill="#111722" opacity=".48"/>
+  <g transform="rotate(-39 72 59)" stroke="#202a32" stroke-width="2" stroke-linejoin="round">
+    <path d="M23 55h94q7 0 7 6t-7 6H23l-5-3v-6Z" fill="#16212b" opacity=".75"/>
+    <path d="M22 52h94q7 0 7 6t-7 6H22l-5-3v-6Z" fill="url(#steel)"/>
+    <path d="M92 51h24q7 0 7 7t-7 7H92Z" fill="#946655"/>
+    <path d="M98 54v8m5-8v8m5-8v8m5-8v8" fill="none" stroke="#c8916e" stroke-width="1.2"/>
+    <path d="M19 55q7-1 10 1l8-1 4 3-3 4-7-1-6 2-6-2z" fill="#a1344b" stroke="none"/>
+    <path d="M42 55h45" stroke="#eef0df" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+  <path d="M89 87c-10-9-15-5-14 2m24-3c10-5 16-6 17-11" fill="none" stroke="#b39d83" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="94" cy="93" r="12" fill="#a85258" stroke="#492f3b" stroke-width="2"/>
+  <circle cx="94" cy="93" r="9" fill="none" stroke="#d5897d"/>
+  <text x="94" y="97" text-anchor="middle" font-family="monospace" font-weight="700" font-size="11" fill="#f5e9c5">17</text>
+</svg>
