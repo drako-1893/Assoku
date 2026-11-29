@@ -23,10 +23,12 @@ export function mountWalkthrough(level, loadWalkthrough) {
   const planCells = [];
   const columnHeaders = [];
   const size = level.size;
+  plan.classList.toggle("space-texture", level.theme === "space");
   plan.style.setProperty("--plan-size", size);
   for (let row = -1; row < size; row++) {
     for (let column = -1; column < size; column++) {
       const cell = document.createElement("span");
+      plan.append(cell);
       if (row === -1 || column === -1) {
         if (column >= 0) {
           cell.textContent = columnLabel(column);
@@ -37,16 +39,21 @@ export function mountWalkthrough(level, loadWalkthrough) {
       } else {
         const roomId = level.room_map[row][column];
         const room = rooms.get(roomId);
+        if (!room) {
+          cell.setAttribute("aria-hidden", "true");
+          continue;
+        }
         cell.className = "walkthrough-cell";
         const tile = level.tiles[row][column];
         if (tile === "~") applyFloor(cell, "agua");
         else applyFloor(cell, room.floor, room.color);
         cell.classList.toggle("is-blocked", tile === "#");
+        cell.classList.toggle("room-edge-top", level.room_map[row - 1]?.[column] === "-");
+        cell.classList.toggle("room-edge-left", level.room_map[row][column - 1] === "-");
         cell.classList.toggle("room-edge-right", roomId !== level.room_map[row][column + 1]);
         cell.classList.toggle("room-edge-bottom", roomId !== level.room_map[row + 1]?.[column]);
-        planCells.push(cell);
+        planCells[row * size + column] = cell;
       }
-      plan.append(cell);
     }
   }
 

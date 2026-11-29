@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140">
+  <title>Traje orbital de mantenimiento</title>
+  <g stroke="#303646" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M44 101q16 8 32 0l17 7q15 7 19 24H8q4-17 19-24Z" fill="#b77d5b"/>
+    <path d="M27 108l13-5 6 9-13 9H19Zm66 0-13-5-6 9 13 9h14Z" fill="#edc38e"/>
+    <path d="M41 102q19 9 38 0l-4 9q-15 7-30 0Z" fill="#535d71"/>
+    <path d="M44 114h32l-4 18H48Z" fill="#73838c" stroke-width="1.7"/>
+    <path d="M48 119h9m-8 4h6m12-4h4m-4 4h3" stroke="#e4e8e7" stroke-width="1.5"/>
+    <path d="M23 125h13m48 0h13" stroke="#ffdc99" stroke-width="1.9"/>
+  </g>
+</svg>

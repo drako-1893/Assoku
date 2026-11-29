@@ -47,6 +47,8 @@ export function mountBoard(level) {
     [roomPair(first, second), kind]
   ));
   const rooms = new Map(level.rooms.map(room => [room.id, room]));
+  const boardShape = level.room_map.map(row => row.replaceAll(/[A-Z]/g, "."));
+  const irregular = boardShape.some(row => row.includes("-"));
   const placements = (level.scenery ?? []).map(({ asset, column, row, shape }) => [asset, column - 1, row - 1, shape]);
   const sceneryTiles = makeScenery(placements, size, size);
   const layout = level.tiles.flatMap((row, y) => Array.from(row).flatMap((symbol, x) => {
@@ -61,6 +63,19 @@ export function mountBoard(level) {
   const board = document.querySelector("#cells");
   const boardViewport = document.querySelector(".board-viewport");
   const cellButtons = [];
+
+  if (level.theme === "space") {
+    const sky = document.createElement("div");
+    sky.className = "board-space space-texture";
+    sky.setAttribute("aria-hidden", "true");
+    for (const object of ["meteor", "asteroid"]) {
+      const flight = document.createElement("span");
+      flight.className = `space-flight space-${object}`;
+      sky.append(flight);
+    }
+    boardViewport.parentElement.classList.add("space-board");
+    boardViewport.before(sky);
+  }
 
   function rowOf(index) {
     return Math.floor(index / size);
@@ -83,7 +98,9 @@ export function mountBoard(level) {
   const layoutElement = document.querySelector(".board-layout");
   layoutElement.style.setProperty("--board-size", size);
   layoutElement.classList.toggle("large-board", size > 8);
-  document.querySelector(".board").setAttribute("aria-label", "Tablero de " + size + " filas y " + size + " columnas");
+  const boardElement = board.parentElement;
+  boardElement.classList.toggle("is-irregular", irregular);
+  boardElement.setAttribute("aria-label", `Tablero${irregular ? " irregular" : ""} de ${size} filas y ${size} columnas`);
   for (const axis of document.querySelectorAll(".column-labels, .row-labels")) {
     const column = axis.classList.contains("column-labels");
     for (let number = 1; number <= size; number++) {
@@ -131,6 +148,7 @@ export function mountBoard(level) {
   const verticalEnds = new Set();
   const roomEdges = new Map(level.rooms.map(room => [room.id, []]));
   const waterEdges = [];
+  const perimeterEdges = [];
 
   function placeBoundary(className, row, column) {
     const boundary = document.createElement("span");
@@ -145,9 +163,10 @@ export function mountBoard(level) {
   }
 
   for (let index = 0; index < size ** 2; index++) {
+    const room = roomOf(index);
+    if (!room) continue;
     const cell = document.createElement("button");
     cell.type = "button";
-    const room = roomOf(index);
     cell.className = "cell";
     applyFloor(cell, room.floor, room.color);
     cell.dataset.room = room.id;
@@ -155,24 +174,30 @@ export function mountBoard(level) {
     const x = columnOf(index);
     const row = y + 1;
     const column = x + 1;
+    if (irregular) {
+      cell.style.gridArea = `${row} / ${column}`;
+      appendBoundaryEdges(perimeterEdges, boardShape, ".", x, y);
+    }
     appendBoundaryEdges(roomEdges.get(room.id), level.room_map, room.id, x, y);
-    if (column < size && room !== roomOf(index + 1)) {
+    const east = column < size ? roomOf(index + 1) : undefined;
+    const south = row < size ? roomOf(index + size) : undefined;
+    if (east && east !== room) {
       const edge = placeBoundary("board-edge board-edge-east", row, column);
-      edge.dataset.kind = boundaryKind(index, "east", room, roomOf(index + 1));
+      edge.dataset.kind = boundaryKind(index, "east", room, east);
       if (edge.dataset.kind !== "line" && edge.dataset.kind !== "rim") {
         verticalEnds.add(`${row - 1}/${column}`);
         verticalEnds.add(`${row}/${column}`);
       }
     }
-    if (row < size && room !== roomOf(index + size)) {
+    if (south && south !== room) {
       const edge = placeBoundary("board-edge board-edge-south", row, column);
-      edge.dataset.kind = boundaryKind(index, "south", room, roomOf(index + size));
+      edge.dataset.kind = boundaryKind(index, "south", room, south);
       if (edge.dataset.kind !== "line" && edge.dataset.kind !== "rim") {
         horizontalEnds.add(`${row}/${column - 1}`);
         horizontalEnds.add(`${row}/${column}`);
       }
     }
-    cell.tabIndex = index === 0 ? 0 : -1;
+    cell.tabIndex = cellButtons.length === 0 ? 0 : -1;
     const tile = sceneryTiles.get(index);
     const terrain = sceneryAt(index);
     cell.title = terrain ? `${room.name} · ${terrain.name}` : room.name;
@@ -196,7 +221,7 @@ export function mountBoard(level) {
     tokens.className = "tokens";
     tokens.setAttribute("aria-hidden", "true");
     cell.append(tokens);
-    cellButtons.push(cell);
+    cellButtons[index] = cell;
     board.append(cell);
   }
   for (const vertex of horizontalEnds) {
@@ -206,12 +231,21 @@ export function mountBoard(level) {
   }
   board.after(boundaries);
 
-  const clueOutlines = document.createElementNS(svgNamespace, "svg");
+  const outlines = document.createElementNS(svgNamespace, "svg");
+  outlines.classList.add("board-outlines");
+  outlines.setAttribute("aria-hidden", "true");
+  outlines.setAttribute("viewBox", `0 0 ${size} ${size}`);
+  outlines.setAttribute("preserveAspectRatio", "none");
+  boundaries.after(outlines);
+  if (irregular) {
+    const perimeter = document.createElementNS(svgNamespace, "path");
+    perimeter.classList.add("board-perimeter");
+    perimeter.setAttribute("d", perimeterEdges.join(" "));
+    outlines.append(perimeter);
+  }
+  const clueOutlines = document.createElementNS(svgNamespace, "g");
   clueOutlines.classList.add("board-clue-outlines");
-  clueOutlines.setAttribute("aria-hidden", "true");
-  clueOutlines.setAttribute("viewBox", `0 0 ${size} ${size}`);
-  clueOutlines.setAttribute("preserveAspectRatio", "none");
-  boundaries.after(clueOutlines);
+  outlines.append(clueOutlines);
 
   function addClueOutline(color, shape, attributes) {
     const outline = document.createElementNS(svgNamespace, shape);
@@ -225,9 +259,9 @@ export function mountBoard(level) {
   function highlightRoom(id) {
     if (id === highlightedRoom) return;
     highlightedRoom = id;
-    for (const cell of cellButtons) {
+    cellButtons.forEach(cell => {
       cell.classList.toggle("room-highlight", cell.dataset.room === id);
-    }
+    });
   }
   board.addEventListener("pointerover", event => {
     if (event.pointerType === "mouse") highlightRoom(event.target.closest(".cell")?.dataset.room);
@@ -270,7 +304,6 @@ export function mountBoard(level) {
     // Inset the axis outlines so room edges remain visible where they coincide.
     const inset = 0.08;
     const band = 1 - 2 * inset;
-    const span = size - 2 * inset;
     for (const { clue, color } of clues?.values() ?? []) {
       switch (clue.kind) {
         case "row":
@@ -280,10 +313,15 @@ export function mountBoard(level) {
           const label = (row ? rowLabels : columnLabels)[index];
           label.style.setProperty("--clue-color", color);
           label.classList.add("clue-axis");
-          const attributes = row
-            ? { x: inset, y: index + inset, width: span, height: band }
-            : { x: index + inset, y: inset, width: band, height: span };
-          addClueOutline(color, "rect", { ...attributes, rx: 0.12 });
+          const line = row ? boardShape[index] : boardShape.map(cells => cells[index]).join("");
+          for (const run of line.matchAll(/\.+/g)) {
+            const start = run.index + inset;
+            const span = run[0].length - 2 * inset;
+            const attributes = row
+              ? { x: start, y: index + inset, width: span, height: band }
+              : { x: index + inset, y: start, width: band, height: span };
+            addClueOutline(color, "rect", { ...attributes, rx: 0.12 });
+          }
           break;
         }
         case "room":

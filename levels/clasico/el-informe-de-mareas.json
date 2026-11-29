@@ -1,6 +1,7 @@
 {
   "version": 2,
   "type": "clasico",
+  "tags": ["reglas-del-caso"],
   "id": "el-informe-de-mareas",
   "order": 38,
   "title": "El informe de mareas",

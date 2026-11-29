@@ -1,6 +1,7 @@
 {
   "version": 2,
   "type": "clasico",
+  "tags": ["objetos-por-color"],
   "id": "la-ultima-zambullida",
   "order": 22,
   "title": "La última zambullida",

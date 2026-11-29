@@ -1,6 +1,7 @@
 {
   "version": 2,
   "type": "clasico",
+  "tags": ["objetos-por-color", "reglas-del-caso"],
   "theme": "museum",
   "id": "el-silencio-de-la-fundicion",
   "order": 29,

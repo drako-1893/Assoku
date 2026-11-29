@@ -1,0 +1,41 @@
+<dialog class="session-dialog level-tip" data-level-tag="objetos-por-color" aria-labelledby="level-tip-title" aria-describedby="level-tip-description">
+  <h2 id="level-tip-title">Objetos por color</h2>
+  <p id="level-tip-description">Al seleccionar a un personaje, el nombre del objeto en la pista y su contorno en el tablero se resaltan con el mismo color.</p>
+  <figure class="level-tip-example color-tip-example">
+    <p>Estaba sobre un <strong>asiento de pilotaje</strong>.</p>
+    <span class="tutorial-arrow" aria-hidden="true">→</span>
+    <div class="tutorial-grid board level-tip-grid color-tip-grid" aria-hidden="true">
+      <div class="cell" data-floor="cubierta-orbital"><span class="object color-tip-anchor"></span></div>
+      <div class="cell" data-floor="cubierta-orbital"></div>
+      <div class="cell" data-floor="cubierta-orbital"></div>
+      <div class="cell color-tip-match" data-floor="cubierta-orbital"><span class="object color-tip-seat"></span></div>
+    </div>
+  </figure>
+  <form method="dialog" class="session-actions">
+    <button type="submit" class="session-primary" autofocus>Entendido</button>
+  </form>
+</dialog>
+
+<dialog class="session-dialog level-tip" data-level-tag="reglas-del-caso" aria-labelledby="rules-tip-title" aria-describedby="rules-tip-description">
+  <h2 id="rules-tip-title">Reglas del caso</h2>
+  <p id="rules-tip-description">Son condiciones que debe cumplir todo el tablero. Aparecen encima de las fichas de los participantes. En los recuentos también cuenta la víctima.</p>
+  <figure class="level-tip-example rules-tip-example">
+    <figcaption>
+      <strong>«En el taller había exactamente dos personas».</strong>
+      <p>Si ya confirmaste dos fichas en el taller, descarta esa sala para las demás.</p>
+    </figcaption>
+    <div class="tutorial-grid board level-tip-grid" aria-hidden="true">
+      <div class="cell" data-floor="piedra">
+        <div class="tokens"><span class="token"><svg class="character-portrait" viewBox="0 10 120 120"><use href="#portrait-female-base-1"/><use href="#portrait-female-clothes-1"/><use href="#portrait-female-hair-1"/></svg><span class="portrait-initial">A</span></span></div>
+      </div>
+      <div class="cell" data-floor="piedra"></div>
+      <div class="cell" data-floor="piedra"></div>
+      <div class="cell" data-floor="piedra">
+        <div class="tokens"><span class="token" style="--person-color: #a1d7cc"><svg class="character-portrait" viewBox="0 10 120 120"><use href="#portrait-male-base-2"/><use href="#portrait-male-clothes-2"/><use href="#portrait-male-hair-2"/></svg><span class="portrait-initial">B</span></span></div>
+      </div>
+    </div>
+  </figure>
+  <form method="dialog" class="session-actions">
+    <button type="submit" class="session-primary" autofocus>Entendido</button>
+  </form>
+</dialog>

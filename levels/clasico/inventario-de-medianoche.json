@@ -1,6 +1,7 @@
 {
   "version": 2,
   "type": "clasico",
+  "tags": ["reglas-del-caso"],
   "theme": "museum",
   "id": "inventario-de-medianoche",
   "order": 47,

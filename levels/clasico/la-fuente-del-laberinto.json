@@ -1,6 +1,7 @@
 {
   "version": 2,
   "type": "clasico",
+  "tags": ["reglas-del-caso"],
   "id": "la-fuente-del-laberinto",
   "order": 43,
   "release": "1.3.2",

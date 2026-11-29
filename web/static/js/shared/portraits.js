@@ -1,28 +1,39 @@
 const svgNamespace = "http://www.w3.org/2000/svg";
 
+export function portraitAssetUrl(stem) {
+  return new URL(`../../resources/personajes/${stem}.svg`, import.meta.url).href;
+}
+
 export function portraitLayerUrl(sex, layer, number) {
-  return `/Resources/personajes/${sex}-${layer}-${number}.svg`;
+  return portraitAssetUrl(`${sex}-${layer}-${number}`);
 }
 
-function portraitLayers(sex, base, clothes, hair) {
-  return [portraitLayerUrl(sex, "base", base), portraitLayerUrl(sex, "clothes", clothes), portraitLayerUrl(sex, "hair", hair)];
-}
-
-export function createPortrait(sex, base, clothes, hair) {
+function composePortrait(sex, base, clothes, hair, { outfit, helmet } = {}, viewBox = "0 0 120 140") {
   const portrait = document.createElementNS(svgNamespace, "svg");
   portrait.setAttribute("class", "character-portrait");
-  portrait.setAttribute("viewBox", "0 0 120 140");
-  portrait.setAttribute("width", "120");
-  portrait.setAttribute("height", "140");
+  portrait.setAttribute("viewBox", viewBox);
   portrait.setAttribute("aria-hidden", "true");
 
-  for (const url of portraitLayers(sex, base, clothes, hair)) {
-    const image = document.createElementNS(svgNamespace, "image");
-    image.setAttribute("href", url);
-    image.setAttribute("width", "120");
-    image.setAttribute("height", "140");
-    portrait.append(image);
+  const layers = [`${sex}-base-${base}`, outfit ? `outfit-${outfit}` : `${sex}-clothes-${clothes}`, `${sex}-hair-${hair}`];
+  if (helmet) layers.push(`helmet-${helmet}`);
+  for (const stem of layers) {
+    const id = `portrait-${stem}`;
+    const embedded = document.getElementById(id);
+    const artwork = document.createElementNS(svgNamespace, embedded ? "use" : "image");
+    artwork.setAttribute("href", embedded ? `#${id}` : portraitAssetUrl(stem));
+    if (!embedded) {
+      artwork.setAttribute("width", "120");
+      artwork.setAttribute("height", "140");
+    }
+    portrait.append(artwork);
   }
+  return portrait;
+}
+
+export function createPortrait(sex, base, clothes, hair, equipment) {
+  const portrait = composePortrait(sex, base, clothes, hair, equipment);
+  portrait.setAttribute("width", "120");
+  portrait.setAttribute("height", "140");
   return portrait;
 }
 
@@ -34,22 +45,5 @@ export function participantPortrait(levelId, person) {
   // The odd multiplier keeps the 256 variant numbers distinct for unique initials.
   const variant = hash & 255;
   const sex = person.sex ?? (hash & 256 ? "female" : "male");
-  const portrait = document.createElementNS(svgNamespace, "svg");
-  portrait.setAttribute("class", "character-portrait");
-  portrait.setAttribute("viewBox", "0 10 120 120");
-  portrait.setAttribute("aria-hidden", "true");
-  const layers = [["base", (variant >> 6) + 1], ["clothes", ((variant >> 3) & 7) + 1], ["hair", (variant & 7) + 1]];
-  for (const [layer, number] of layers) {
-    const stem = layer === "clothes" && person.outfit ? `outfit-${person.outfit}` : `${sex}-${layer}-${number}`;
-    const id = `portrait-${stem}`;
-    const embedded = document.getElementById(id);
-    const artwork = document.createElementNS(svgNamespace, embedded ? "use" : "image");
-    artwork.setAttribute("href", embedded ? `#${id}` : `/Resources/personajes/${stem}.svg`);
-    if (!embedded) {
-      artwork.setAttribute("width", "120");
-      artwork.setAttribute("height", "140");
-    }
-    portrait.append(artwork);
-  }
-  return portrait;
+  return composePortrait(sex, (variant >> 6) + 1, ((variant >> 3) & 7) + 1, (variant & 7) + 1, person, "0 10 120 120");
 }

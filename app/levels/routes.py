@@ -8,7 +8,7 @@ from pydantic import BaseModel, Field
 from ..accounts.store import COOKIE, connect, current_user, profile, save_progress
 from ..config import GUEST_ONLY
 from .catalog import is_catalog_visible, next_catalog_level
-from .models import BOARD_SIZES, LEVEL_SLUG, Level, LevelSummary, PlayableLevel, RoomId
+from .models import BOARD_SIZES, LEVEL_SLUG, MISSING_CELL, Level, LevelSummary, PlayableLevel, RoomId
 from .walkthrough import SolutionStep
 
 
@@ -71,6 +71,9 @@ def check_level(level_id: str, attempt: Attempt, request: Request):
     if (attempt.positions.keys() != level.solution.keys()
             or any(not 0 <= index < level.size ** 2 for index in attempt.positions.values())):
         raise HTTPException(422, "Coloca a todas las personas antes de comprobar el caso.")
+    if any(level.tiles[index // level.size][index % level.size] == MISSING_CELL
+           for index in attempt.positions.values()):
+        raise HTTPException(422, "Cada ficha debe ocupar una casilla del tablero.")
     misplaced = [
         person.initial for person in level.participants
         if attempt.positions[person.initial] != level.solution[person.initial]

@@ -1,6 +1,7 @@
 {
   "version": 2,
   "type": "clasico",
+  "tags": ["objetos-por-color", "reglas-del-caso"],
   "id": "el-molde-extraviado",
   "order": 25,
   "title": "El molde extraviado",

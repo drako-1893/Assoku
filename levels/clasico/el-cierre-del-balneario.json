@@ -1,6 +1,7 @@
 {
   "version": 2,
   "type": "clasico",
+  "tags": ["objetos-por-color"],
   "id": "el-cierre-del-balneario",
   "order": 26,
   "title": "El cierre del balneario",

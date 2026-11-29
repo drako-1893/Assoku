@@ -47,7 +47,8 @@ export function startGame(level, loadWalkthrough) {
   const holdFill = document.createElement("span");
   holdFill.className = "hold-fill";
   holdIndicator.append(holdFill);
-  document.querySelector("#case-number").textContent = "Assoku · Nivel " + level.order;
+  const caseType = level.type === "experimental" ? "Experimental · " : "";
+  document.querySelector("#case-number").textContent = `Assoku · ${caseType}Nivel ${level.order}`;
   const title = document.querySelector("#case-title");
   title.textContent = level.title;
   document.querySelector("#case-description").textContent = level.description;
@@ -101,7 +102,7 @@ export function startGame(level, loadWalkthrough) {
   let selected = firstPerson;
   let mode = "person";
   let gesture;
-  let focusIndex = 0;
+  let focusIndex = cellButtons.findIndex(Boolean);
   let draftProfile = gameProgress.username;
   let solved = false;
   let resetting = false;
@@ -134,31 +135,33 @@ export function startGame(level, loadWalkthrough) {
     mode = "person";
   }
 
+  function isPlayableCell(index) {
+    return Number.isInteger(index) && Boolean(cellButtons[index]) && sceneryAt(index)?.role !== "obstacle";
+  }
+
   function restoreDraft() {
     emptyDraft();
     const saved = readDraft(draftKey(draftProfile, level.id));
     if (saved?.size !== size) return false;
 
     const entries = value => Array.isArray(value) ? value : [];
-    const validCell = index => Number.isInteger(index) && index >= 0 && index < size ** 2
-      && sceneryAt(index)?.role !== "obstacle";
     for (const pair of entries(saved.positions)) {
       if (!Array.isArray(pair)) continue;
       const [initial, index] = pair;
-      if (peopleByInitial.has(initial) && validCell(index) && !occupantAt(index)) {
+      if (peopleByInitial.has(initial) && isPlayableCell(index) && !occupantAt(index)) {
         state.positions.set(initial, index);
       }
     }
     for (const pair of entries(saved.notes)) {
       if (!Array.isArray(pair)) continue;
       const [index, initials] = pair;
-      if (!validCell(index)) continue;
+      if (!isPlayableCell(index)) continue;
       const marks = entries(initials).filter(initial => peopleByInitial.has(initial));
       if (marks.length) state.notes.set(index, new Set(marks));
     }
-    state.crosses = new Set(entries(saved.crosses).filter(index => validCell(index) && !occupantAt(index)));
+    state.crosses = new Set(entries(saved.crosses).filter(index => isPlayableCell(index) && !occupantAt(index)));
     state.hiddenCrosses = new Set(entries(saved.hiddenCrosses).filter(index =>
-      validCell(index) && !occupantAt(index) && isLocked(index),
+      isPlayableCell(index) && !occupantAt(index) && isLocked(index),
     ));
     state.verified = saved.verified === true && state.positions.size === participants.length;
     if (peopleByInitial.has(saved.selected)) selected = saved.selected;
@@ -849,15 +852,13 @@ export function startGame(level, loadWalkthrough) {
     return event => {
       const hit = document.elementFromPoint(event.clientX, event.clientY)?.closest(".cell");
       const next = cellButtons.indexOf(hit);
-      if (next < 0) {
-        previous = null;
-        return;
-      }
-      const path = cellsBetween(previous ?? next, next, size);
-      previous = next;
+      const destination = next >= 0 ? next : previous;
+      if (destination === null) return;
+      const path = cellsBetween(previous ?? destination, destination, size);
+      previous = next >= 0 ? next : null;
       const changes = [];
       for (const cell of path) {
-        if (visited.has(cell) || sceneryAt(cell)?.role === "obstacle") continue;
+        if (visited.has(cell) || !isPlayableCell(cell)) continue;
         if (erasing) {
           visited.add(cell);
           if (canErase(cell)) changes.push(cell);
@@ -906,14 +907,22 @@ export function startGame(level, loadWalkthrough) {
         return;
       }
       const moves = {
-        ArrowUp: rowOf(index) > 0 ? index - size : index,
-        ArrowDown: rowOf(index) < size - 1 ? index + size : index,
-        ArrowLeft: columnOf(index) > 0 ? index - 1 : index,
-        ArrowRight: columnOf(index) < size - 1 ? index + 1 : index,
+        ArrowUp: [-1, 0],
+        ArrowDown: [1, 0],
+        ArrowLeft: [0, -1],
+        ArrowRight: [0, 1],
       };
-      if (Object.hasOwn(moves, event.key)) {
-        event.preventDefault();
-        focusCell(moves[event.key]);
+      if (!Object.hasOwn(moves, event.key)) return;
+      event.preventDefault();
+      const [dy, dx] = moves[event.key];
+      for (let y = rowOf(index) + dy, x = columnOf(index) + dx;
+        y >= 0 && y < size && x >= 0 && x < size;
+        y += dy, x += dx) {
+        const next = y * size + x;
+        if (cellButtons[next]) {
+          focusCell(next);
+          break;
+        }
       }
     });
   }

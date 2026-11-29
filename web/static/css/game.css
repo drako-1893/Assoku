@@ -127,7 +127,66 @@
 .column-labels, .row-labels { display: grid; place-items: center; color: var(--muted); font: .75rem ui-monospace, monospace; }
 .column-labels { grid-column: 2; grid-template-columns: repeat(var(--board-size), minmax(0, 1fr)); }
 .row-labels { grid-row: 2; grid-template-rows: repeat(var(--board-size), minmax(0, 1fr)); }
-.board { position: relative; container-type: inline-size; isolation: isolate; aspect-ratio: 1; border: 2px solid light-dark(#64506b, #7d9998); background: light-dark(#f1e6f7, #142024); }
+.board { --board-outline: light-dark(#64506b, #7d9998); position: relative; container-type: inline-size; isolation: isolate; aspect-ratio: 1; border: 2px solid var(--board-outline); background: light-dark(#f1e6f7, #142024); }
+.board.is-irregular { border-color: transparent; background: transparent; }
+.space-board,
+.walkthrough-plan.space-texture {
+  --floor-lift: .32;
+  --floor-chroma: 1.02;
+  --wall: #213447;
+  --blocked-stripe: #1022316b;
+}
+.space-board { position: relative; isolation: isolate; border-color: #415775; background: #0a1020; }
+.space-board .board { --board-outline: #87a9c3; }
+.space-board :is(.column-labels, .row-labels) { color: #c3d1e8; }
+.space-texture {
+  background:
+    radial-gradient(circle, #b9d7fba6 0 .55px, transparent 1px) 7px 11px / 37px 53px,
+    radial-gradient(circle, #d2ccff7d 0 .45px, transparent .95px) 19px 9px / 57px 31px,
+    radial-gradient(circle, #bee7f68c 0 .6px, transparent 1.1px) 38px 27px / 71px 67px,
+    radial-gradient(circle, #e5f3ff 0 .8px, #82baff50 1.25px, transparent 2.5px) 23px 14px / 127px 109px,
+    radial-gradient(circle, #ffdfc9c7 0 .7px, #c19efc42 1.2px, transparent 2px) 51px 33px / 163px 79px,
+    radial-gradient(ellipse at 36% 18%, #173c595e, transparent 51%),
+    radial-gradient(ellipse at 43% 42%, #234a719e, transparent 52%),
+    radial-gradient(ellipse at 64% 77%, #3f2a676e, transparent 55%),
+    linear-gradient(145deg, #0a1427, #080c1a 74%, #15162e);
+}
+.board-space { position: absolute; z-index: -1; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.space-flight { display: none; position: absolute; inset: 0; }
+.space-flight::before { content: ""; position: absolute; inset: 0 auto auto 0; }
+.space-meteor::before {
+  width: clamp(1.5rem, 12%, 4.5rem);
+  height: 2px;
+  transform-origin: right center;
+  transform: translateX(-100%) rotate(28deg);
+  border-radius: 100%;
+  background: linear-gradient(90deg, transparent, #93bfff90 72%, #e5f6ff);
+}
+.space-asteroid::before {
+  width: clamp(10px, 3.3%, 22px);
+  aspect-ratio: 1.18;
+  clip-path: polygon(4% 34%, 24% 7%, 62% 1%, 91% 22%, 100% 58%, 74% 93%, 33% 100%, 0 67%);
+  background:
+    radial-gradient(ellipse at 32% 36%, #454861 0 12%, #788097 20%, transparent 30%),
+    radial-gradient(ellipse at 73% 63%, #3b425c 0 9%, transparent 22%),
+    linear-gradient(135deg, #9ba5b9, #626983 47%, #252b42);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .space-flight { display: block; }
+  .space-meteor { animation: space-meteor-pass 15s linear -1s infinite; }
+  .space-asteroid { animation: space-asteroid-pass 28s linear -4s infinite; }
+  .space-asteroid::before { animation: space-asteroid-turn 18s linear infinite; }
+}
+@keyframes space-meteor-pass {
+  0% { translate: -12% 10%; opacity: 0; }
+  4%, 21% { opacity: .9; }
+  26%, 100% { translate: 114% 76%; opacity: 0; }
+}
+@keyframes space-asteroid-pass {
+  0% { translate: 112% 59%; }
+  42%, 100% { translate: -12% 43%; }
+}
+@keyframes space-asteroid-turn { to { rotate: 1turn; } }
 .cells,
 .board-boundaries,
 .room-labels { position: absolute; inset: 0; display: grid; grid-template: repeat(var(--board-size), minmax(0, 1fr)) / repeat(var(--board-size), minmax(0, 1fr)); }
@@ -148,6 +207,11 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+.space-board .room-label {
+  background: #0d1c2eeb;
+  color: #eaf5fd;
+  box-shadow: inset 0 -1px color-mix(in srgb, var(--label-color) 55%, #b8e1e8);
 }
 @container (max-width: 17rem) {
   .room-label[data-room-type] {
@@ -225,6 +289,9 @@
 .board-edge[data-kind="opening"] {
   background: linear-gradient(var(--direction), var(--wall) 15%, transparent 15% 85%, var(--wall) 85%);
 }
+.space-board .board-edge[data-kind="opening"] {
+  background: linear-gradient(var(--direction), var(--wall) 11%, #8fc7d3 11% 17%, transparent 17% 83%, #8fc7d3 83% 89%, var(--wall) 89%);
+}
 .cell .scenery-rug { right: -1px; bottom: -1px; }
 @media (hover: hover) {
   .cell.room-highlight:not(.has-cross) { --floor: color-mix(in srgb, var(--floor-pastel) 78%, white); }
@@ -259,7 +326,7 @@
 }
 .water-joins-east .water-surface { right: -1px; }
 .water-joins-south .water-surface { bottom: -1px; }
-.board-clue-outlines {
+.board-outlines {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -267,6 +334,13 @@
   z-index: 4;
   overflow: visible;
   pointer-events: none;
+}
+.board-perimeter {
+  fill: none;
+  stroke: var(--board-outline);
+  stroke-width: 2px;
+  stroke-linecap: square;
+  vector-effect: non-scaling-stroke;
 }
 .board-clue-outlines > * {
   fill: none;
@@ -416,6 +490,27 @@
 .tutorial-arrow { font-size: 1.5rem; color: var(--accent); }
 .tutorial-note { padding: .15rem .25rem; border-radius: 3px; background: #131f24; color: var(--person-color); font: 800 .85rem/1 ui-monospace, monospace; }
 .tutorial-nav button:disabled { opacity: .48; }
+.level-tip-example {
+  display: flex;
+  align-items: center;
+  gap: clamp(.4rem, 2vw, .85rem);
+  margin: 1rem 0;
+  padding: .65rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  background: var(--surface-tint);
+}
+.level-tip-example > :is(p, figcaption) { flex: 1; margin: 0; line-height: 1.45; }
+.level-tip-grid { flex: none; width: clamp(3.6rem, 20vw, 5.5rem); grid-template: repeat(2, 1fr) / repeat(2, 1fr); }
+.color-tip-example { --clue-color: #81ebcd; }
+.color-tip-example strong { padding: .05em .16em; border-radius: .15em; background: var(--clue-color); color: #20342f; }
+.color-tip-grid .cell { --room-color: #537687; }
+.color-tip-anchor { --object: url("../resources/anclaje-magnetico-orbital.svg"); }
+.color-tip-seat { --object: url("../resources/asiento-pilotaje-orbital.svg"); }
+.color-tip-match::after { content: ""; position: absolute; inset: 2px; border: 2px solid var(--clue-color); border-radius: .25rem; box-shadow: 0 0 2px #172435; }
+.rules-tip-example figcaption p { margin: .35rem 0 0; color: var(--muted); font-size: .9rem; }
+.level-tip form { justify-content: end; }
+.level-tip button { min-height: 44px; }
 .controls { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .35rem; padding: .35rem; background: light-dark(#fffaf8, #1c1824); border: 1px solid var(--line); border-radius: .85rem; }
 .tool { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 52px; padding: .45rem .3rem; background: light-dark(#f1e6f7, #362b40); border: 1px solid light-dark(#cbb9d8, #786388); border-radius: .6rem; box-shadow: 0 2px var(--shadow); font-size: .86rem; font-weight: 600; line-height: 1.15; }
 .tool:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
@@ -603,10 +698,14 @@
 }
 .walkthrough-plan > span { display: grid; place-items: center; aspect-ratio: 1; }
 .walkthrough-axis { color: var(--muted); }
+.walkthrough-plan.space-texture { border-radius: .25rem; }
+.walkthrough-plan.space-texture .walkthrough-axis:not(.is-filled) { color: #c3d1e8; }
 .walkthrough-axis.is-filled { border-radius: 3px; background: var(--person-color); color: #211924; }
 .walkthrough-cell { border: 1px solid #69547738; }
 .walkthrough-cell:not([data-floor="agua"]) { background-image: none; }
 .walkthrough-cell.is-blocked { background-image: repeating-linear-gradient(135deg, var(--blocked-stripe) 0 3px, transparent 3px 6px); }
+.walkthrough-cell.room-edge-top { border-top-color: var(--wall); }
+.walkthrough-cell.room-edge-left { border-left-color: var(--wall); }
 .walkthrough-cell.room-edge-right { border-right-color: var(--wall); }
 .walkthrough-cell.room-edge-bottom { border-bottom-color: var(--wall); }
 .walkthrough-cell.is-confirmed { color: #18121b; background: var(--person-color); }

@@ -1,6 +1,7 @@
 {
   "version": 2,
   "type": "clasico",
+  "tags": ["reglas-del-caso"],
   "id": "el-ultimo-lote",
   "order": 8,
   "title": "El último lote",

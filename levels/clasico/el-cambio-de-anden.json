@@ -1,6 +1,7 @@
 {
   "version": 2,
   "type": "clasico",
+  "tags": ["objetos-por-color"],
   "id": "el-cambio-de-anden",
   "order": 27,
   "title": "El cambio de andén",

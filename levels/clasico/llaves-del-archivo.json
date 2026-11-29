@@ -1,6 +1,7 @@
 {
   "version": 2,
   "type": "clasico",
+  "tags": ["reglas-del-caso"],
   "theme": "archive",
   "id": "llaves-del-archivo",
   "order": 41,

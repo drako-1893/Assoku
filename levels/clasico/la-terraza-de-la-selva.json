@@ -1,6 +1,7 @@
 {
   "version": 2,
   "type": "clasico",
+  "tags": ["objetos-por-color"],
   "id": "la-terraza-de-la-selva",
   "order": 24,
   "title": "La terraza de la selva",

@@ -1,8 +1,11 @@
 import { assetRooms, assetsById, floorTextures, floorTextureUrl, resourceUrl } from "../shared/assets.js";
 import { applyFloor, loadModularArtwork, makeScenery, sceneryTile } from "../shared/scenery.js";
+import { renderCharacterCatalog, renderPortraitEquipment } from "./resource-characters.js";
 
 const navigation = document.querySelector("#rooms");
 const catalog = document.querySelector("#catalog");
+renderPortraitEquipment(document.querySelector("#character-equipment"));
+renderCharacterCatalog(document.querySelector("#character-combinations"));
 const roleLabels = {
   obstacle: "Obstáculo fijo",
   support: "Admite fichas",
@@ -27,6 +30,14 @@ const examples = {
     size: [6, 4], floor: "baldosa",
     layout: [["panel-espacial", 0, 0], ["capsula-espacial", 2, 0], ["traje-espacial", 4, 0],
       ["palmera", 0, 3], ["torre-playa", 1, 2], ["tabla-surf", 3, 3], ["ventana-espacial", 4, 1]],
+  },
+  "Estación orbital": {
+    size: [6, 3], floor: "cubierta-orbital", entry: 2,
+    layout: [
+      ["consola-navegacion-orbital", 0, 0], ["traje-eva-orbital", 2, 0], ["visor-panoramico-orbital", 4, 0],
+      ["asiento-pilotaje-orbital", 0, 1], ["asiento-emergencia-orbital", 1, 1], ["anclaje-magnetico-orbital", 3, 1],
+      ["estacion-diagnostico-orbital", 0, 2], ["plataforma-observacion-orbital", 4, 2],
+    ],
   },
   "Sala X · Generales": {
     size: [8, 4], floor: "madera", entry: 2, caption: "Mesas de 3 × 2 y 4 × 1 con sofá de 2 × 1.",
