@@ -7,5 +7,7 @@ services:
     startCommand: python -m uvicorn backend:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/levels
     envVars:
+      - key: GAME_DEV_MODE
+        value: "false"
       - key: GAME_GUEST_ONLY
         value: "true"

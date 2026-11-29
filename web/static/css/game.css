@@ -1169,3 +1169,21 @@
   height: .7rem;
   border-radius: 2px;
 }
+.developer-panel {
+  position: fixed;
+  right: max(0.75rem, env(safe-area-inset-right));
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  z-index: 10;
+  max-inline-size: calc(100vw - 2rem);
+  padding: 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 0.6rem;
+  background: Canvas;
+  color: CanvasText;
+}
+
+.developer-panel summary { cursor: pointer; padding: 0.25rem; }
+.developer-actions { display: grid; gap: 0.5rem; margin-block-start: 0.5rem; }
+.developer-actions .tool { width: 100%; }
+.developer-actions p { max-inline-size: 15rem; margin: 0; }
+.developer-actions p:empty { display: none; }

@@ -9,6 +9,7 @@ FIRST_RELEASE = "1.0.0"
 MIN_CATALOG_RELEASE = (1, 1, 0)
 DATABASE = ROOT / Path(os.environ.get("GAME_DATABASE", "game.sqlite3")).expanduser()
 GUEST_ONLY = os.environ.get("GAME_GUEST_ONLY") == "true"
+DEV_MODE = os.environ.get("GAME_DEV_MODE") == "true"
 PUBLIC_ACCOUNTS = not GUEST_ONLY and os.environ.get("GAME_PUBLIC_ACCOUNTS") == "true"
 LEVEL_DATA = ROOT / "levels"
 CASE_DATA = ROOT / "cases"

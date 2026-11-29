@@ -7,7 +7,7 @@ let browser;
 let catalog;
 
 before(async () => {
-  app = await startApp();
+  app = await startApp({ env: { GAME_DEV_MODE: '' } });
   browser = await chromium.launch({ executablePath: process.env.ASSOKU_CHROME });
   catalog = await (await fetch(`${app.origin}/api/levels`)).json();
 });
@@ -463,6 +463,92 @@ test('Volver a jugar conserva la confirmación original y reinicia el caso', asy
     assert.equal(await page.locator(`[data-level-id="${level.id}"] .level-play`).textContent(), 'Jugar');
   } finally {
     await context.close();
+  }
+});
+
+test('Developer respeta el modo del servidor y conserva el tablero cuando falla una petición', async () => {
+  const dev = await startApp({ env: { GAME_DEV_MODE: 'true' } });
+  const context = await player(browser, { viewport: { width: 390, height: 844 }, hasTouch: true });
+  try {
+    const page = await context.newPage();
+    const level = catalog[0];
+    await open(page, app.origin, level.url);
+    assert.equal(await page.locator('#developer-panel').count(), 0);
+    await open(page, dev.origin, '/levels');
+    assert.equal(await page.locator('#developer-panel').count(), 0);
+    await open(page, dev.origin, level.url);
+    const panel = page.locator('#developer-panel');
+    const toggle = panel.locator('summary');
+    const complete = page.locator('#developer-complete');
+    const reset = page.locator('#developer-reset');
+    const count = page.locator('#count');
+    assert.equal(await panel.getAttribute('open'), null);
+    await toggle.press('Enter');
+    const bounds = await panel.boundingBox();
+    assert.ok(bounds.x > 195 && bounds.x + bounds.width < 390);
+    assert.ok(bounds.y > 422 && bounds.y + bounds.height < 844);
+    await page.locator('#cells .cell:enabled:not([aria-disabled="true"])').first().press('Shift+Enter');
+    assert.match(await count.textContent(), /^1 \/ /);
+    await reset.click();
+    assert.match(await count.textContent(), /^0 \/ /);
+    await page.locator('#undo').press('Enter');
+    assert.match(await count.textContent(), /^1 \/ /);
+
+    await page.route('**/walkthrough', route => route.abort(), { times: 1 });
+    await complete.click();
+    await page.getByText('No se pudo cargar la solución. Inténtalo otra vez.').waitFor();
+    assert.match(await count.textContent(), /^1 \/ /);
+    await page.route('**/check', route => route.abort(), { times: 1 });
+    await complete.click();
+    await page.getByText('No se pudo comprobar', { exact: true }).waitFor();
+    assert.match(await count.textContent(), /^1 \/ /);
+    await page.locator('#check-close').click();
+    await complete.click();
+    await page.getByText('Caso resuelto', { exact: true }).first().waitFor();
+    await page.locator('#check-close').click();
+    assert.ok(await complete.isDisabled());
+    await open(page, dev.origin, level.url);
+    await page.locator('#replay-no').click();
+    await toggle.click();
+    assert.ok(await complete.isDisabled());
+    await reset.click();
+    await page.locator('#replay-no').click();
+    assert.ok(await complete.isDisabled());
+    await reset.click();
+    await page.locator('#replay-yes').click();
+    await page.locator('#replay-dialog').waitFor({ state: 'hidden' });
+    assert.match(await count.textContent(), /^0 \/ /);
+    assert.ok(await complete.isEnabled());
+  } finally {
+    await context.close();
+    await dev.close();
+  }
+});
+
+test('Developer guarda el hallazgo del Alción en la cuenta y desbloquea la escena siguiente', async () => {
+  const dev = await startApp({ guestOnly: false, env: { GAME_DEV_MODE: 'true' } });
+  const context = await player(browser);
+  try {
+    const registration = await context.request.post(dev.origin + '/api/auth/register', {
+      headers: { 'X-Game-Request': '1' },
+      data: { username: 'developer_qa', password: 'temporary-player-passphrase' },
+    });
+    assert.equal(registration.status(), 200);
+    await context.addInitScript(() => localStorage.setItem('archivo-nocturno:tutorial:account:developer_qa', '1'));
+    const page = await context.newPage();
+    await open(page, dev.origin, '/level/alcion-popa/');
+    await page.locator('#developer-panel summary').click();
+    await page.locator('#developer-complete').click();
+    const next = page.locator('#check-next');
+    await next.waitFor();
+    assert.equal(await next.getAttribute('href'), '/level/alcion-maquinas/');
+    await open(page, dev.origin, '/level/alcion-popa/');
+    assert.ok(await page.locator('#developer-complete').isDisabled());
+    assert.equal((await open(page, dev.origin, '/level/alcion-maquinas/')).status(), 200);
+    assert.equal(await page.locator('.case').getAttribute('data-level-id'), 'alcion-maquinas');
+  } finally {
+    await context.close();
+    await dev.close();
   }
 });
 

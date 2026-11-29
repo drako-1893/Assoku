@@ -111,6 +111,9 @@ export function startGame(level, loadWalkthrough) {
   const personButtons = new Map();
   const firstPerson = participants.find(person => person.clues).initial;
   const draftNotice = document.querySelector("#draft-notice");
+  const developerComplete = document.querySelector("#developer-complete");
+  const developerReset = document.querySelector("#developer-reset");
+  const developerStatus = document.querySelector("#developer-status");
   if (caseSequence) {
     const back = document.querySelector(".game-levels-link");
     resultLevels.href = back.href;
@@ -136,6 +139,7 @@ export function startGame(level, loadWalkthrough) {
   let draftProfile = gameProgress.username;
   let solved = false;
   let resetting = false;
+  let developerCompleting = false;
   let revision = 0;
   const timeDisplay = document.querySelector("#puzzle-time");
   const timer = mountPuzzleTimer(timeDisplay, () => !solved);
@@ -388,12 +392,13 @@ export function startGame(level, loadWalkthrough) {
     void Promise.allSettled(animations.map(animation => animation.finished)).then(clear);
   }
 
-  async function checkCase(review = false) {
-    if (solved !== review || state.positions.size !== participants.length || resultDialog.open) return;
+  async function checkCase(review = false, developerPositions) {
+    const positions = developerPositions ?? new Map(state.positions);
+    if (solved !== review || positions.size !== participants.length || resultDialog.open
+        || (developerCompleting && !developerPositions)) return;
 
     cancelGesture();
     const ticket = revision;
-    const positions = new Map(state.positions);
     setResultTone("pending", "…");
     resultTitle.textContent = "Comprobando…";
     resultMessage.textContent = "";
@@ -480,6 +485,10 @@ export function startGame(level, loadWalkthrough) {
       }
       celebrateSolved();
       state.positions = positions;
+      if (developerPositions) {
+        for (const index of positions.values()) state.crosses.delete(index);
+        refreshHiddenCrosses();
+      }
       state.verified = true;
       solved = true;
       saveDraft();
@@ -509,6 +518,29 @@ export function startGame(level, loadWalkthrough) {
       resultClose.disabled = false;
       resultLevels.hidden = false;
       if (resultDialog.open) (resultNext.hidden ? resultClose : resultNext).focus();
+    }
+  }
+
+  async function completeFromDeveloperPanel() {
+    if (developerCompleting || solved || resultDialog.open) return;
+    developerCompleting = true;
+    cancelGesture();
+    renderControls();
+    const ticket = revision;
+    developerStatus.textContent = "Cargando solución…";
+    try {
+      const steps = await loadWalkthrough();
+      if (ticket !== revision || solved) return;
+      const positions = new Map(Object.entries(steps.at(-1).positions));
+      if (positions.size !== participants.length) throw new Error("Solución incompleta.");
+      developerStatus.textContent = "";
+      await checkCase(false, positions);
+    } catch {
+      developerStatus.textContent = "No se pudo cargar la solución. Inténtalo otra vez.";
+    } finally {
+      developerCompleting = false;
+      renderControls();
+      if (developerStatus.textContent === "Cargando solución…") developerStatus.textContent = "";
     }
   }
 
@@ -660,7 +692,11 @@ export function startGame(level, loadWalkthrough) {
     crossButton.disabled = solved;
     eraseButton.disabled = solved;
     undoButton.disabled = solved || history.length === 0;
-    checkButton.disabled = solved || state.positions.size !== participants.length;
+    checkButton.disabled = solved || developerCompleting || state.positions.size !== participants.length;
+    if (developerComplete) {
+      developerComplete.disabled = solved || developerCompleting;
+      developerReset.disabled = developerCompleting;
+    }
     checkButton.hidden = solved;
     replayActions.hidden = !solved;
     reviewEvidence.hidden = !evidencePiece || !solved || state.positions.size !== participants.length;
@@ -1125,11 +1161,22 @@ export function startGame(level, loadWalkthrough) {
     if (!event.repeat) resetBoard();
   });
   checkButton.addEventListener("click", () => checkCase());
+  developerComplete?.addEventListener("click", completeFromDeveloperPanel);
+  developerReset?.addEventListener("click", () => {
+    developerStatus.textContent = "";
+    cancelGesture();
+    if (solved) askReplay();
+    else resetBoard();
+  });
   reviewEvidence.addEventListener("click", () => checkCase(true));
   resultDialog.addEventListener("cancel", event => {
     if (resultClose.disabled) event.preventDefault();
   });
-  resultDialog.addEventListener("close", () => (solved ? (reviewEvidence.hidden ? replayButton : reviewEvidence) : checkButton).focus());
+  resultDialog.addEventListener("close", () => {
+    if (solved) (reviewEvidence.hidden ? replayButton : reviewEvidence).focus();
+    else if (checkButton.disabled && developerComplete?.closest("details").open) developerComplete.focus();
+    else checkButton.focus();
+  });
   replayButton.addEventListener("click", askReplay);
   replayConfirm.addEventListener("click", replay);
   replayDialog.addEventListener("cancel", event => {
