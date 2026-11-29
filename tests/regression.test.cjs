@@ -31,6 +31,7 @@ test('El Cobre conserva su plano cenital y revela el asesinato al cerrar la sext
         node => [node.offsetLeft, node.offsetTop, node.offsetWidth, node.offsetHeight],
       ));
       await open(page, app.origin, '/cases');
+      await page.locator('#cases-intro-dialog').getByRole('button', { name: 'Entendido' }).click();
       await train.getByRole('link', { name: 'Iniciar caso' }).waitFor();
       const positions = await sectorPositions();
       assert.equal(positions.length, 6);
@@ -151,6 +152,21 @@ test('El plano del Alción mantiene ocultas las escenas y las descubre en orden'
     const page = await context.newPage();
     await open(page, app.origin, '/levels');
     await page.getByRole('link', { name: 'Casos', exact: true }).click();
+    const intro = page.locator('#cases-intro-dialog');
+    await intro.waitFor({ state: 'visible' });
+    assert.equal(await intro.getByRole('heading', { name: '¿Qué son los casos?' }).count(), 1);
+    assert.deepEqual(
+      await intro.locator('.cases-intro-flow').evaluate(flow => flow.getAnimations({ subtree: true }).map(animation => animation.animationName)),
+      [],
+    );
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    assert.deepEqual(
+      await intro.locator('.cases-intro-flow').evaluate(flow => flow.getAnimations({ subtree: true }).map(animation => animation.animationName)),
+      ['cases-intro-clue', 'cases-intro-arrow', 'cases-intro-unlock', 'cases-intro-arrow', 'cases-intro-culprit'],
+    );
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await intro.getByRole('button', { name: 'Entendido' }).click();
+    await intro.waitFor({ state: 'hidden' });
     const pack = page.locator('#el-ultimo-turno-del-alcion');
     const start = pack.getByRole('link', { name: 'Iniciar caso' });
     await start.waitFor();
@@ -295,6 +311,7 @@ test('El plano del Alción mantiene ocultas las escenas y las descubre en orden'
     await page.locator('#check-levels').click();
     const resume = pack.getByRole('link', { name: 'Continuar caso' });
     await resume.waitFor();
+    assert.equal(await intro.isVisible(), false);
     assert.equal(await resume.getAttribute('href'), '/level/alcion-maquinas/');
     assert.equal(await pack.locator('.package-progress').textContent(), '1 escena resuelta');
     assert.equal(await sceneList.locator('li').count(), 6);
