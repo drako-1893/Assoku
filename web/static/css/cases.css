@@ -113,6 +113,36 @@
 .map-train .map-hatch .scene-lock, .map-train .map-label { background: #3d291d; }
 .map-train .map-label { border-color: #e6bb79; }
 .map-train a.map-sector:focus-visible { box-shadow: inset 0 0 0 3px #ffe1a1; outline: none; }
+.package-plane {
+  background:
+    radial-gradient(ellipse at 52% 46%, #234763, #112236 68%, #0a1422);
+}
+.package-plane .package-description { color: #d3e5f2; }
+.plane-scroll {
+  overflow-x: auto;
+  scrollbar-color: #7ea8c7 #172a3c;
+}
+.plane-scroll:focus-visible { outline: 2px solid #9be4ff; outline-offset: -2px; }
+.map-plane {
+  width: 100%;
+  min-width: 39rem;
+  max-width: 56rem;
+  aspect-ratio: 1000 / 460;
+  background: url("../img/condor-avion.svg") center / 100% 100% no-repeat;
+}
+.map-plane .map-sectors {
+  position: absolute;
+  inset: 0;
+  clip-path: url("#plane-sectors-clip");
+  grid-template-rows: 172fr 116fr 172fr;
+  grid-template-columns: 11% 24.6% 0.8% 26.2% 0.8% 24.6% 12%;
+}
+.map-plane .map-sector { overflow: hidden; background: #26394a; }
+.map-plane .map-hatch { --cover-fill: #2d465c; --cover-line: #95c5e566; }
+.map-plane .map-hatch:is(:hover, :focus-visible) { --cover-fill: #3d5d78; --cover-line: #b8e4ff; }
+.map-plane .map-hatch .scene-lock, .map-plane .map-label { background: #192938; }
+.map-plane .map-label { border-color: #93c6e8; }
+.map-plane a.map-sector:focus-visible { box-shadow: inset 0 0 0 3px #b8e4ff; outline: none; }
 .ship-hull {
   position: absolute;
   inset: 0;

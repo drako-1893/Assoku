@@ -1,0 +1,19 @@
+{
+  "id": "el-ultimo-vuelo-del-condor",
+  "order": 1,
+  "title": "El último vuelo del Cóndor",
+  "description": "En pleno vuelo nocturno, una sacudida hace saltar las alarmas de cola y el jefe de estiba aparece sin vida entre la carga. Sigue el rastro desde la bodega hasta la cabina de mando para descubrir quién provocó el golpe.",
+  "map_shape": "plane",
+  "layout": [
+    [
+      "condor-zona-de-carga",
+      "condor-pasajeros",
+      "condor-cabina"
+    ]
+  ],
+  "sequence": [
+    "condor-zona-de-carga",
+    "condor-pasajeros",
+    "condor-cabina"
+  ]
+}

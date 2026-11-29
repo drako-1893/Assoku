@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140">
+  <title>Auriculares de cabina</title>
+  <g stroke="#30232d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M27 58q2-37 33-37t33 37" fill="none" stroke="#354658" stroke-width="4.2"/>
+    <path d="M44 22q16-4 32 0" fill="none" stroke="#e2a856" stroke-width="3"/>
+    <rect x="20" y="51" width="10" height="20" rx="5" fill="#2c3e50"/>
+    <rect x="90" y="51" width="10" height="20" rx="5" fill="#2c3e50"/>
+    <path d="M25 69q3 15 24 17" fill="none" stroke="#354658" stroke-width="2.2"/>
+    <ellipse cx="51" cy="86" rx="4.2" ry="2.8" fill="#e2a856" stroke-width="1.6"/>
+  </g>
+</svg>

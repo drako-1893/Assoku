@@ -123,6 +123,62 @@ test('El Cobre conserva su plano cenital y revela el asesinato al cerrar la sext
   }
 });
 
+test('El Cóndor muestra el plano del avión y resuelve las tres escenas de cola a cabina', async () => {
+  const pack = require('../cases/el-ultimo-vuelo-del-condor.json');
+  const levels = pack.sequence.map(id => require(`../levels/caso/${id}.json`));
+  const context = await player(browser, { viewport: { width: 1280, height: 900 } });
+  try {
+    const page = await context.newPage();
+    const plane = page.locator(`#${pack.id}`);
+    const map = plane.getByRole('region', { name: 'Plano del avión' });
+    const sectors = map.locator('.map-sector');
+    await open(page, app.origin, '/cases');
+    await plane.getByRole('link', { name: 'Iniciar caso' }).waitFor();
+    assert.equal(await sectors.count(), 3);
+    assert.match(await map.locator('.map-plane').evaluate(node => getComputedStyle(node).backgroundImage), /condor-avion\.svg/);
+    const boardCell = cell => {
+      const row = Math.floor(cell / 8) + 1;
+      const column = 'ABCDEFGH'[cell % 8];
+      return page.locator(`#cells button[aria-label^="Fila ${row}, columna ${column}."]`);
+    };
+    const place = async (person, cell) => {
+      const name = page.locator('.person-name-text').and(page.getByText(person.name, { exact: true }));
+      await page.locator('#people .person').filter({ has: name }).click();
+      await boardCell(cell).press('Shift+Enter');
+    };
+    for (const [index, level] of levels.entries()) {
+      assert.equal(await map.locator('a.map-sector').count(), index + 1);
+      assert.equal(await sectors.locator('.map-hatch').count(), 2 - index);
+      const next = levels[index + 1];
+      if (next) assert.equal((await context.request.get(`${app.origin}/api/levels/${next.id}`)).status(), 404);
+      await plane.locator('.package-play').click();
+      await page.locator('.plane-board').waitFor();
+      for (const person of level.participants.filter(item => !item.is_evidence)) {
+        await place(person, level.solution[person.initial]);
+      }
+      const evidence = page.locator('#people .person.is-evidence');
+      const evidenceCell = boardCell(level.solution[level.participants.find(person => person.is_evidence).initial]);
+      await evidence.click();
+      await evidenceCell.click();
+      await page.locator('#check').click();
+      await page.getByRole('heading', { name: next ? 'Pista recuperada' : 'Caso resuelto' }).waitFor();
+      assert.equal(await page.locator('#check-evidence-title').textContent(), level.case_resolution.evidence.title);
+      const art = page.locator('.check-evidence-art');
+      assert.ok(await art.evaluate(node => node.decode().then(() => node.naturalWidth > 0)));
+      if (!next) {
+        assert.equal(await page.locator('#check-culprit figcaption strong').textContent(), 'Damián Vera');
+      }
+      await page.locator('#check-levels').click();
+      await plane.getByText(
+        index === 0 ? '1 escena resuelta' : `${index + 1} escenas resueltas`,
+        { exact: true },
+      ).waitFor();
+    }
+  } finally {
+    await context.close();
+  }
+});
+
 test('El catálogo conserva los enlaces numerados y acepta los enlaces permanentes', async () => {
   const reordered = await startApp({ module: 'tests.reordered_app:app' });
   const context = await player(browser);
@@ -200,7 +256,8 @@ test('El plano del Alción mantiene ocultas las escenas y las descubre en orden'
     assert.equal(await sceneList.locator('[aria-disabled="true"]').count(), 5);
     assert.equal(await sceneList.getByText('Escena 2', { exact: true }).count(), 1);
     assert.equal(await pack.getByText('Comedor', { exact: true }).count(), 0);
-    const [publicCase] = await (await context.request.get(`${app.origin}/api/cases`)).json();
+    const publicCase = (await (await context.request.get(`${app.origin}/api/cases`)).json())
+      .find(item => item.id === 'el-ultimo-turno-del-alcion');
     assert.deepEqual(publicCase.scenes.map(scene => scene.id), ['alcion-popa']);
     const locked = await context.request.get(`${app.origin}/level/alcion-comedor/`, { maxRedirects: 0 });
     assert.equal(locked.headers().location, '/cases#el-ultimo-turno-del-alcion');
@@ -650,6 +707,9 @@ test('El catálogo original de Recursos abre para un administrador', async () =>
     assert.match(await page.getByRole('link', { name: 'Báscula de carga', exact: true }).getAttribute('href'), /cobre-bascula\.svg$/);
     assert.match(await page.getByRole('link', { name: 'Hierro remachado', exact: true }).getAttribute('href'), /suelo-hierro-remachado\.svg$/);
     assert.match(await page.getByRole('link', { name: 'Sombrero de ala ancha', exact: true }).getAttribute('href'), /helmet-cobre-sombrero\.svg$/);
+    assert.match(await page.getByRole('link', { name: 'Contenedor aéreo', exact: true }).getAttribute('href'), /condor-contenedor\.svg$/);
+    assert.match(await page.getByRole('link', { name: 'Piso de carga aérea', exact: true }).getAttribute('href'), /suelo-piso-carga-aerea\.svg$/);
+    assert.match(await page.getByRole('link', { name: 'Gorra de comandante', exact: true }).getAttribute('href'), /helmet-condor-gorra\.svg$/);
   } finally {
     await context.close();
     await accounts.close();

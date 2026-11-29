@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Radar meteorológico</title>
+  <ellipse cx="16" cy="26.5" rx="11" ry="2" fill="#392a3c" opacity=".24"/>
+  <g stroke="#392a3c" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="5" y="7.5" width="22" height="18.5" rx="3" fill="#364654"/>
+    <rect x="5" y="4.5" width="22" height="18" rx="3" fill="#586c7c"/>
+    <circle cx="16" cy="13.5" r="6.5" fill="#18322c" stroke-width="1"/>
+    <circle cx="16" cy="13.5" r="3.8" fill="none" stroke="#458e73" stroke-width=".75"/>
+    <path d="M16 13.5 20.5 10M16 7v13M9.5 13.5h13" fill="none" stroke="#6ee0ad" stroke-width=".85"/>
+    <circle cx="18.5" cy="11.5" r="1.1" fill="#9ff7c8" stroke="none"/>
+  </g>
+</svg>

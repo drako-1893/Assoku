@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 128">
+  <title>Cincho de estiba cortado y etiqueta 04B</title>
+  <ellipse cx="72" cy="108" rx="54" ry="8" fill="#0d1722" opacity=".48"/>
+  <g stroke="#222c36" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M18 54h46l-7 16H18Z" fill="#d97a36"/>
+    <path d="M22 59h36M22 65h32" stroke="#f4b77a" stroke-width="1.3" stroke-dasharray="4 3"/>
+    <path d="M77 54h47v16H70l7-16Z" fill="#d97a36"/>
+    <path d="M78 59h40M75 65h43" stroke="#f4b77a" stroke-width="1.3" stroke-dasharray="4 3"/>
+    <rect x="44" y="49" width="16" height="26" rx="3" fill="#9fb0bc"/>
+    <rect x="48" y="54" width="8" height="16" rx="1.5" fill="#465866"/>
+    <path d="m63 51-5 9 4 4-4 9" fill="none" stroke="#f2d59b" stroke-width="1.5"/>
+  </g>
+  <g transform="rotate(8 92 86)" stroke="#222c36" stroke-width="1.8" stroke-linejoin="round">
+    <path d="M68 74h44l9 11-9 11H68Z" fill="#f2e6c9"/>
+    <circle cx="111" cy="85" r="3" fill="#3a4c5e"/>
+    <path d="M68 74h11v22H68Z" fill="#467899"/>
+    <text x="94" y="89" text-anchor="middle" font-family="monospace" font-weight="700" font-size="11" fill="#233749">04B</text>
+  </g>
+</svg>

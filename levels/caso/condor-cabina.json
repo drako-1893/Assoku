@@ -1,0 +1,333 @@
+{
+  "version": 2,
+  "type": "caso",
+  "release": "1.4.1",
+  "id": "condor-cabina",
+  "order": 63,
+  "title": "Cabina",
+  "description": "02:23 · El pase magnético hallado en el pasillo pertenece a un oficial de vuelo. Reconstruye quién ocupaba cada puesto de la cabina de mando cuando se soltó el contenedor de cola.",
+  "difficulty": "easy",
+  "theme": "plane",
+  "size": 8,
+  "cover": "condor-consola-vuelo.svg",
+  "rooms": [
+    {
+      "id": "A",
+      "name": "Descanso de tripulación",
+      "floor": "moqueta-cabina",
+      "color": "#5c748a"
+    },
+    {
+      "id": "B",
+      "name": "Puente de mando",
+      "floor": "piso-carga-aerea",
+      "color": "#637988"
+    },
+    {
+      "id": "C",
+      "name": "Esclusa de acceso",
+      "floor": "piso-carga-aerea",
+      "color": "#77847c"
+    }
+  ],
+  "room_map": [
+    "AAAAB---",
+    "AAAABB--",
+    "AAAABBB-",
+    "AAAABBBB",
+    "AAAABBBB",
+    "CCCCBBB-",
+    "CCCCBB--",
+    "CCCCB---"
+  ],
+  "tiles": [
+    "#..B.---",
+    "....#S--",
+    ".B....S-",
+    "...#..#.",
+    "#......#",
+    "..#..#.-",
+    ".S...#--",
+    "#....---"
+  ],
+  "scenery": [
+    {
+      "asset": "condor-compartimento",
+      "row": 1,
+      "column": 1
+    },
+    {
+      "asset": "condor-butaca",
+      "row": 1,
+      "column": 4
+    },
+    {
+      "asset": "condor-consola-vuelo",
+      "row": 2,
+      "column": 5
+    },
+    {
+      "asset": "condor-asiento-tripulacion",
+      "row": 2,
+      "column": 6
+    },
+    {
+      "asset": "condor-butaca",
+      "row": 3,
+      "column": 2
+    },
+    {
+      "asset": "condor-asiento-tripulacion",
+      "row": 3,
+      "column": 7
+    },
+    {
+      "asset": "condor-panel-carga",
+      "row": 4,
+      "column": 4
+    },
+    {
+      "asset": "condor-consola-vuelo",
+      "row": 4,
+      "column": 7
+    },
+    {
+      "asset": "condor-valija-correo",
+      "row": 5,
+      "column": 1
+    },
+    {
+      "asset": "condor-radar",
+      "row": 5,
+      "column": 8
+    },
+    {
+      "asset": "condor-panel-carga",
+      "row": 6,
+      "column": 3
+    },
+    {
+      "asset": "condor-consola-vuelo",
+      "row": 6,
+      "column": 6
+    },
+    {
+      "asset": "condor-asiento-tripulacion",
+      "row": 7,
+      "column": 2
+    },
+    {
+      "asset": "condor-panel-carga",
+      "row": 7,
+      "column": 6
+    },
+    {
+      "asset": "condor-valija-correo",
+      "row": 8,
+      "column": 1
+    }
+  ],
+  "architecture": [
+    {
+      "row": 3,
+      "column": 4,
+      "side": "east",
+      "kind": "door"
+    },
+    {
+      "row": 5,
+      "column": 2,
+      "side": "south",
+      "kind": "opening"
+    }
+  ],
+  "case_resolution": {
+    "kind": "culprit",
+    "person": "D",
+    "evidence": {
+      "title": "Bitácora de vuelo del Cóndor y llave de bodega",
+      "format": "plane-flight-log",
+      "deduction": "La bitácora registra que Damián Vera abandonó el puente seis minutos antes de la sacudida y regresó por la esclusa de acceso. En su maletín apareció la llave maestra de la bodega y el manifiesto de la valija 04B que Tomás Vidal se negó a ocultar."
+    }
+  },
+  "rules": [],
+  "participants": [
+    {
+      "name": "Carmen Mena",
+      "initial": "C",
+      "sex": "female",
+      "color": "#e9b38b",
+      "outfit": "condor-piloto",
+      "helmet": "condor-gorra",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 1
+        },
+        {
+          "kind": "room",
+          "room": "A"
+        },
+        {
+          "kind": "on",
+          "object": "B",
+          "asset": "condor-butaca"
+        }
+      ]
+    },
+    {
+      "name": "Damián Vera",
+      "initial": "D",
+      "sex": "male",
+      "color": "#e4a3a4",
+      "outfit": "condor-piloto",
+      "helmet": "condor-gorra",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 6
+        },
+        {
+          "kind": "room",
+          "room": "C"
+        },
+        {
+          "kind": "column_distance",
+          "person": "P",
+          "distance": 1
+        }
+      ]
+    },
+    {
+      "name": "Edu",
+      "initial": "E",
+      "sex": "male",
+      "color": "#b5d7cb",
+      "outfit": "condor-piloto",
+      "helmet": "condor-auriculares",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 2
+        },
+        {
+          "kind": "room",
+          "room": "B"
+        },
+        {
+          "kind": "on",
+          "object": "S",
+          "asset": "condor-asiento-tripulacion"
+        }
+      ]
+    },
+    {
+      "name": "Julia Roca",
+      "initial": "J",
+      "sex": "female",
+      "color": "#efc978",
+      "outfit": "condor-piloto",
+      "helmet": "condor-auriculares",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 4
+        },
+        {
+          "kind": "room",
+          "room": "B"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "condor-radar"
+        }
+      ]
+    },
+    {
+      "name": "Pablo Sanz",
+      "initial": "P",
+      "sex": "male",
+      "color": "#b9b3dd",
+      "outfit": "condor-tripulacion",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 7
+        },
+        {
+          "kind": "room",
+          "room": "C"
+        },
+        {
+          "kind": "on",
+          "object": "S",
+          "asset": "condor-asiento-tripulacion"
+        }
+      ]
+    },
+    {
+      "name": "Raúl Tena",
+      "initial": "R",
+      "sex": "male",
+      "color": "#94c3d4",
+      "outfit": "condor-tripulacion",
+      "helmet": "condor-auriculares",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 5
+        },
+        {
+          "kind": "room",
+          "room": "A"
+        },
+        {
+          "kind": "column_distance",
+          "person": "P",
+          "distance": 1
+        }
+      ]
+    },
+    {
+      "name": "Vanesa",
+      "initial": "V",
+      "sex": "female",
+      "color": "#a9cb8d",
+      "outfit": "condor-piloto",
+      "helmet": "condor-gorra",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 3
+        },
+        {
+          "kind": "room",
+          "room": "B"
+        },
+        {
+          "kind": "on",
+          "object": "S",
+          "asset": "condor-asiento-tripulacion"
+        }
+      ]
+    },
+    {
+      "name": "Pista",
+      "initial": "Z",
+      "color": "#e6b76d",
+      "clues": null,
+      "is_evidence": true
+    }
+  ],
+  "solution": {
+    "C": 3,
+    "D": 40,
+    "E": 13,
+    "J": 31,
+    "P": 49,
+    "R": 34,
+    "V": 22,
+    "Z": 60
+  }
+}

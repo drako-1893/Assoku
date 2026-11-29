@@ -220,7 +220,7 @@ Guarda el paquete como `cases/<id-del-caso>.json`. Usa un título y una descripc
 
 - `layout` es un rectángulo de IDs. Pon cada escena una sola vez en la posición que ocupa en el lugar. Todos los tableros del paquete deben tener el mismo tamaño. Usa `-` en los dos mapas de una escena para recortar su perímetro cuando haga falta.
 - `sequence` contiene los mismos IDs en el orden de investigación. Determina la numeración visible y qué escena se desbloquea después de cada solución. Si omites el campo, se recorre `layout` de izquierda a derecha, fila por fila.
-- Usa `map_shape: "ship"` para el casco de barco, `"grid"` para un plano rectangular o `"train"` para un tren en vista cenital. El Alción usa dos filas de tres escenas. El Cobre usa una fila de seis, agrupadas de dos en dos desde el vagón trasero hasta la locomotora.
+- Usa `map_shape: "ship"` para el casco de barco, `"grid"` para un plano rectangular, `"train"` para un tren en vista cenital o `"plane"` para un avión comercial de tres secciones. El Alción usa dos filas de tres escenas. El Cobre usa una fila de seis, agrupadas de dos en dos desde el vagón trasero hasta la locomotora. El Cóndor usa una fila de tres escenas desde la zona de carga hasta la cabina de mando.
 - En un perfil nuevo solo está disponible la escena 1. Las siguientes aparecen abajo y en el plano como espacios numerados con candado. Su nombre y su tablero se descubren al desbloquearlas.
 
 ### 2. Crea el tablero de cada escena
@@ -293,6 +293,18 @@ Usa `"theme": "train"` para el marco del tablero. Registra el suelo de cada zona
 Para señalar un objeto específico, añade su ID a la pista, por ejemplo `{"kind":"next_to","object":"#","asset":"cobre-bascula"}`. Los retratos admiten `"outfit": "cobre-chaleco"` o `"outfit": "cobre-panuelo"` y el accesorio `"helmet": "cobre-sombrero"`.
 
 Los hallazgos, en orden de escena, usan `train-jack`, `train-freight-slip`, `train-reservation`, `train-hold`, `train-order` y `train-ledger`.
+
+### Recursos de Avión comercial
+
+Usa `"theme": "plane"` para el marco aeronáutico del tablero y `"map_shape": "plane"` en el paquete del caso (una fila de tres escenas: zona de carga, pasajeros y cabina). Registra el suelo de cada zona con `"floor": "piso-carga-aerea"` o `"floor": "moqueta-cabina"`.
+
+| Huella | Recursos para `scenery` | Símbolo en `tiles` |
+| --- | --- | --- |
+| 1 × 1 | `condor-contenedor`, `condor-red-estiba`, `condor-valija-correo`, `condor-panel-carga`, `condor-carrito`, `condor-compartimento`, `condor-consola-vuelo`, `condor-radar` | `#` |
+| 1 × 1 | `condor-butaca` | `B` |
+| 1 × 1 | `condor-asiento-tripulacion` | `S` |
+
+Los retratos admiten `"outfit": "condor-piloto"` o `"outfit": "condor-tripulacion"` y los accesorios `"helmet": "condor-gorra"` o `"helmet": "condor-auriculares"`. Los hallazgos, en orden de escena, usan `plane-strap`, `plane-boarding-pass` y `plane-flight-log`.
 
 ## Prompt reutilizable
 

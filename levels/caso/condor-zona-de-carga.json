@@ -1,0 +1,334 @@
+{
+  "version": 2,
+  "type": "caso",
+  "release": "1.4.1",
+  "id": "condor-zona-de-carga",
+  "order": 61,
+  "title": "Zona de carga",
+  "description": "02:14 · Tras una sacudida en pleno vuelo, hallan a Tomás Vidal sin vida junto a un contenedor desplazado en la bodega de cola. Reconstruye dónde estaba el equipo de estiba cuando sonó la alarma.",
+  "difficulty": "easy",
+  "theme": "plane",
+  "size": 8,
+  "cover": "condor-contenedor.svg",
+  "rooms": [
+    {
+      "id": "A",
+      "name": "Rieles de estiba",
+      "floor": "piso-carga-aerea",
+      "color": "#738796"
+    },
+    {
+      "id": "B",
+      "name": "Compartimento postal",
+      "floor": "piso-carga-aerea",
+      "color": "#8e7b68"
+    },
+    {
+      "id": "C",
+      "name": "Mamparo de cola",
+      "floor": "piso-carga-aerea",
+      "color": "#677b78"
+    }
+  ],
+  "room_map": [
+    "---AABBB",
+    "--AAABBB",
+    "-AAAABBB",
+    "AAAAABBB",
+    "CCCCBBBB",
+    "-CCCBBBB",
+    "--CCBBBB",
+    "---CBBBB"
+  ],
+  "tiles": [
+    "---#..##",
+    "--S#...#",
+    "-......S",
+    "#......#",
+    ".#...S..",
+    "-S.....#",
+    "--#..#..",
+    "---.#..."
+  ],
+  "scenery": [
+    {
+      "asset": "condor-contenedor",
+      "row": 1,
+      "column": 4
+    },
+    {
+      "asset": "condor-contenedor",
+      "row": 1,
+      "column": 7
+    },
+    {
+      "asset": "condor-red-estiba",
+      "row": 1,
+      "column": 8
+    },
+    {
+      "asset": "condor-asiento-tripulacion",
+      "row": 2,
+      "column": 3
+    },
+    {
+      "asset": "condor-red-estiba",
+      "row": 2,
+      "column": 4
+    },
+    {
+      "asset": "condor-valija-correo",
+      "row": 2,
+      "column": 8
+    },
+    {
+      "asset": "condor-asiento-tripulacion",
+      "row": 3,
+      "column": 8
+    },
+    {
+      "asset": "condor-panel-carga",
+      "row": 4,
+      "column": 1
+    },
+    {
+      "asset": "condor-contenedor",
+      "row": 4,
+      "column": 8
+    },
+    {
+      "asset": "condor-panel-carga",
+      "row": 5,
+      "column": 2
+    },
+    {
+      "asset": "condor-asiento-tripulacion",
+      "row": 5,
+      "column": 6
+    },
+    {
+      "asset": "condor-asiento-tripulacion",
+      "row": 6,
+      "column": 2
+    },
+    {
+      "asset": "condor-red-estiba",
+      "row": 6,
+      "column": 8
+    },
+    {
+      "asset": "condor-panel-carga",
+      "row": 7,
+      "column": 3
+    },
+    {
+      "asset": "condor-valija-correo",
+      "row": 7,
+      "column": 6
+    },
+    {
+      "asset": "condor-contenedor",
+      "row": 8,
+      "column": 5
+    }
+  ],
+  "architecture": [
+    {
+      "row": 3,
+      "column": 5,
+      "side": "east",
+      "kind": "opening"
+    },
+    {
+      "row": 4,
+      "column": 3,
+      "side": "south",
+      "kind": "door"
+    }
+  ],
+  "case_resolution": {
+    "kind": "lead",
+    "text": "El contenedor no se soltó por la turbulencia: el cincho de sujeción fue cortado de un tajo limpio. Enganchada en la hebilla quedó la etiqueta de equipaje de mano 04B, procedente de la cabina de pasajeros.",
+    "evidence": {
+      "title": "Cincho de estiba cortado y etiqueta 04B",
+      "format": "plane-strap"
+    }
+  },
+  "rules": [],
+  "participants": [
+    {
+      "name": "Alba Soto",
+      "initial": "A",
+      "sex": "female",
+      "color": "#e9b38b",
+      "outfit": "condor-tripulacion",
+      "helmet": "condor-auriculares",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 2
+        },
+        {
+          "kind": "room",
+          "room": "A"
+        },
+        {
+          "kind": "on",
+          "object": "S",
+          "asset": "condor-asiento-tripulacion"
+        }
+      ]
+    },
+    {
+      "name": "Bruno Pardo",
+      "initial": "B",
+      "sex": "male",
+      "color": "#b5d7cb",
+      "outfit": "condor-tripulacion",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 3
+        },
+        {
+          "kind": "room",
+          "room": "A"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "condor-red-estiba"
+        }
+      ]
+    },
+    {
+      "name": "Clara Ríos",
+      "initial": "C",
+      "sex": "female",
+      "color": "#efc978",
+      "outfit": "condor-tripulacion",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 1
+        },
+        {
+          "kind": "room",
+          "room": "B"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "condor-contenedor"
+        }
+      ]
+    },
+    {
+      "name": "Darío Nava",
+      "initial": "D",
+      "sex": "male",
+      "color": "#b9b3dd",
+      "outfit": "condor-tripulacion",
+      "helmet": "condor-auriculares",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 4
+        },
+        {
+          "kind": "room",
+          "room": "B"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "condor-contenedor"
+        }
+      ]
+    },
+    {
+      "name": "Elena Maza",
+      "initial": "E",
+      "sex": "female",
+      "color": "#e4a3a4",
+      "outfit": "condor-tripulacion",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 5
+        },
+        {
+          "kind": "room",
+          "room": "C"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "condor-panel-carga"
+        }
+      ]
+    },
+    {
+      "name": "Fabián Lara",
+      "initial": "F",
+      "sex": "male",
+      "color": "#94c3d4",
+      "outfit": "condor-tripulacion",
+      "helmet": "condor-auriculares",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 6
+        },
+        {
+          "kind": "room",
+          "room": "C"
+        },
+        {
+          "kind": "on",
+          "object": "S",
+          "asset": "condor-asiento-tripulacion"
+        }
+      ]
+    },
+    {
+      "name": "Gael Cano",
+      "initial": "G",
+      "sex": "male",
+      "color": "#a9cb8d",
+      "outfit": "condor-tripulacion",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 7
+        },
+        {
+          "kind": "room",
+          "room": "B"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "condor-valija-correo"
+        }
+      ]
+    },
+    {
+      "name": "Pista",
+      "initial": "Z",
+      "color": "#e6b76d",
+      "clues": null,
+      "is_evidence": true
+    }
+  ],
+  "solution": {
+    "A": 10,
+    "B": 19,
+    "C": 5,
+    "D": 30,
+    "E": 32,
+    "F": 41,
+    "G": 52,
+    "Z": 63
+  }
+}

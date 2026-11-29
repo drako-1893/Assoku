@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Compartimento de equipaje</title>
+  <ellipse cx="16" cy="26" rx="11.5" ry="2" fill="#392a3c" opacity=".24"/>
+  <g stroke="#392a3c" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4" y="8.5" width="24" height="17" rx="3.5" fill="#798a99"/>
+    <rect x="4" y="5.5" width="24" height="15.5" rx="3.5" fill="#c7d2da"/>
+    <path d="M6.5 15.5h19" stroke="#5b6e7d" stroke-width="1"/>
+    <rect x="12.5" y="13.5" width="7" height="3.2" rx="1.2" fill="#e0a458" stroke-width=".9"/>
+    <path d="M8.5 9.5h15" stroke="#eef3f6" stroke-width="1.1"/>
+  </g>
+</svg>

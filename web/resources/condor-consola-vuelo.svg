@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Consola de vuelo</title>
+  <ellipse cx="16" cy="26.5" rx="11.5" ry="2" fill="#392a3c" opacity=".24"/>
+  <g stroke="#392a3c" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4" y="8" width="24" height="18" rx="2.5" fill="#384858"/>
+    <rect x="4" y="5" width="24" height="17" rx="2.5" fill="#596d7e"/>
+    <rect x="6.5" y="7.5" width="8" height="6" rx="1" fill="#1e3545" stroke-width=".9"/>
+    <path d="M8 10.5h5m-2.5-2v4" stroke="#6bd19b" stroke-width=".9"/>
+    <rect x="17" y="7.5" width="8.5" height="6" rx="1" fill="#1e3545" stroke-width=".9"/>
+    <path d="M18.5 11.5 21 9l2.8 2" fill="none" stroke="#f0b965" stroke-width=".95"/>
+    <path d="M10 19v-3.5m4 3.5v-3.5" stroke="#d5dde2" stroke-width="1.4"/>
+    <rect x="8.5" y="14.5" width="7" height="2.2" rx=".8" fill="#d96b4b" stroke-width=".8"/>
+    <path d="M19 18.5q3-3.5 6 0" fill="none" stroke="#e6c173" stroke-width="1.6"/>
+  </g>
+</svg>
