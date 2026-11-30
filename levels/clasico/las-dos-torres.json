@@ -1,0 +1,224 @@
+{
+  "version": 2,
+  "type": "clasico",
+  "id": "las-dos-torres",
+  "order": 65,
+  "release": "1.4.0",
+  "title": "Las dos torres",
+  "description": "Entre las dos torres quedaron atrapadas las piezas mayores antes del golpe de dama en la columna A. Ubica las ocho fichas del damero.",
+  "difficulty": "easy",
+  "size": 8,
+  "cover": "paquete-ajedrez.svg",
+  "theme": "chess",
+  "tags": [
+    "reglas-del-caso"
+  ],
+  "rooms": [
+    {
+      "id": "A",
+      "name": "Tablero",
+      "floor": "damero-ajedrez",
+      "color": "#d8bf9b",
+      "obstacle_asset": "peon-ajedrez"
+    }
+  ],
+  "room_types": [],
+  "room_map": [
+    "AAAAAAAA",
+    "AAAAAAAA",
+    "AAAAAAAA",
+    "AAAAAAAA",
+    "AAAAAAAA",
+    "AAAAAAAA",
+    "AAAAAAAA",
+    "AAAAAAAA"
+  ],
+  "tiles": [
+    "........",
+    "....#...",
+    "......#.",
+    ".#.....#",
+    "........",
+    "..#.....",
+    "........",
+    ".....#.."
+  ],
+  "scenery": [
+    {
+      "asset": "peon-ajedrez",
+      "row": 2,
+      "column": 5
+    },
+    {
+      "asset": "torre-ajedrez",
+      "row": 3,
+      "column": 7
+    },
+    {
+      "asset": "torre-ajedrez",
+      "row": 4,
+      "column": 2
+    },
+    {
+      "asset": "peon-ajedrez",
+      "row": 4,
+      "column": 8
+    },
+    {
+      "asset": "peon-ajedrez",
+      "row": 6,
+      "column": 3
+    },
+    {
+      "asset": "peon-ajedrez",
+      "row": 8,
+      "column": 6
+    }
+  ],
+  "participants": [
+    {
+      "name": "Alfil blanco",
+      "initial": "A",
+      "color": "#f6e5c4",
+      "piece": "white-bishop",
+      "clues": [
+        {
+          "kind": "column",
+          "number": 8
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "torre-ajedrez"
+        }
+      ]
+    },
+    {
+      "name": "Alfil negro",
+      "initial": "B",
+      "color": "#c9b3f5",
+      "piece": "black-bishop",
+      "clues": [
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "peon-ajedrez"
+        },
+        {
+          "kind": "chess_capture",
+          "person": "A"
+        }
+      ]
+    },
+    {
+      "name": "Caballo blanco",
+      "initial": "C",
+      "color": "#a8e6cf",
+      "piece": "white-knight",
+      "clues": [
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "peon-ajedrez"
+        },
+        {
+          "kind": "chess_capture",
+          "person": "B"
+        }
+      ]
+    },
+    {
+      "name": "Caballo negro",
+      "initial": "D",
+      "color": "#f5a6b8",
+      "piece": "black-knight",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 1
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "peon-ajedrez"
+        }
+      ]
+    },
+    {
+      "name": "Reina blanca",
+      "initial": "E",
+      "color": "#ffe08a",
+      "piece": "white-queen",
+      "clues": [
+        {
+          "kind": "column",
+          "number": 3
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "peon-ajedrez"
+        },
+        {
+          "kind": "south",
+          "person": "F"
+        }
+      ]
+    },
+    {
+      "name": "Reina negra",
+      "initial": "F",
+      "color": "#9bc9f5",
+      "piece": "black-queen",
+      "clues": [
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "torre-ajedrez"
+        },
+        {
+          "kind": "west",
+          "person": "D"
+        }
+      ]
+    },
+    {
+      "name": "Rey negro",
+      "initial": "G",
+      "color": "#f5be91",
+      "piece": "black-king",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 8
+        },
+        {
+          "kind": "chess_capture",
+          "person": "E"
+        }
+      ]
+    },
+    {
+      "name": "Rey blanco",
+      "initial": "H",
+      "color": "#d4e89e",
+      "piece": "white-king",
+      "clues": null
+    }
+  ],
+  "rules": [
+    {
+      "kind": "chess_check"
+    }
+  ],
+  "solution": {
+    "A": 23,
+    "B": 30,
+    "C": 13,
+    "D": 4,
+    "E": 50,
+    "F": 33,
+    "G": 59,
+    "H": 40
+  }
+}

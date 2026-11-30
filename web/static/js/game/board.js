@@ -65,6 +65,7 @@ export function mountBoard(level) {
   const cellButtons = [];
 
   boardViewport.classList.toggle("train-board", level.theme === "train");
+  boardViewport.classList.toggle("chess-board", level.theme === "chess");
   if (level.theme === "space") {
     const sky = document.createElement("div");
     sky.className = "board-space space-texture";
@@ -111,7 +112,7 @@ export function mountBoard(level) {
     }
   }
   const roomLabels = document.querySelector("#room-labels");
-  for (const room of level.rooms) {
+  for (const room of level.theme === "chess" && level.rooms.length === 1 ? [] : level.rooms) {
     const roomRun = new RegExp(room.id + "+", "g");
     const row = level.room_map.findLastIndex(line => line.includes(room.id));
     const runs = [...level.room_map[row].matchAll(roomRun)];
@@ -173,6 +174,7 @@ export function mountBoard(level) {
     cell.dataset.room = room.id;
     const y = rowOf(index);
     const x = columnOf(index);
+    if (room.floor === "damero-ajedrez") cell.dataset.checker = (y + x) % 2 ? "dark" : "light";
     const row = y + 1;
     const column = x + 1;
     if (irregular) {
@@ -327,7 +329,7 @@ export function mountBoard(level) {
         }
         case "room":
         case "room_type":
-          for (const room of level.rooms) {
+          for (const room of level.theme === "chess" && level.rooms.length === 1 ? [] : level.rooms) {
             const matches = clue.kind === "room" ? room.id === clue.room : room.room_type === clue.room_type;
             if (matches) addClueOutline(color, "path", { d: roomEdges.get(room.id).join(" ") });
           }

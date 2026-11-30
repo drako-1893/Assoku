@@ -19,6 +19,8 @@ PORTRAIT_OUTFITS = frozenset(path.stem.removeprefix("outfit-")
                             for path in (RESOURCES / "personajes").glob("outfit-*.svg"))
 PORTRAIT_HELMETS = frozenset(path.stem.removeprefix("helmet-")
                             for path in (RESOURCES / "personajes").glob("helmet-*.svg"))
+PORTRAIT_PIECES = frozenset(path.stem.removeprefix("piece-")
+                            for path in (RESOURCES / "personajes").glob("piece-*.svg"))
 
 
 def scenery_symbol(asset: dict) -> str:
@@ -53,7 +55,7 @@ class LevelSummary(LevelModel):
     id: LevelId = Field(pattern=LEVEL_SLUG)
     type: str = Field(default=DEFAULT_LEVEL_TYPE, pattern=LEVEL_SLUG)
     tags: list[Annotated[str, Field(pattern=LEVEL_SLUG)]] = Field(default_factory=list)
-    theme: Literal["archive", "greenhouse", "museum", "arcade", "repair", "space", "train"] = "archive"
+    theme: Literal["archive", "greenhouse", "museum", "arcade", "repair", "space", "train", "chess"] = "archive"
     order: int = Field(ge=1)
     release: str = Field(default=FIRST_RELEASE, pattern=r"^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$")
     title: str = Field(min_length=1)
@@ -92,7 +94,7 @@ class Room(LevelModel):
     floor: Literal[
         "arena", "piedra", "cesped", "madera", "baldosa", "asfalto", "agua", "pista", "parquet", "adoquin",
         "aleacion-orbital", "cubierta-orbital", "rejilla-tecnica", "pasarela-orbital",
-        "tablon-ferroviario", "hierro-remachado",
+        "tablon-ferroviario", "hierro-remachado", "damero-ajedrez",
     ] = "baldosa"
     obstacle_asset: str = "caja"
     rug_asset: Literal["alfombra", "alfombra-cuadros"] = "alfombra"
@@ -195,9 +197,13 @@ class ColumnDistanceClue(PersonClue):
     distance: int = Field(ge=1)
 
 
+class ChessCaptureClue(PersonClue):
+    kind: Literal["chess_capture"]
+
+
 PositionClue = AxisClue | ObjectClue | RoomClue | RoomTypeClue | RoomCornerClue
 Clue = Annotated[
-    PositionClue | DirectionClue | CompanyClue | ColumnDistanceClue,
+    PositionClue | DirectionClue | CompanyClue | ColumnDistanceClue | ChessCaptureClue,
     Field(discriminator="kind"),
 ]
 
@@ -228,8 +234,13 @@ class AccompaniedRule(LevelModel):
     kind: Literal["everyone_accompanied"]
 
 
+
+class ChessCheckRule(LevelModel):
+    kind: Literal["chess_check"]
+
+
 BoardRule = Annotated[
-    SeatedRule | RoomCountRule | EmptyRoomsRule | RoomAccessRule | AccompaniedRule,
+    SeatedRule | RoomCountRule | EmptyRoomsRule | RoomAccessRule | AccompaniedRule | ChessCheckRule,
     Field(discriminator="kind"),
 ]
 
@@ -243,16 +254,19 @@ class Participant(LevelModel):
     group: str | None = Field(default=None, min_length=1)
     outfit: str | None = None
     helmet: str | None = None
+    piece: str | None = None
     is_evidence: bool = False
 
     @model_validator(mode="after")
     def validate_portrait_equipment(self):
-        if self.is_evidence and (self.clues is not None or self.group or self.sex or self.outfit or self.helmet):
+        if self.is_evidence and (self.clues is not None or self.group or self.sex or self.outfit or self.helmet or self.piece):
             raise ValueError("La ficha Pista no tiene pistas propias ni atributos de una persona.")
         if self.outfit is not None and self.outfit not in PORTRAIT_OUTFITS:
             raise ValueError("La vestimenta debe identificar una capa de retrato existente.")
         if self.helmet is not None and self.helmet not in PORTRAIT_HELMETS:
             raise ValueError("El casco debe identificar una capa de retrato existente.")
+        if self.piece is not None and self.piece not in PORTRAIT_PIECES:
+            raise ValueError("La pieza debe identificar una ilustración de ajedrez existente.")
         return self
 
 
@@ -275,7 +289,7 @@ class PlayableLevel(LevelSummary):
             "version": True, "size": True, "room_map": True, "tiles": True, "rules": True,
             "scenery": True,
             "rooms": {"__all__": {"id", "room_type", "obstacle_asset", "rug_asset"}},
-            "participants": {"__all__": {"initial", "group", "clues"}},
+            "participants": {"__all__": {"initial", "group", "piece", "clues"}},
         })
         return sha256(json.dumps(layout, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
@@ -372,6 +386,13 @@ class PlayableLevel(LevelSummary):
                     raise ValueError("La pista debe hacer referencia a otra persona del nivel.")
                 if isinstance(clue, ColumnDistanceClue) and clue.distance >= self.size:
                     raise ValueError("La distancia de columnas indicada supera el tablero.")
+
+                if isinstance(clue, ChessCaptureClue):
+                    target = next((other for other in self.participants if other.initial == clue.person), None)
+                    if not person.piece or not target or not target.piece or (
+                        person.piece.split("-", 1)[0] == target.piece.split("-", 1)[0]
+                    ):
+                        raise ValueError("La captura de ajedrez requiere dos piezas de bandos opuestos.")
         groups = {person.group for person in self.participants if person.group}
         for rule in self.rules:
             if isinstance(rule, (RoomCountRule, RoomAccessRule)) and rule.room not in codes:
@@ -461,6 +482,8 @@ class Level(PlayableLevel):
                     )
                 elif isinstance(clue, ColumnDistanceClue):
                     matches = abs(x - positions[clue.person][1]) == clue.distance
+                elif isinstance(clue, ChessCaptureClue):
+                    matches = self.can_chess_capture(person.initial, (y, x), positions[clue.person])
                 elif isinstance(clue, CompanyClue):
                     zone = self.room_map[y][x]
                     yy, xx = positions[clue.person]
@@ -490,6 +513,8 @@ class Level(PlayableLevel):
             elif isinstance(rule, RoomAccessRule):
                 matches = all(person.group == rule.group for person in self.participants
                               if occupied.get(person.initial) == rule.room)
+            elif isinstance(rule, ChessCheckRule):
+                matches = True
             else:
                 matches = all(count != 1 for count in counts.values())
             if not matches:
@@ -524,9 +549,43 @@ class Level(PlayableLevel):
             for yy, xx in ((y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1))
         )
 
+    def can_chess_capture(self, attacker_initial: str, start: tuple[int, int], target: tuple[int, int]) -> bool:
+        if start == target:
+            return False
+        attacker = next(person for person in self.participants if person.initial == attacker_initial)
+        if not attacker.piece:
+            return False
+        kind = attacker.piece.split("-", 1)[-1]
+        dy = target[0] - start[0]
+        dx = target[1] - start[1]
+        abs_dy, abs_dx = abs(dy), abs(dx)
+        if kind == "knight":
+            return {abs_dy, abs_dx} == {1, 2}
+        if kind == "king":
+            return max(abs_dy, abs_dx) == 1
+        if kind == "bishop" and abs_dy != abs_dx:
+            return False
+        if kind == "queen" and not (abs_dy == abs_dx or dy == 0 or dx == 0):
+            return False
+        step_y = (dy > 0) - (dy < 0)
+        step_x = (dx > 0) - (dx < 0)
+        steps = max(abs_dy, abs_dx)
+        return all(
+            self.tiles[start[0] + step * step_y][start[1] + step * step_x] not in BLOCKED_TILES
+            for step in range(1, steps)
+        )
+
     def victim_companions(self):
         victim = next(person for person in self.participants if person.clues is None)
         y, x = divmod(self.solution[victim.initial], self.size)
+        if any(isinstance(rule, ChessCheckRule) for rule in self.rules):
+            victim_team = (victim.piece or "").split("-", 1)[0]
+            return [
+                person for person in self.participants
+                if person.initial != victim.initial and person.piece
+                and person.piece.split("-", 1)[0] != victim_team
+                and self.can_chess_capture(person.initial, divmod(self.solution[person.initial], self.size), (y, x))
+            ]
         room = self.room_map[y][x]
         return [
             person for person in self.participants

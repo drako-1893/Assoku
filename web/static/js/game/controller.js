@@ -427,7 +427,8 @@ export function startGame(level, loadWalkthrough) {
       resultTitle.textContent = lead ? "Pista recuperada" : "Caso resuelto";
       const victim = participants.find(person => !person.clues && !person.is_evidence);
       const culpritPerson = peopleByInitial.get(culprit);
-      resultMessage.textContent = evidence ? "" : lead ?? (victim ? "Compartían la sala a solas." : "");
+      const checkClosure = level.rules.some(rule => rule.kind === "chess_check");
+      resultMessage.textContent = evidence ? "" : lead ?? (victim ? (checkClosure ? "Amenazaba al rey en jaque." : "Compartían la sala a solas.") : "");
       if (evidence) {
         evidenceArt.src = new URL(`../../evidence/${evidence.format}.svg`, import.meta.url);
         resultEvidence.querySelector("#check-evidence-title").textContent = evidence.title;
@@ -1070,7 +1071,7 @@ export function startGame(level, loadWalkthrough) {
       } else {
         clue.textContent = person.is_evidence
           ? "Colócala en el último hueco después de ubicar a las siete personas."
-          : "A solas con el asesino";
+          : (level.rules.some(rule => rule.kind === "chess_check") ? "Amenazado en jaque por el culpable" : "A solas con el asesino");
       }
       clues.append(clue);
     }
