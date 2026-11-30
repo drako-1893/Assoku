@@ -178,6 +178,11 @@ const examples = {
     layout: [["microfono-pie", 2, 0], ["amplificador-concierto", 0, 0], ["luces-escenario", 3, 0], ["consola-sonido", 3, 1],
       ["estuche-gira", 0, 3], ["espejo-camerino", 5, 2]],
   },
+  "Ajedrez": {
+    size: [4, 4], floor: "damero-ajedrez", openEdges: true,
+    caption: "Damero con peones y torres en posición.",
+    layout: [["torre-ajedrez", 0, 0], ["peon-ajedrez", 1, 1], ["peon-ajedrez", 2, 2], ["torre-ajedrez", 3, 3]],
+  },
 };
 
 await loadModularArtwork(Object.values(examples).flatMap(example =>
@@ -221,6 +226,7 @@ function roomExample(room, example, cellsByAsset) {
       }
     }
     applyFloor(cell, material);
+    if (material === "damero-ajedrez") cell.dataset.checker = (row + column) % 2 ? "dark" : "light";
     const tile = tiles.get(index);
     if (tile) {
       const { id, name } = tile.asset;

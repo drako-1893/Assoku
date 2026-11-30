@@ -20,6 +20,14 @@
   }
 }
 .scenery-floor[data-floor="agua"] { --floor-texture-strength: 36%; }
+.scenery-floor[data-floor="damero-ajedrez"] { --floor-texture-strength: 24%; }
+.scenery-floor[data-floor="damero-ajedrez"][data-checker="dark"] {
+  --room-color: #6b4c3b;
+  --floor-lift: .22;
+}
+:root[data-theme="light"] .scenery-floor[data-floor="damero-ajedrez"][data-checker="dark"] {
+  --floor-lift: .34;
+}
 .scenery-floor[data-floor="pista"] { --floor-texture-strength: 55%; }
 .scenery-floor:is([data-floor="parquet"], [data-floor="adoquin"]) { --floor-texture-strength: 38%; }
 .scenery-floor:is([data-floor="aleacion-orbital"], [data-floor="cubierta-orbital"],

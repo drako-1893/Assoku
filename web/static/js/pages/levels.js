@@ -3,6 +3,12 @@ import { gameProgress } from "../shared/progress.js";
 import { mountSession } from "../shared/session.js";
 
 const levelGrid = document.querySelector("#level-grid");
+const chessPackage = document.querySelector("#chess-package");
+const chessGrid = document.querySelector("#chess-level-grid");
+const chessSolved = document.querySelector("#chess-package-solved");
+const chessTotal = document.querySelector("#chess-package-total");
+const chessToggle = chessPackage.querySelector(".level-package-toggle");
+document.querySelector("#chess-package-icon").src = new URL("../../resources/paquete-ajedrez.svg", import.meta.url).href;
 const levelTemplate = document.querySelector("#level-card-template");
 const catalogStatus = document.querySelector("#catalog-status");
 const catalogControls = document.querySelector("#catalog-controls");
@@ -51,7 +57,8 @@ function savePreferences() {
 function sortLevels() {
   const compare = orderBy[sortOrder.value];
   const ordered = [...cards].sort((a, b) => compare(a.level, b.level) || a.level.order - b.level.order);
-  levelGrid.replaceChildren(...ordered.map(({ card }) => card));
+  levelGrid.replaceChildren(...ordered.filter(({ level }) => level.theme !== "chess").map(({ card }) => card));
+  chessGrid.replaceChildren(...ordered.filter(({ level }) => level.theme === "chess").map(({ card }) => card));
 }
 
 function hasDraftProgress(level) {
@@ -69,6 +76,9 @@ function renderCatalog() {
   let visible = 0;
   let matching = 0;
   let completed = 0;
+  let chessCount = 0;
+  let chessCompleted = 0;
+  let chessVisible = 0;
   for (const { card, level } of cards) {
     const solved = gameProgress.has(level.id);
     const matchesDifficulty = selectedDifficulty === "all" || selectedDifficulty === level.difficulty;
@@ -76,6 +86,11 @@ function renderCatalog() {
     if (matchesDifficulty) matching++;
     card.hidden = !matchesDifficulty || (hideCompleted.checked && solved);
     if (!card.hidden) visible++;
+    if (level.theme === "chess") {
+      chessCount++;
+      if (solved) chessCompleted++;
+      if (!card.hidden) chessVisible++;
+    }
     card.classList.toggle("is-solved", solved);
     const ribbon = card.querySelector(".completed");
     ribbon.hidden = !solved && !hasDraftProgress(level);
@@ -87,6 +102,9 @@ function renderCatalog() {
   }
   catalogTotal.textContent = cards.length;
   catalogSolved.textContent = completed;
+  chessTotal.textContent = chessCount;
+  chessSolved.textContent = chessCompleted;
+  chessPackage.hidden = chessVisible === 0;
   catalogStatus.hidden = visible > 0;
   if (!visible) {
     catalogStatus.textContent = matching
@@ -149,3 +167,7 @@ sortOrder.addEventListener("change", () => {
   sortLevels();
 });
 await loadCatalog();
+chessPackage.addEventListener("toggle", () => {
+  chessToggle.textContent = chessPackage.open ? "Cerrar paquete" : "Abrir paquete";
+});
+if (location.hash === "#chess-package") chessPackage.open = true;

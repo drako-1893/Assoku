@@ -145,7 +145,7 @@ def render_game_page(level, request: Request):
     scenes = request.app.state.case_scenes
     scene = scenes.get(level.id)
     next_level = next_playable_level(level, request.app.state.levels, scenes)
-    navigation = {}
+    navigation = {"game_back_url": "/levels#chess-package"} if level.theme == "chess" else {}
     if scene:
         package = scene.package
         completed = completed_case_scenes(request)
