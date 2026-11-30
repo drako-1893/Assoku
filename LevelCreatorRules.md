@@ -81,6 +81,10 @@ Las mecánicas comunes se explican en **Cómo jugar**. Evita repetirlas o reform
 6. **Comprueba unicidad y haz una prueba de lectura.** Ejecuta un solucionador con el plano, las fichas y las restricciones públicas, usando la solución de autoría solo para comparar al final. Busca hasta encontrar una segunda distribución o agotar las alternativas. Con cero, corrige la inconsistencia. Con dos o más, compara las distribuciones para escribir una pista que las distinga. Con una, verifica también que el criterio de cierre señale a una sola persona. Al quitar una pista redundante, vuelve a comprobar la unicidad y el recorrido. Lee el texto contra el plano para detectar condiciones omitidas, cuantificadores ambiguos o etiquetas duplicadas.
 7. **Escribe una solución reproducible.** En cada paso indica la pista o regla que se usa, qué fila, columna o sala queda reservada y qué se deduce. Si el recorrido se atasca, ajusta una pista o la geometría para crear un avance directo. Distingue las columnas ocupadas por fichas confirmadas de las reservadas para una persona aún sin posición exacta.
 
+### Títulos de casos y niveles
+
+Elige un título breve a partir de un lugar, objeto o suceso que distinga el caso y se pueda conocer desde el inicio. Revisa los títulos publicados y varía su estructura entre casos. Reserva fórmulas como «El último…» o «La última…» para cuando el orden de los hechos importe a la premisa. Mantén la identidad del culpable y los hallazgos por descubrir fuera del título.
+
 ## Tipos y dificultad para el proyecto
 
 | Perfil | Tamaño del motor | Deducción que define el nivel |
@@ -194,6 +198,9 @@ Crea {cantidad=1} niveles originales de deducción espacial para Archivo Nocturn
 Usa {modo=motor_actual}, {dificultad=medium}, {tipo=relacional} y
 {ambientación=libre}. Cada nivel debe tener un plano, reparto y texto propios.
 Si hay varios casos, varía la geometría, el punto de entrada y la deducción decisiva.
+Da a cada caso un título breve ligado a un lugar, objeto o suceso de la premisa.
+Revisa el catálogo para variar la estructura de los títulos. Usa «El último…» o
+«La última…» solo si el orden de los hechos importa. Evita revelar la solución.
 Dibuja primero la silueta y las circulaciones. Usa las zonas que pide el lugar,
 incluso si son pocas para un tablero grande. Alinea los elementos del mismo
 conjunto y elige materiales que hagan reconocible el espacio antes de amueblarlo.
