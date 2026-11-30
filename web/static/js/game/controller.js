@@ -1,5 +1,5 @@
 import { cellsBetween, mountBoard } from "./board.js";
-import { clueHighlights, clueParts, clueReferenceKey, columnLabel, ruleText } from "./presentation.js";
+import { caseRuleTexts, clueHighlights, clueParts, clueReferenceKey, columnLabel } from "./presentation.js";
 import { mountPuzzleTimer } from "./timer.js";
 import { draftKey, readDraft } from "../shared/drafts.js";
 import { gameProgress } from "../shared/progress.js";
@@ -253,9 +253,9 @@ export function startGame(level, loadWalkthrough) {
   }
 
   const ruleList = document.querySelector("#case-rules-list");
-  for (const rule of level.rules) {
+  for (const text of caseRuleTexts(level.rules, rooms)) {
     const item = document.createElement("li");
-    item.textContent = ruleText(rule, rooms);
+    item.textContent = text;
     ruleList.append(item);
   }
   document.querySelector("#seat-rule-help").hidden = !level.rules.some(rule => rule.kind === "seated_exactly");

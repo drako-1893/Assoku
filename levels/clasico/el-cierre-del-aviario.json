@@ -1,0 +1,338 @@
+{
+  "version": 2,
+  "type": "clasico",
+  "id": "el-cierre-del-aviario",
+  "order": 44,
+  "release": "1.4.1",
+  "theme": "greenhouse",
+  "title": "El último turno del zoológico",
+  "description": "Patricia apareció sin vida después de la última ronda del zoológico. Los visitantes se quedaron en los senderos y las zonas de servicio, mientras el equipo de cuidado revisaba los hábitats. Cruza el registro de acceso y los avistamientos de animales para reconstruir el turno.",
+  "difficulty": "expert",
+  "size": 16,
+  "cover": "zoo-mono.svg",
+  "rooms": [
+    {"id": "A", "name": "Recinto 1", "floor": "cesped", "color": "#759461", "room_type": "recinto"},
+    {"id": "B", "name": "Recinto 2", "floor": "cesped", "color": "#8eac89", "room_type": "recinto"},
+    {"id": "C", "name": "Recinto 3", "floor": "cesped", "color": "#a0a66d", "room_type": "recinto"},
+    {"id": "D", "name": "Recinto 4", "floor": "cesped", "color": "#75a184", "room_type": "recinto"},
+    {"id": "F", "name": "Veterinaria", "floor": "baldosa", "color": "#88a1ab"},
+    {"id": "E", "name": "Entrada", "floor": "baldosa", "color": "#d9bc75"},
+    {"id": "P", "name": "Sendero", "floor": "piedra", "color": "#a593b1"}
+  ],
+  "room_map": [
+    "AAAAAAPBBBBBBBBB",
+    "AAAAAAPBBBBBBBBB",
+    "AAAAAAPBBBBBBBBB",
+    "AAAAAAPBBBBBBBBB",
+    "PPPPPPPPPPPPPPPP",
+    "CCCCCCCCCPPPPPPP",
+    "CCCCCCCCCPPPPPPP",
+    "CCCCCCCCCPPPPPPP",
+    "PPPPPPPPPPPPPPPP",
+    "PPPPPDDDDPPFFFFF",
+    "PPPPPDDDDPPFFFFF",
+    "PPPPPDDDDPPFFFFF",
+    "DDDDDDDDDPPEEEEE",
+    "DDDDDDDDDPPEEEEE",
+    "DDDDDDDDDPPEEEEE",
+    "DDDDDDDDDPPEEEEE"
+  ],
+  "tiles": [
+    "....#....~~~~~..",
+    "..#.......~~~~~.",
+    "....#....##~~~~.",
+    ".#...........#..",
+    "....B.....#.....",
+    ".#.~~...#.......",
+    "..##~~#.........",
+    "......##........",
+    "...#............",
+    "...............B",
+    ".......##...##..",
+    ".....~..........",
+    ".....~~~..B.....",
+    ".##..~~~~.......",
+    "......~~....##..",
+    "...#.......B...."
+  ],
+  "scenery": [
+    {"asset": "zoo-mono", "row": 2, "column": 3},
+    {"asset": "zoo-mono", "row": 3, "column": 5},
+    {"asset": "zoo-pato", "row": 3, "column": 11},
+    {"asset": "zoo-pato", "row": 4, "column": 14},
+    {"asset": "zoo-iguana", "row": 6, "column": 2},
+    {"asset": "zoo-iguana", "row": 7, "column": 7},
+    {"asset": "palmera", "row": 1, "column": 5},
+    {"asset": "arbusto", "row": 1, "column": 2},
+    {"asset": "arbusto", "row": 3, "column": 16},
+    {"asset": "jardinera-florida", "row": 7, "column": 4},
+    {"asset": "palmera", "row": 6, "column": 9},
+    {"asset": "arbusto", "row": 13, "column": 4},
+    {"asset": "mostrador", "row": 15, "column": 13},
+    {"asset": "mesa", "row": 11, "column": 13, "shape": ["##"]},
+    {"asset": "banco", "row": 10, "column": 16},
+    {"asset": "banco", "row": 5, "column": 5},
+    {"asset": "farol", "row": 5, "column": 11},
+    {"asset": "farol", "row": 9, "column": 4},
+    {"asset": "banco", "row": 13, "column": 11},
+    {"asset": "banco", "row": 16, "column": 12},
+    {"asset": "zoo-roca", "row": 4, "column": 2},
+    {"asset": "zoo-guijarros", "row": 3, "column": 10},
+    {"asset": "zoo-roca", "row": 7, "column": 3},
+    {"asset": "zoo-guijarros", "row": 16, "column": 4},
+    {"asset": "zoo-cocodrilo", "row": 11, "column": 8},
+    {"asset": "zoo-cocodrilo", "row": 14, "column": 2},
+    {"asset": "zoo-leon", "row": 8, "column": 7}
+  ],
+  "architecture": [
+    {"row": 4, "column": 3, "side": "south", "kind": "opening"},
+    {"row": 4, "column": 12, "side": "south", "kind": "opening"},
+    {"row": 5, "column": 7, "side": "south", "kind": "opening"},
+    {"row": 8, "column": 5, "side": "south", "kind": "opening"},
+    {"row": 9, "column": 7, "side": "south", "kind": "opening"},
+    {"row": 9, "column": 14, "side": "south", "kind": "opening"},
+    {"row": 13, "column": 11, "side": "east", "kind": "opening"}
+  ],
+  "boundaries": [
+    {
+      "rooms": [
+        "A",
+        "P"
+      ],
+      "kind": "railing"
+    },
+    {
+      "rooms": [
+        "B",
+        "P"
+      ],
+      "kind": "railing"
+    },
+    {
+      "rooms": [
+        "C",
+        "P"
+      ],
+      "kind": "railing"
+    },
+    {
+      "rooms": [
+        "D",
+        "P"
+      ],
+      "kind": "railing"
+    }
+  ],
+  "tags": [
+    "objetos-por-color",
+    "reglas-del-caso"
+  ],
+  "rules": [
+    {"kind": "room_access", "room": "A", "group": "Cuidadores"},
+    {"kind": "room_access", "room": "B", "group": "Cuidadores"},
+    {"kind": "room_access", "room": "C", "group": "Cuidadores"},
+    {"kind": "room_access", "room": "D", "group": "Cuidadores"},
+    {"kind": "room_exactly", "room": "C", "count": 2}
+  ],
+  "solution": {
+    "A": 15,
+    "B": 32,
+    "C": 196,
+    "D": 58,
+    "E": 153,
+    "F": 17,
+    "G": 108,
+    "H": 189,
+    "I": 142,
+    "J": 247,
+    "K": 211,
+    "L": 120,
+    "M": 82,
+    "N": 229,
+    "O": 70,
+    "P": 171
+  },
+  "participants": [
+    {
+      "name": "Alba",
+      "initial": "A",
+      "sex": "female",
+      "color": "#91cfce",
+      "group": "Cuidadores",
+      "outfit": "cuidador-zoo",
+      "clues": [
+        {"kind": "row", "number": 1},
+        {"kind": "column_distance", "person": "N", "distance": 10}
+      ]
+    },
+    {
+      "name": "Bruno",
+      "initial": "B",
+      "sex": "male",
+      "color": "#c8ace5",
+      "group": "Cuidadores",
+      "outfit": "cuidador-zoo",
+      "clues": [
+        {"kind": "room", "room": "A"},
+        {"kind": "column_distance", "person": "O", "distance": 6}
+      ]
+    },
+    {
+      "name": "Carmen",
+      "initial": "C",
+      "sex": "female",
+      "color": "#e8bc88",
+      "group": "Cuidadores",
+      "outfit": "cuidador-zoo",
+      "clues": [
+        {"kind": "room", "room": "D"}
+      ]
+    },
+    {
+      "name": "Diego",
+      "initial": "D",
+      "sex": "male",
+      "color": "#a5d795",
+      "group": "Cuidadores",
+      "outfit": "cuidador-zoo",
+      "clues": [
+        {"kind": "next_to", "object": "#", "asset": "zoo-pato"}
+      ]
+    },
+    {
+      "name": "Elisa",
+      "initial": "E",
+      "sex": "female",
+      "color": "#e596a2",
+      "group": "Cuidadores",
+      "outfit": "cuidador-zoo",
+      "clues": [
+        {"kind": "row", "number": 10},
+        {"kind": "column_distance", "person": "P", "distance": 2}
+      ]
+    },
+    {
+      "name": "Fabio",
+      "initial": "F",
+      "sex": "male",
+      "color": "#aabdf1",
+      "group": "Cuidadores",
+      "outfit": "cuidador-zoo",
+      "clues": [
+        {"kind": "next_to", "object": "#", "asset": "zoo-mono"},
+        {"kind": "column_distance", "person": "K", "distance": 2}
+      ]
+    },
+    {
+      "name": "Gloria",
+      "initial": "G",
+      "sex": "female",
+      "color": "#e8dc8e",
+      "group": "Cuidadores",
+      "outfit": "cuidador-zoo",
+      "clues": [
+        {"kind": "row", "number": 7},
+        {"kind": "column_distance", "person": "A", "distance": 3}
+      ]
+    },
+    {
+      "name": "Hugo",
+      "initial": "H",
+      "sex": "male",
+      "color": "#edafd3",
+      "group": "Visitantes",
+      "clues": [
+        {"kind": "room", "room": "F"}
+      ]
+    },
+    {
+      "name": "Inés",
+      "initial": "I",
+      "sex": "female",
+      "color": "#91b4db",
+      "group": "Visitantes",
+      "clues": [
+        {"kind": "southeast", "person": "O"}
+      ]
+    },
+    {
+      "name": "Julia",
+      "initial": "J",
+      "sex": "female",
+      "color": "#d8aa8e",
+      "group": "Cuidadores",
+      "outfit": "cuidador-zoo",
+      "clues": [
+        {"kind": "room", "room": "D"},
+        {"kind": "column", "number": 8}
+      ]
+    },
+    {
+      "name": "Kevin",
+      "initial": "K",
+      "sex": "male",
+      "color": "#a9c78c",
+      "group": "Cuidadores",
+      "outfit": "cuidador-zoo",
+      "clues": [
+        {"kind": "next_to", "object": "#", "asset": "zoo-cocodrilo"},
+        {"kind": "column_distance", "person": "J", "distance": 4}
+      ]
+    },
+    {
+      "name": "Lucía",
+      "initial": "L",
+      "sex": "female",
+      "color": "#c5afdd",
+      "group": "Cuidadores",
+      "outfit": "cuidador-zoo",
+      "clues": [
+        {"kind": "column_distance", "person": "I", "distance": 6},
+        {"kind": "column_distance", "person": "E", "distance": 1}
+      ]
+    },
+    {
+      "name": "Mara",
+      "initial": "M",
+      "sex": "female",
+      "color": "#d2a7bd",
+      "group": "Cuidadores",
+      "outfit": "cuidador-zoo",
+      "clues": [
+        {"kind": "next_to", "object": "#", "asset": "zoo-iguana"}
+      ]
+    },
+    {
+      "name": "Nicolás",
+      "initial": "N",
+      "sex": "male",
+      "color": "#86b9d7",
+      "group": "Cuidadores",
+      "outfit": "cuidador-zoo",
+      "clues": [
+        {"kind": "room", "room": "D"}
+      ]
+    },
+    {
+      "name": "Olivia",
+      "initial": "O",
+      "sex": "female",
+      "color": "#dfb376",
+      "group": "Visitantes",
+      "clues": [
+        {"kind": "room", "room": "P"}
+      ]
+    },
+    {
+      "name": "Patricia",
+      "initial": "P",
+      "sex": "female",
+      "color": "#abd0b0",
+      "group": "Veterinaria",
+      "clues": null
+    }
+  ],
+  "room_types": [
+    {"id": "recinto", "label": "un recinto"}
+  ]
+}

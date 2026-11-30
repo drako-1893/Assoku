@@ -310,6 +310,16 @@ Usa `"theme": "plane"` para el marco aeronáutico del tablero y `"map_shape": "p
 
 Los retratos admiten `"outfit": "condor-piloto"` o `"outfit": "condor-tripulacion"` y los accesorios `"helmet": "condor-gorra"` o `"helmet": "condor-auriculares"`. Los hallazgos, en orden de escena, usan `plane-strap`, `plane-boarding-pass` y `plane-flight-log`.
 
+### Recursos de Zoológico
+
+Usa una cámara cenital ortográfica para los animales, alineada con la cuadrícula. Toma `auto.svg` y `lancha.svg` como referencias de perspectiva y `arbusto.svg` como referencia de color y contorno sobre césped. Empieza por la silueta que proyectaría el animal sobre el suelo. Dibuja el lomo en el eje del cuerpo, la cabeza en un extremo y las patas, si son visibles desde arriba, a ambos lados. Para un pato, muestra la parte superior de las alas y del pico. Para un león, lee la melena alrededor de la cabeza vista desde arriba. Evita presentar la cara al jugador, dibujar el cuerpo de perfil o alinear las patas sobre una línea de suelo.
+
+En el SVG usa 32 unidades por casilla, con `viewBox="0 0 32 32"` para 1 × 1 y `viewBox="0 0 64 32"` para 2 × 1 horizontal. Deja margen al contorno dentro de la huella y usa el trazo oscuro `#392a3c` de alrededor de 1.35 unidades, con extremos y uniones redondeados. Combina colores apagados, una zona de luz y una sombra corta de contacto. Mantén los detalles finos dentro de la silueta. Revisa el SVG en **Recursos** y en el tablero de 16 × 16, junto a agua, césped y otros objetos. Comprueba que se entienda la especie a tamaño de casilla y que un animal de 2 × 1 se vea como una sola figura a través de la junta entre ambas casillas.
+
+En Recursos, el grupo **Zoológico** incluye `zoo-mono`, `zoo-pato`, `zoo-iguana`, `zoo-cocodrilo`, `zoo-leon`, `zoo-roca` y `zoo-guijarros`. El cocodrilo y el león bloquean dos casillas horizontales (`##`). Los demás objetos bloquean una (`#`). Para una pista de proximidad, usa `next_to` con `object: "#"` y el ID del objeto en `asset`. Cuentan los vecinos ortogonales de toda la huella que están dentro del mismo recinto. Para dibujar estanques, usa `~` en sus casillas de agua.
+
+El uniforme `"outfit": "cuidador-zoo"` identifica visualmente al personal. Para restringir un hábitat, añade una regla `room_access` y declara el mismo `group` en las fichas autorizadas. Si todos los recintos comparten la misma restricción, usa el tipo de sala `recinto` para que la interfaz reúna el acceso y los recuentos en una sola regla.
+
 ## Prompt reutilizable
 
 ```text

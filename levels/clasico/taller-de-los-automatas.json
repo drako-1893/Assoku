@@ -4,7 +4,7 @@
   "tags": ["reglas-del-caso"],
   "theme": "repair",
   "id": "taller-de-los-automatas",
-  "order": 18,
+  "order": 20,
   "title": "El taller de los autómatas",
   "description": "La demostración de autómatas se interrumpió con el hallazgo de Óscar. El registro de la función conserva el total de personas que estaban sentadas.",
   "release": "1.1.1",

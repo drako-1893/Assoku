@@ -4,7 +4,7 @@
   "tags": ["reglas-del-caso"],
   "theme": "archive",
   "id": "llaves-del-archivo",
-  "order": 41,
+  "order": 43,
   "title": "Las llaves del archivo",
   "description": "El encargado de las llaves apareció al final de una jornada de inventario. Una separación exacta entre columnas y las salas vacías ayudan a ordenar las declaraciones.",
   "difficulty": "hard",

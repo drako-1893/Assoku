@@ -1,0 +1,158 @@
+{
+  "version": 2,
+  "type": "clasico",
+  "id": "el-expediente-de-las-cuatro-oficinas",
+  "order": 6,
+  "title": "El expediente de las cuatro oficinas",
+  "description": "El expediente de la auditoría desapareció durante el cierre. Poco después encontraron a Helena sin vida. Reconstruye dónde estaba cada persona en las cuatro oficinas y su pasillo central.",
+  "difficulty": "easy",
+  "release": "1.4.1",
+  "size": 8,
+  "cover": "mesa.svg",
+  "theme": "archive",
+  "rooms": [
+    {"id": "A", "name": "Oficina 1", "floor": "madera", "color": "#79ad89", "room_type": "oficina"},
+    {"id": "E", "name": "Oficina 2", "floor": "baldosa", "color": "#77a8d1", "room_type": "oficina"},
+    {"id": "B", "name": "Oficina 3", "floor": "madera", "color": "#d8bb73", "room_type": "oficina"},
+    {"id": "D", "name": "Oficina 4", "floor": "baldosa", "color": "#b48bcf", "room_type": "oficina"},
+    {"id": "P", "name": "Pasillo", "floor": "piedra", "color": "#ce8c95"}
+  ],
+  "room_map": [
+    "AAAPPEEE",
+    "AAAPPEEE",
+    "AAAPPEEE",
+    "PPPPPPPP",
+    "PPPPPPPP",
+    "BBBPPDDD",
+    "BBBPPDDD",
+    "BBBPPDDD"
+  ],
+  "tiles": [
+    "##S...##",
+    "B..P....",
+    "#...S...",
+    "...T...#",
+    "#.......",
+    "P.....T.",
+    "...B....",
+    "##S...##"
+  ],
+  "scenery": [
+    {"asset": "mesa", "row": 1, "column": 1, "shape": [ "##" ]},
+    {"asset": "mesa", "row": 1, "column": 7, "shape": [ "##" ]},
+    {"asset": "mesa", "row": 8, "column": 1, "shape": [ "##" ]},
+    {"asset": "mesa", "row": 8, "column": 7, "shape": [ "##" ]},
+    {"asset": "basurero", "row": 3, "column": 1},
+    {"asset": "sillon", "row": 6, "column": 7},
+    {"asset": "maceta", "row": 5, "column": 1},
+    {"asset": "perchero", "row": 4, "column": 8},
+    {"asset": "silla", "row": 1, "column": 3},
+    {"asset": "banco", "row": 2, "column": 1},
+    {"asset": "puf", "row": 2, "column": 4},
+    {"asset": "silla", "row": 3, "column": 5},
+    {"asset": "sillon", "row": 4, "column": 4},
+    {"asset": "puf", "row": 6, "column": 1},
+    {"asset": "banco", "row": 7, "column": 4},
+    {"asset": "silla", "row": 8, "column": 3}
+  ],
+  "architecture": [
+    {"row": 3, "column": 2, "side": "south", "kind": "opening"},
+    {"row": 3, "column": 7, "side": "south", "kind": "opening"},
+    {"row": 5, "column": 2, "side": "south", "kind": "opening"},
+    {"row": 5, "column": 7, "side": "south", "kind": "opening"}
+  ],
+  "tags": [],
+  "room_types": [
+    {"id": "oficina", "label": "una oficina"}
+  ],
+  "rules": [],
+  "solution": {
+    "A": 40,
+    "B": 23,
+    "C": 58,
+    "D": 3,
+    "E": 49,
+    "F": 36,
+    "G": 30,
+    "H": 13
+  },
+  "participants": [
+    {
+      "name": "Ada",
+      "initial": "A",
+      "sex": "female",
+      "color": "#91cfce",
+      "clues": [
+        {"kind": "room_type", "room_type": "oficina"},
+        {"kind": "column_distance", "person": "B", "distance": 7}
+      ]
+    },
+    {
+      "name": "Bruno",
+      "initial": "B",
+      "sex": "male",
+      "color": "#c8ace5",
+      "clues": [
+        {"kind": "row", "number": 3},
+        {"kind": "column", "number": 8}
+      ]
+    },
+    {
+      "name": "Clara",
+      "initial": "C",
+      "sex": "female",
+      "color": "#e8bc88",
+      "clues": [
+        {"kind": "room", "room": "B"},
+        {"kind": "on", "object": "S"}
+      ]
+    },
+    {
+      "name": "Daniel",
+      "initial": "D",
+      "sex": "male",
+      "color": "#a5d795",
+      "clues": [
+        {"kind": "room_corner"},
+        {"kind": "row", "number": 1}
+      ]
+    },
+    {
+      "name": "Eva",
+      "initial": "E",
+      "sex": "female",
+      "color": "#e596a2",
+      "clues": [
+        {"kind": "column", "number": 2},
+        {"kind": "row", "number": 7}
+      ]
+    },
+    {
+      "name": "Félix",
+      "initial": "F",
+      "sex": "male",
+      "color": "#aabdf1",
+      "clues": [
+        {"kind": "column", "number": 5},
+        {"kind": "row", "number": 5}
+      ]
+    },
+    {
+      "name": "Gala",
+      "initial": "G",
+      "sex": "female",
+      "color": "#e8dc8e",
+      "clues": [
+        {"kind": "room", "room": "P"},
+        {"kind": "east", "person": "H"}
+      ]
+    },
+    {
+      "name": "Helena",
+      "initial": "H",
+      "sex": "female",
+      "color": "#edafd3",
+      "clues": null
+    }
+  ]
+}
