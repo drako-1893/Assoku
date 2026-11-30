@@ -133,6 +133,7 @@ test('El Cóndor muestra el plano del avión y resuelve las tres escenas de cola
     const map = plane.getByRole('region', { name: 'Plano del avión' });
     const sectors = map.locator('.map-sector');
     await open(page, app.origin, '/cases');
+    await page.locator('#cases-intro-dialog').getByRole('button', { name: 'Entendido' }).click();
     await plane.getByRole('link', { name: 'Iniciar caso' }).waitFor();
     assert.equal(await sectors.count(), 3);
     assert.match(await map.locator('.map-plane').evaluate(node => getComputedStyle(node).backgroundImage), /condor-avion\.svg/);
@@ -210,6 +211,11 @@ test('El plano del Alción mantiene ocultas las escenas y las descubre en orden'
     await page.getByRole('link', { name: 'Casos', exact: true }).click();
     const intro = page.locator('#cases-intro-dialog');
     await intro.waitFor({ state: 'visible' });
+    const introButton = intro.getByRole('button', { name: 'Entendido' });
+    assert.equal(await introButton.isDisabled(), true);
+    assert.equal(await introButton.getAttribute('data-tip-loading'), '');
+    await page.keyboard.press('Escape');
+    assert.equal(await intro.isVisible(), true);
     assert.equal(await intro.getByRole('heading', { name: '¿Qué son los casos?' }).count(), 1);
     assert.deepEqual(
       await intro.locator('.cases-intro-flow').evaluate(flow => flow.getAnimations({ subtree: true }).map(animation => animation.animationName)),
@@ -436,6 +442,9 @@ test('El consejo de objetos aparece una sola vez entre niveles con la misma etiq
     assert.equal(await tip.isVisible(), false);
     await page.getByRole('button', { name: 'Cerrar tutorial' }).click();
     await tip.waitFor({ state: 'visible' });
+    const tipButton = tip.getByRole('button', { name: 'Entendido' });
+    assert.equal(await tipButton.isDisabled(), true);
+    assert.equal(await tipButton.getAttribute('data-tip-loading'), '');
     const [textColor, outlineColor] = await tip.evaluate(dialog => [
       getComputedStyle(dialog.querySelector('.color-tip-example strong')).backgroundColor,
       getComputedStyle(dialog.querySelector('.clue-object-outline')).stroke,
