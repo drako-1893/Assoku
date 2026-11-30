@@ -233,6 +233,36 @@ button:not(:disabled) { cursor: pointer; }
 .session-hint { color: var(--muted); font-size: .82rem; }
 .session-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 .session-actions .session-primary { background: var(--action); color: var(--action-ink); font-weight: 700; }
+.session-dialog button[data-tip-loading] {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  background: light-dark(#ead8c5, #7d6852);
+  color: var(--action-ink);
+  cursor: wait;
+}
+.session-dialog button[data-tip-loading]::before,
+.session-dialog button[data-tip-loading]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--action);
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: tip-button-load var(--tip-load-duration, 2400ms) linear forwards;
+}
+.session-dialog button[data-tip-loading]::after {
+  inset: auto 0 0;
+  z-index: 1;
+  height: 3px;
+  background: light-dark(var(--accent), #fff3d4);
+}
+@keyframes tip-button-load {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
 #login-dialog button:disabled, #register-dialog button:disabled { opacity: .65; cursor: wait; }
 .session-dialog [data-play-guest] { margin-top: .25rem; }
 @media (hover: hover) {

@@ -1,4 +1,5 @@
 import { gameProgress } from "../shared/progress.js";
+import { openTipDialog } from "../shared/tip-dialog.js";
 
 export function showLevelTips(tags) {
   const pending = [...document.querySelectorAll("dialog[data-level-tag]")]
@@ -22,7 +23,7 @@ export function showLevelTips(tags) {
         // The tip is still available when browser storage is disabled.
       }
 
-      tip.showModal();
+      openTipDialog(tip);
       try {
         localStorage.setItem(key, "1");
       } catch {
