@@ -1,0 +1,220 @@
+{
+  "version": 2,
+  "type": "clasico",
+  "id": "jaque-al-descubierto",
+  "order": 71,
+  "release": "1.5.0",
+  "title": "Jaque al descubierto",
+  "description": "Al retirarse la cortina de peones del ala oeste, el Rey blanco quedó expuesto en la esquina inferior izquierda. Reconstruye la maniobra.",
+  "difficulty": "easy",
+  "size": 8,
+  "cover": "peon-ajedrez.svg",
+  "theme": "chess",
+  "tags": [
+    "reglas-del-caso"
+  ],
+  "rooms": [
+    {
+      "id": "A",
+      "name": "Tablero",
+      "floor": "damero-ajedrez",
+      "color": "#d8bf9b",
+      "obstacle_asset": "peon-ajedrez"
+    }
+  ],
+  "room_types": [],
+  "room_map": [
+    "AAAAAAAA",
+    "AAAAAAAA",
+    "AAAAAAAA",
+    "AAAAAAAA",
+    "AAAAAAAA",
+    "AAAAAAAA",
+    "AAAAAAAA",
+    "AAAAAAAA"
+  ],
+  "tiles": [
+    "....#...",
+    ".....#..",
+    "#.......",
+    "......#.",
+    "........",
+    "..#.....",
+    "....#...",
+    "........"
+  ],
+  "scenery": [
+    {
+      "asset": "peon-ajedrez",
+      "row": 1,
+      "column": 5
+    },
+    {
+      "asset": "torre-ajedrez",
+      "row": 2,
+      "column": 6
+    },
+    {
+      "asset": "peon-ajedrez",
+      "row": 3,
+      "column": 1
+    },
+    {
+      "asset": "peon-ajedrez",
+      "row": 4,
+      "column": 7
+    },
+    {
+      "asset": "peon-ajedrez",
+      "row": 6,
+      "column": 3
+    },
+    {
+      "asset": "torre-ajedrez",
+      "row": 7,
+      "column": 5
+    }
+  ],
+  "participants": [
+    {
+      "name": "Alfil blanco",
+      "initial": "A",
+      "color": "#f6e5c4",
+      "piece": "white-bishop",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 1
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "torre-ajedrez"
+        }
+      ]
+    },
+    {
+      "name": "Alfil negro",
+      "initial": "B",
+      "color": "#c9b3f5",
+      "piece": "black-bishop",
+      "clues": [
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "peon-ajedrez"
+        },
+        {
+          "kind": "chess_capture",
+          "person": "A"
+        }
+      ]
+    },
+    {
+      "name": "Caballo blanco",
+      "initial": "C",
+      "color": "#a8e6cf",
+      "piece": "white-knight",
+      "clues": [
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "peon-ajedrez"
+        },
+        {
+          "kind": "chess_capture",
+          "person": "B"
+        }
+      ]
+    },
+    {
+      "name": "Caballo negro",
+      "initial": "D",
+      "color": "#f5a6b8",
+      "piece": "black-knight",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 6
+        },
+        {
+          "kind": "chess_capture",
+          "person": "E"
+        }
+      ]
+    },
+    {
+      "name": "Reina blanca",
+      "initial": "E",
+      "color": "#ffe08a",
+      "piece": "white-queen",
+      "clues": [
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "torre-ajedrez"
+        },
+        {
+          "kind": "south",
+          "person": "F"
+        }
+      ]
+    },
+    {
+      "name": "Reina negra",
+      "initial": "F",
+      "color": "#9bc9f5",
+      "piece": "black-queen",
+      "clues": [
+        {
+          "kind": "column",
+          "number": 8
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "peon-ajedrez"
+        }
+      ]
+    },
+    {
+      "name": "Rey negro",
+      "initial": "G",
+      "color": "#f5be91",
+      "piece": "black-king",
+      "clues": [
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "peon-ajedrez"
+        },
+        {
+          "kind": "northwest",
+          "person": "E"
+        }
+      ]
+    },
+    {
+      "name": "Rey blanco",
+      "initial": "H",
+      "color": "#d4e89e",
+      "piece": "white-king",
+      "clues": null
+    }
+  ],
+  "rules": [
+    {
+      "kind": "chess_check"
+    }
+  ],
+  "solution": {
+    "A": 5,
+    "B": 12,
+    "C": 22,
+    "D": 41,
+    "E": 51,
+    "F": 31,
+    "G": 34,
+    "H": 56
+  }
+}

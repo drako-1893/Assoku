@@ -8,14 +8,16 @@ export function portraitLayerUrl(sex, layer, number) {
   return portraitAssetUrl(`${sex}-${layer}-${number}`);
 }
 
-function composePortrait(sex, base, clothes, hair, { outfit, helmet } = {}, viewBox = "0 0 120 140") {
+function composePortrait(sex, base, clothes, hair, { outfit, helmet, piece } = {}, viewBox = "0 0 120 140") {
   const portrait = document.createElementNS(svgNamespace, "svg");
   portrait.setAttribute("class", "character-portrait");
   portrait.setAttribute("viewBox", viewBox);
   portrait.setAttribute("aria-hidden", "true");
 
-  const layers = [`${sex}-base-${base}`, outfit ? `outfit-${outfit}` : `${sex}-clothes-${clothes}`, `${sex}-hair-${hair}`];
-  if (helmet) layers.push(`helmet-${helmet}`);
+  const layers = piece
+    ? [`piece-${piece}`]
+    : [`${sex}-base-${base}`, outfit ? `outfit-${outfit}` : `${sex}-clothes-${clothes}`, `${sex}-hair-${hair}`];
+  if (!piece && helmet) layers.push(`helmet-${helmet}`);
   for (const stem of layers) {
     const id = `portrait-${stem}`;
     const embedded = document.getElementById(id);

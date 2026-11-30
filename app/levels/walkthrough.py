@@ -8,6 +8,8 @@ from .models import (
     DIRECTION_ORDER,
     SEATED_TILES,
     AccompaniedRule,
+    ChessCaptureClue,
+    ChessCheckRule,
     ColumnDistanceClue,
     CompanyClue,
     DirectionClue,
@@ -62,6 +64,7 @@ class Walkthrough:
         }
         self.seats = {(y, x) for y, x in self.free if level.tiles[y][x] in SEATED_TILES}
         self.room_rules = [rule for rule in level.rules if isinstance(rule, (RoomCountRule, EmptyRoomsRule, AccompaniedRule))]
+        self.chess_check = any(isinstance(rule, ChessCheckRule) for rule in level.rules)
         self.relatives = [
             (initial, clue) for initial, p in self.people.items()
             for clue in p.clues or () if isinstance(clue, PersonClue)
@@ -101,7 +104,20 @@ class Walkthrough:
         possible = [person for person, options in domains.items() if options & cells]
         return forced, possible
 
-    def apply_pair(self, domains: Domains, first: str, clue: CompanyClue | ColumnDistanceClue) -> Iterator[str]:
+    def apply_pair(self, domains: Domains, first: str, clue: CompanyClue | ColumnDistanceClue | ChessCaptureClue) -> Iterator[str]:
+        second = clue.person
+        if isinstance(clue, ChessCaptureClue):
+            reason = f"{self.name(first)} podría capturar a {self.name(second)}"
+            first_allowed = {
+                cell for cell in domains[first]
+                if any(self.level.can_chess_capture(first, cell, target) for target in domains[second])
+            }
+            second_allowed = {
+                target for target in domains[second]
+                if any(self.level.can_chess_capture(first, cell, target) for cell in domains[first])
+            }
+            yield from self.narrow_together(domains, iter(((first, first_allowed), (second, second_allowed))), reason)
+            return
         second = clue.person
         if isinstance(clue, ColumnDistanceClue):
             distance = {1: "una columna", 2: "dos columnas"}.get(clue.distance, f"{clue.distance} columnas")
@@ -306,7 +322,7 @@ class Walkthrough:
             yield from self.apply_room_rules(domains)
 
             for zone, cells in self.room_cells.items():
-                if self.victim is None or not domains[self.victim] & cells:
+                if self.victim is None or self.chess_check or not domains[self.victim] & cells:
                     continue
                 others = [d for p, d in domains.items() if p != self.victim]
                 forced_in = sum(d <= cells for d in others)
@@ -375,6 +391,17 @@ class Walkthrough:
         if {p: y * self.level.size + x for p, (y, x) in result.items()} != self.level.solution:
             raise ValueError(f"{self.level.id}: el recorrido deduce una solución distinta de la guardada.")
         if self.level.is_case_scene:
+            return steps
+        if self.chess_check:
+            companion = self.level.victim_companions()[0].initial
+            steps.append(SolutionStep(
+                title="Resuelve el caso",
+                text=explain(
+                    f"{self.name(companion)} era la única pieza rival que amenazaba en jaque a {self.name(self.victim)}",
+                    f"{self.name(companion)} es culpable",
+                ),
+                positions=self.confirmed(domains),
+            ))
             return steps
         y, x = result[self.victim]
         zone = self.level.room_map[y][x]

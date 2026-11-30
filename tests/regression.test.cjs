@@ -133,6 +133,7 @@ test('El Cóndor muestra el plano del avión y resuelve las tres escenas de cola
     const map = plane.getByRole('region', { name: 'Plano del avión' });
     const sectors = map.locator('.map-sector');
     await open(page, app.origin, '/cases');
+    await page.locator('#cases-intro-dialog').getByRole('button', { name: 'Entendido' }).click();
     await plane.getByRole('link', { name: 'Iniciar caso' }).waitFor();
     assert.equal(await sectors.count(), 3);
     assert.match(await map.locator('.map-plane').evaluate(node => getComputedStyle(node).backgroundImage), /condor-avion\.svg/);
@@ -210,6 +211,11 @@ test('El plano del Alción mantiene ocultas las escenas y las descubre en orden'
     await page.getByRole('link', { name: 'Casos', exact: true }).click();
     const intro = page.locator('#cases-intro-dialog');
     await intro.waitFor({ state: 'visible' });
+    const introButton = intro.getByRole('button', { name: 'Entendido' });
+    assert.equal(await introButton.isDisabled(), true);
+    assert.equal(await introButton.getAttribute('data-tip-loading'), '');
+    await page.keyboard.press('Escape');
+    assert.equal(await intro.isVisible(), true);
     assert.equal(await intro.getByRole('heading', { name: '¿Qué son los casos?' }).count(), 1);
     assert.deepEqual(
       await intro.locator('.cases-intro-flow').evaluate(flow => flow.getAnimations({ subtree: true }).map(animation => animation.animationName)),
@@ -436,6 +442,9 @@ test('El consejo de objetos aparece una sola vez entre niveles con la misma etiq
     assert.equal(await tip.isVisible(), false);
     await page.getByRole('button', { name: 'Cerrar tutorial' }).click();
     await tip.waitFor({ state: 'visible' });
+    const tipButton = tip.getByRole('button', { name: 'Entendido' });
+    assert.equal(await tipButton.isDisabled(), true);
+    assert.equal(await tipButton.getAttribute('data-tip-loading'), '');
     const [textColor, outlineColor] = await tip.evaluate(dialog => [
       getComputedStyle(dialog.querySelector('.color-tip-example strong')).backgroundColor,
       getComputedStyle(dialog.querySelector('.clue-object-outline')).stroke,
@@ -796,8 +805,66 @@ test('El catálogo original de Recursos abre para un administrador', async () =>
     assert.match(await page.getByRole('link', { name: 'Contenedor aéreo', exact: true }).getAttribute('href'), /condor-contenedor\.svg$/);
     assert.match(await page.getByRole('link', { name: 'Piso de carga aérea', exact: true }).getAttribute('href'), /suelo-piso-carga-aerea\.svg$/);
     assert.match(await page.getByRole('link', { name: 'Gorra de comandante', exact: true }).getAttribute('href'), /helmet-condor-gorra\.svg$/);
+    assert.match(await page.getByRole('link', { name: 'Peón', exact: true }).getAttribute('href'), /peon-ajedrez\.svg$/);
+    assert.match(await page.getByRole('link', { name: 'Torre', exact: true }).getAttribute('href'), /torre-ajedrez\.svg$/);
+    assert.match(await page.getByRole('link', { name: 'Damero de ajedrez', exact: true }).getAttribute('href'), /suelo-damero-ajedrez\.svg$/);
   } finally {
     await context.close();
     await accounts.close();
+  }
+});
+
+test('El nivel de ajedrez renderiza el damero, las piezas, las pistas de captura y el cierre por jaque', async () => {
+  const level = catalog.find(item => item.id === 'el-ultimo-jaque');
+  assert(level);
+  const { participants, solution } = require(`../levels/clasico/${level.id}.json`);
+  const context = await player(browser);
+  try {
+    const page = await context.newPage();
+    await open(page, app.origin, '/levels');
+    const pack = page.locator('#chess-package');
+    await pack.waitFor();
+    assert.match(await pack.locator('#chess-package-icon').getAttribute('src'), /paquete-ajedrez\.svg$/);
+    assert.equal(await pack.locator('#chess-package-total').textContent(), '10');
+    assert.equal(await pack.locator('#chess-package-solved').textContent(), '0');
+    assert.equal(await pack.locator('.level-card').count(), 10);
+    await pack.locator('.level-package-header').click();
+    assert.equal(await pack.evaluate(node => node.open), true);
+    await open(page, app.origin, level.url);
+    await page.locator('dialog[data-level-tag="reglas-del-caso"]').getByRole('button', { name: 'Entendido' }).click();
+    await page.locator('.board-viewport.chess-board').waitFor();
+    assert.equal(await page.locator('#cells .cell[data-checker="light"]').count(), 32);
+    assert.equal(await page.locator('#cells .cell[data-checker="dark"]').count(), 32);
+    assert.equal(await page.locator('#room-labels .room-label').count(), 0);
+    assert.match(await page.locator('#case-rules-list').textContent(), /amenaza en jaque al Rey blanco/);
+
+    const portraitLayers = await page.locator('#people .person').evaluateAll(cards => Object.fromEntries(cards.map(card => [
+      card.querySelector('.person-name-text').textContent,
+      [...card.querySelectorAll('.portrait .character-portrait use')].map(layer => layer.getAttribute('href')),
+    ])));
+    for (const { name, piece } of participants) {
+      assert.deepEqual(portraitLayers[name], [`#portrait-piece-${piece}`]);
+    }
+    assert.match(await page.locator('#people').textContent(), /Podría capturar a Alfil blanco \(A\)\./);
+    assert.match(await page.locator('#people').textContent(), /Podría capturar a Alfil negro \(B\)\./);
+    assert.match(await page.locator('#people').textContent(), /Podría capturar a Reina blanca \(E\)\./);
+    assert.match(await page.locator('#people').textContent(), /Al este de Reina negra \(F\)\./);
+    assert.match(await page.locator('#people').textContent(), /Al suroeste de Reina blanca \(E\)\./);
+
+    for (const person of participants) {
+      const name = page.locator('.person-name-text', { hasText: new RegExp(`^${person.name}$`) });
+      await page.locator('#people .person').filter({ has: name }).click();
+      const index = solution[person.initial];
+      const row = Math.floor(index / level.size) + 1;
+      const column = 'ABCDEFGH'[index % level.size];
+      await page.locator(`#cells button[aria-label^="Fila ${row}, columna ${column}."]`).press('Shift+Enter');
+    }
+    await page.locator('#check').click();
+    await page.getByRole('heading', { name: 'Caso resuelto' }).waitFor();
+    assert.equal(await page.locator('#check-message').textContent(), 'Amenazaba al rey en jaque.');
+    assert.equal(await page.locator('#check-culprit figcaption strong').textContent(), 'Caballo negro');
+    assert.equal(await page.locator('#check-victim figcaption strong').textContent(), 'Rey blanco');
+  } finally {
+    await context.close();
   }
 });

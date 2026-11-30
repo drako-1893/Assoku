@@ -94,7 +94,8 @@ export function clueHighlights(clues, peopleByInitial) {
 
 export function clueParts(clue, rooms, peopleByInitial, roomTypes = []) {
   // Odd-indexed parts are emphasized in the roster.
-  const personName = peopleByInitial.get(clue.person)?.name;
+  const target = peopleByInitial.get(clue.person);
+  const personName = target?.piece ? `${target.name} (${target.initial})` : target?.name;
   switch (clue.kind) {
     case "row": return ["Estaba en la ", `fila ${clue.number}`, "."];
     case "column": return ["Estaba en la ", `columna ${columnLabel(clue.number - 1)}`, "."];
@@ -113,6 +114,7 @@ export function clueParts(clue, rooms, peopleByInitial, roomTypes = []) {
     }
     case "same_room": return ["Estaba en la misma sala que ", personName, "."];
     case "alone_with": return ["Estaba a solas con ", personName, "."];
+    case "chess_capture": return ["Podría capturar a ", personName, "."];
     default: return ["Estaba al ", directions[clue.kind], " de ", personName, "."];
   }
 }
@@ -157,6 +159,9 @@ function ruleText(rule, rooms) {
   }
   if (rule.kind === "everyone_accompanied") {
     return "Toda persona compartía su sala con al menos otra.";
+  }
+  if (rule.kind === "chess_check") {
+    return "El culpable es la única pieza rival que amenaza en jaque al Rey blanco.";
   }
   if (rule.count === 0) return "Nadie estaba sentado.";
   if (rule.count === 1) return "Solo una persona estaba sentada.";

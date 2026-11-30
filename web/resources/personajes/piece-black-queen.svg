@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140">
+  <title>Reina negra</title>
+  <g stroke="#221926" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Tronco torneado inferior -->
+    <path d="M20 134c5-14 11-26 15-38h50c4 12 10 24 15 38Z" fill="#463d52"/>
+    <path d="M62 96h23c4 12 10 24 15 38H74c-4-13-8-25-12-38Z" fill="#322b3c" stroke="none"/>
+    <path d="M31 130c4-11 8-21 11-31" fill="none" stroke="#7d708f" stroke-width="3.2"/>
+
+    <!-- Doble collarín 3D en picado -->
+    <path d="M28 97c0-4.8 14.3-8.6 32-8.6s32 3.8 32 8.6v4.5c0 4.8-14.3 8.6-32 8.6s-32-3.8-32-8.6Z" fill="#2f2838"/>
+    <ellipse cx="60" cy="96.5" rx="32" ry="8.2" fill="#584e66"/>
+    <path d="M35 90.5c0-3.8 11.2-6.8 25-6.8s25 3 25 6.8v3.5c0 3.8-11.2 6.8-25 6.8s-25-3-25-6.8Z" fill="#8c6c3b"/>
+    <ellipse cx="60" cy="90" rx="25" ry="6.4" fill="#c79e59"/>
+
+    <!-- Cúpula interior y corona de la Reina -->
+    <ellipse cx="60" cy="52" rx="24" ry="9" fill="#8c6c3b"/>
+    <path d="M36 52c0-10 10.7-17 24-17s24 7 24 17Z" fill="#b8904d"/>
+    <path d="M35 88c-4-14-7-28-6-41l13 11 8-16 10 14 10-14 8 16 13-11c1 13-2 27-6 41-8 5-42 5-50 0Z" fill="#584e66"/>
+    <path d="M60 52l10-14 8 16 13-11c1 13-2 27-6 41-6 3.8-20 4.8-31 4.2 5-11 6-24 6-36.2Z" fill="#3d3548" stroke="none"/>
+    <path d="M35 88c-4-14-7-28-6-41l13 11 8-16 10 14 10-14 8 16 13-11c1 13-2 27-6 41-8 5-42 5-50 0Z" fill="none"/>
+    <path d="M39 83c-2-10-4-20-4-29" fill="none" stroke="#8d80a1" stroke-width="2.8"/>
+    <path d="M37 82c14 5 32 5 46 0" fill="none" stroke="#2f2838" stroke-width="2"/>
+
+    <!-- Perlas y remate superior -->
+    <circle cx="28" cy="43" r="4.2" fill="#c79e59"/>
+    <circle cx="49" cy="38" r="4.5" fill="#c79e59"/>
+    <circle cx="71" cy="38" r="4.5" fill="#c79e59"/>
+    <circle cx="92" cy="43" r="4.2" fill="#c79e59"/>
+    <circle cx="60" cy="27" r="6.8" fill="#c79e59"/>
+    <path d="M56.5 24a4.2 4.2 0 0 1 5-1.5" fill="none" stroke="#f0d59c" stroke-width="1.8"/>
+  </g>
+</svg>
