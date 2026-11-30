@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <g stroke="#392a3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Base de tablero en perspectiva -->
+    <rect x="6" y="42" width="52" height="16" rx="4" fill="#593e2e"/>
+    <rect x="9" y="40" width="23" height="13" rx="2" fill="#ead5b7"/>
+    <rect x="32" y="40" width="23" height="13" rx="2" fill="#7c5a46"/>
+
+    <!-- Rey blanco (izquierda) -->
+    <path d="M14 45c2-8 5-15 8-21h12c3 6 6 13 8 21Z" fill="#ead5b7"/>
+    <ellipse cx="28" cy="24" rx="10" ry="3.2" fill="#f0c869"/>
+    <path d="M18 24 15 13l6 4 7-6 7 6 6-4-3 11Z" fill="#f0c869"/>
+    <path d="M28 5v6M25 8h6" fill="none" stroke-width="2.2"/>
+
+    <!-- Caballo negro (derecha) -->
+    <path d="M31 48c-1-11 1-21 7-29l2-7 5 4 4-4 1 6c5 2 9 6 11 11 1 2 0 5-3 5l-7 2 5 2c2 1 1 4-1 5-4 1-9 0-12-3-1 4 3 8 6 12-6 2-13 2-18 0Z" fill="#4f4659"/>
+    <path d="M35 45c-1-9 1-18 6-25" fill="none" stroke="#8d80a1" stroke-width="1.8"/>
+    <circle cx="45" cy="22" r="1.4" fill="#f0d59c" stroke="none"/>
+    <ellipse cx="40" cy="48" rx="12" ry="3.2" fill="#3b3345"/>
+  </g>
+</svg>

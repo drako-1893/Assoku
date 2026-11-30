@@ -47,6 +47,8 @@ export function mountWalkthrough(level, loadWalkthrough) {
         const tile = level.tiles[row][column];
         if (tile === "~") applyFloor(cell, "agua");
         else applyFloor(cell, room.floor, room.color);
+
+        if (room.floor === "damero-ajedrez") cell.dataset.checker = (row + column) % 2 ? "dark" : "light";
         cell.classList.toggle("is-blocked", tile === "#");
         cell.classList.toggle("room-edge-top", level.room_map[row - 1]?.[column] === "-");
         cell.classList.toggle("room-edge-left", level.room_map[row][column - 1] === "-");

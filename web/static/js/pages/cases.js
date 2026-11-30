@@ -2,6 +2,7 @@ import { draftKey, readDraft } from "../shared/drafts.js";
 import { pageLoadingFinished } from "../shared/loading.js";
 import { gameProgress } from "../shared/progress.js";
 import { mountSession } from "../shared/session.js";
+import { openTipDialog } from "../shared/tip-dialog.js";
 import { drawShipPlan } from "./ship-plan.js";
 
 const packages = document.querySelector("#case-packages");
@@ -28,7 +29,7 @@ function showCasesIntro() {
     // The intro is still available when browser storage is disabled.
   }
 
-  introDialog.showModal();
+  openTipDialog(introDialog);
   try {
     localStorage.setItem(key, "1");
   } catch {

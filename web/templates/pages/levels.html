@@ -40,6 +40,23 @@
 
   <p id="catalog-status" role="status">Cargando niveles…</p>
   <ol id="level-grid" class="level-grid" role="list" aria-label="Niveles"></ol>
+  <details id="chess-package" class="level-package" hidden>
+    <summary class="level-package-header">
+      <span class="level-package-icon" aria-hidden="true">
+        <img id="chess-package-icon" alt="">
+      </span>
+      <span class="level-package-info">
+        <span class="level-package-badge">Paquete temático · Ajedrez</span>
+        <strong class="level-package-title">Torneo de Ajedrez</strong>
+        <span class="level-package-description">Diez duelos sobre el damero con capturas y desenlace por jaque al rey.</span>
+      </span>
+      <span class="level-package-meta">
+        <span class="level-package-progress"><strong id="chess-package-solved">0</strong> / <span id="chess-package-total">0</span> resueltos</span>
+        <span class="level-package-toggle">Abrir paquete</span>
+      </span>
+    </summary>
+    <ol id="chess-level-grid" class="level-grid level-package-grid" role="list" aria-label="Paquete de ajedrez"></ol>
+  </details>
   $card
 </main>
 $session_dialogs

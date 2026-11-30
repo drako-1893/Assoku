@@ -72,6 +72,15 @@
     #936956;
   box-shadow: 0 0 0 2px #c49a73, 0 0 0 5px #59404d;
 }
+.board-viewport.chess-board {
+  border-radius: .65rem;
+  background: linear-gradient(135deg, #4b352a, #37261e);
+  box-shadow: 0 0 0 2px #d8bf9b, 0 0 0 5px #3c2920;
+}
+.board-viewport.chess-board :is(.column-labels, .row-labels) {
+  color: #f3e2c7;
+  font-weight: 700;
+}
 .board-viewport.plane-board {
   border-radius: .85rem;
   background:

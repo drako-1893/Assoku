@@ -201,11 +201,16 @@
       {"id":"estuche-gira","name":"Caja de equipo","role":"obstacle","size":[2,1],"clueLabel":"una caja de equipo"},
       {"id":"espejo-camerino","name":"Espejo de camerino","role":"obstacle","clueLabel":"un espejo de camerino"},
       {"id":"luces-escenario","name":"Luces de escenario","role":"obstacle","size":[3,1],"clueLabel":"unas luces de escenario"}
+    ],
+    "Ajedrez": [
+      {"id":"peon-ajedrez","name":"Peón","role":"obstacle","clueLabel":"un peón"},
+      {"id":"torre-ajedrez","name":"Torre","role":"obstacle","clueLabel":"una torre"}
     ]
   },
   "floorTextures": [
     {"id":"piso-carga-aerea","name":"Piso de carga aérea","color":"#73828b"},
     {"id":"moqueta-cabina","name":"Moqueta de cabina aérea","color":"#4f657c"},
+    {"id":"damero-ajedrez","name":"Damero de ajedrez","color":"#d8bf9b"},
     {"id":"tablon-ferroviario","name":"Tablón ferroviario","color":"#b78353"},
     {"id":"hierro-remachado","name":"Hierro remachado","color":"#757770"},
     {"id":"arena","name":"Arena","color":"#b99669"},

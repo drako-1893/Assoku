@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140">
+  <title>Alfil blanco</title>
+  <g stroke="#392a3c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Tronco torneado inferior -->
+    <path d="M21 134c5-14 11-26 15-38h48c4 12 10 24 15 38Z" fill="#d9be9c"/>
+    <path d="M62 96h22c4 12 10 24 15 38H74c-4-13-8-25-12-38Z" fill="#bda07c" stroke="none"/>
+    <path d="M32 130c4-11 8-21 11-31" fill="none" stroke="#f2e1c9" stroke-width="3.2"/>
+
+    <!-- Doble collarín 3D en picado -->
+    <path d="M29 97c0-4.6 13.9-8.4 31-8.4s31 3.8 31 8.4v4.5c0 4.6-13.9 8.4-31 8.4s-31-3.8-31-8.4Z" fill="#b89872"/>
+    <ellipse cx="60" cy="96.5" rx="31" ry="8" fill="#ead5b7"/>
+    <path d="M36 90c0-3.6 10.7-6.5 24-6.5s24 2.9 24 6.5v3.5c0 3.6-10.7 6.5-24 6.5s-24-2.9-24-6.5Z" fill="#c79e52"/>
+    <ellipse cx="60" cy="89.5" rx="24" ry="6.2" fill="#f0c869"/>
+
+    <!-- Mitra 3D del Alfil con muesca tallada -->
+    <path d="M36 88c-6-20 1-44 24-58 11 7 18 17 22 28l-13 9 15-2c1 8 0 16-4 23-8 4.8-36 4.8-44 0Z" fill="#ead5b7"/>
+    <path d="M60 30c11 7 18 17 22 28l-13 9 15-2c1 8 0 16-4 23-5 3-16 4.2-26 3.8 6-16 8-38 6-61.8Z" fill="#d1b48e" stroke="none"/>
+    <path d="M82 58 69 67l15-2Z" fill="#a88964"/>
+    <path d="M36 88c-6-20 1-44 24-58 11 7 18 17 22 28l-13 9 15-2c1 8 0 16-4 23-8 4.8-36 4.8-44 0Z" fill="none"/>
+    <path d="M41 81c-3-16 2-33 15-44" fill="none" stroke="#fbf1e1" stroke-width="3"/>
+
+    <!-- Esfera de remate superior -->
+    <circle cx="60" cy="24" r="6.2" fill="#f0c869"/>
+    <path d="M57 21.5a3.8 3.8 0 0 1 4.5-1.2" fill="none" stroke="#fff7df" stroke-width="1.6"/>
+  </g>
+</svg>
