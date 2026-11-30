@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Tablón ferroviario</title>
+  <rect width="32" height="32" fill="#a97b60"/>
+  <path d="M0 0h32v8H0zm0 16h32v8H0z" fill="#b98c6c"/>
+  <path d="M-1 .4h34m-34 8h34m-34 8h34m-34 8h34M8 0v8m15 0v8M12 16v8m8 0v8" fill="none" stroke="#78594e" stroke-width=".75"/>
+  <path d="M-1 1.7h34m-34 8h34m-34 8h34m-34 8h34" fill="none" stroke="#d2a481" stroke-width=".6"/>
+  <path d="M3 4h2m8 1h11M3 13h10m2 7h10M5 29h8m11-1h5" fill="none" stroke="#826051" stroke-width=".65" stroke-linecap="round" opacity=".7"/>
+</svg>

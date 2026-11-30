@@ -1,0 +1,375 @@
+{
+  "version": 2,
+  "type": "caso",
+  "release": "1.4.0",
+  "id": "cobre-bodega",
+  "order": 55,
+  "title": "Bodega",
+  "description": "12:09 · Se oyó un golpe en la bodega. Minutos después encontraron a Mateo Rivas bajo una caja volcada. Reconstruye dónde estaban los cargadores cuando sonó el golpe.",
+  "difficulty": "easy",
+  "theme": "train",
+  "size": 8,
+  "cover": "cobre-gato.svg",
+  "rooms": [
+    {
+      "id": "A",
+      "name": "Báscula y estiba",
+      "floor": "tablon-ferroviario",
+      "color": "#b58159"
+    },
+    {
+      "id": "B",
+      "name": "Puerta de carga",
+      "floor": "tablon-ferroviario",
+      "color": "#b36f52"
+    },
+    {
+      "id": "C",
+      "name": "Rincón de herramientas",
+      "floor": "tablon-ferroviario",
+      "color": "#a68a63"
+    }
+  ],
+  "room_map": [
+    "AAAABBB-",
+    "AAAABBBB",
+    "AAAABBBB",
+    "AAAABBBB",
+    "AAAABBBB",
+    "AAAACCCC",
+    "AAAACCCC",
+    "-AAACCCC"
+  ],
+  "tiles": [
+    "####.#.-",
+    "#......#",
+    "..B..#.#",
+    "#......#",
+    "..#....#",
+    "SS#.##..",
+    ".#..#.SS",
+    "-#.....#"
+  ],
+  "scenery": [
+    {
+      "asset": "cobre-bascula",
+      "row": 2,
+      "column": 1
+    },
+    {
+      "asset": "cobre-caja",
+      "row": 5,
+      "column": 3
+    },
+    {
+      "asset": "cobre-taburete",
+      "row": 6,
+      "column": 1
+    },
+    {
+      "asset": "cobre-taburete",
+      "row": 6,
+      "column": 2
+    },
+    {
+      "asset": "cobre-gato",
+      "row": 4,
+      "column": 8
+    },
+    {
+      "asset": "cobre-escritorio",
+      "row": 1,
+      "column": 6
+    },
+    {
+      "asset": "cobre-taburete",
+      "row": 7,
+      "column": 8
+    },
+    {
+      "asset": "cobre-taburete",
+      "row": 7,
+      "column": 7
+    },
+    {
+      "asset": "cobre-banco",
+      "row": 3,
+      "column": 3
+    },
+    {
+      "asset": "cobre-carbon",
+      "row": 1,
+      "column": 1
+    },
+    {
+      "asset": "cobre-cajon-carga",
+      "row": 8,
+      "column": 8
+    },
+    {
+      "asset": "barril",
+      "row": 3,
+      "column": 8
+    },
+    {
+      "asset": "cobre-sacos",
+      "row": 1,
+      "column": 2
+    },
+    {
+      "asset": "cobre-cajon-carga",
+      "row": 1,
+      "column": 3
+    },
+    {
+      "asset": "cobre-cajon-carga",
+      "row": 1,
+      "column": 4
+    },
+    {
+      "asset": "cobre-cajon-carga",
+      "row": 2,
+      "column": 8
+    },
+    {
+      "asset": "cobre-carretilla",
+      "row": 3,
+      "column": 6
+    },
+    {
+      "asset": "barril",
+      "row": 4,
+      "column": 1
+    },
+    {
+      "asset": "barril",
+      "row": 5,
+      "column": 8
+    },
+    {
+      "asset": "cobre-sacos",
+      "row": 6,
+      "column": 3
+    },
+    {
+      "asset": "banco-trabajo",
+      "row": 6,
+      "column": 5
+    },
+    {
+      "asset": "caja-herramientas",
+      "row": 7,
+      "column": 5
+    },
+    {
+      "asset": "cobre-sacos",
+      "row": 8,
+      "column": 2
+    },
+    {
+      "asset": "cobre-cajon-carga",
+      "row": 7,
+      "column": 2
+    }
+  ],
+  "architecture": [
+    {
+      "row": 4,
+      "column": 4,
+      "side": "east",
+      "kind": "opening"
+    },
+    {
+      "row": 5,
+      "column": 7,
+      "side": "south",
+      "kind": "door"
+    }
+  ],
+  "case_resolution": {
+    "kind": "lead",
+    "text": "La caja cayó después del golpe. La palanca hallada bajo la lona tiene sangre y encaja con la herida. Junto a ella estaba el precinto 17.",
+    "evidence": {
+      "title": "Palanca del gato y precinto 17",
+      "format": "train-jack"
+    }
+  },
+  "rules": [],
+  "participants": [
+    {
+      "name": "Amalia Cruz",
+      "initial": "A",
+      "sex": "female",
+      "color": "#e9b38b",
+      "outfit": "cobre-panuelo",
+      "helmet": "cobre-sombrero",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 2
+        },
+        {
+          "kind": "room",
+          "room": "A"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "cobre-bascula"
+        }
+      ]
+    },
+    {
+      "name": "Bruno Gil",
+      "initial": "B",
+      "sex": "male",
+      "color": "#b5d7cb",
+      "outfit": "cobre-chaleco",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 5
+        },
+        {
+          "kind": "room",
+          "room": "A"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "cobre-caja"
+        }
+      ]
+    },
+    {
+      "name": "Celia Paz",
+      "initial": "C",
+      "sex": "female",
+      "color": "#efc978",
+      "outfit": "cobre-chaleco",
+      "helmet": "cobre-sombrero",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 6
+        },
+        {
+          "kind": "room",
+          "room": "A"
+        },
+        {
+          "kind": "on",
+          "object": "S",
+          "asset": "cobre-taburete"
+        }
+      ]
+    },
+    {
+      "name": "Darío Mena",
+      "initial": "D",
+      "sex": "male",
+      "color": "#b9b3dd",
+      "outfit": "cobre-panuelo",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 4
+        },
+        {
+          "kind": "room",
+          "room": "B"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "cobre-gato"
+        }
+      ]
+    },
+    {
+      "name": "Eva Lazo",
+      "initial": "E",
+      "sex": "female",
+      "color": "#e4a3a4",
+      "outfit": "cobre-chaleco",
+      "helmet": "cobre-sombrero",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 1
+        },
+        {
+          "kind": "room",
+          "room": "B"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "cobre-escritorio"
+        }
+      ]
+    },
+    {
+      "name": "Félix Mora",
+      "initial": "F",
+      "sex": "male",
+      "color": "#94c3d4",
+      "outfit": "cobre-chaleco",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 7
+        },
+        {
+          "kind": "room",
+          "room": "C"
+        },
+        {
+          "kind": "on",
+          "object": "S",
+          "asset": "cobre-taburete"
+        }
+      ]
+    },
+    {
+      "name": "Gala Ruiz",
+      "initial": "G",
+      "sex": "female",
+      "color": "#a9cb8d",
+      "outfit": "cobre-panuelo",
+      "helmet": "cobre-sombrero",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 3
+        },
+        {
+          "kind": "room",
+          "room": "A"
+        },
+        {
+          "kind": "column_distance",
+          "person": "B",
+          "distance": 1
+        }
+      ]
+    },
+    {
+      "name": "Pista",
+      "initial": "Z",
+      "color": "#e6b76d",
+      "clues": null,
+      "is_evidence": true
+    }
+  ],
+  "solution": {
+    "A": 9,
+    "B": 35,
+    "C": 40,
+    "D": 30,
+    "E": 4,
+    "F": 55,
+    "G": 18,
+    "Z": 61
+  }
+}

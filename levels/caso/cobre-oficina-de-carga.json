@@ -1,0 +1,314 @@
+{
+  "version": 2,
+  "type": "caso",
+  "release": "1.4.0",
+  "id": "cobre-oficina-de-carga",
+  "order": 56,
+  "title": "Oficina de carga",
+  "description": "11:54 · Hojas, recibos y bultos pasaron por la oficina antes de la muerte. Reconstruye quién atendía la ventanilla y quién trajo el pesaje de la caja 17.",
+  "difficulty": "easy",
+  "theme": "train",
+  "size": 8,
+  "cover": "cobre-ventanilla.svg",
+  "rooms": [
+    {
+      "id": "A",
+      "name": "Mesa de registro",
+      "floor": "tablon-ferroviario",
+      "color": "#b58159"
+    },
+    {
+      "id": "B",
+      "name": "Ventanilla de recibos",
+      "floor": "tablon-ferroviario",
+      "color": "#b36f52"
+    },
+    {
+      "id": "C",
+      "name": "Archivo de fletes",
+      "floor": "tablon-ferroviario",
+      "color": "#a68a63"
+    }
+  ],
+  "room_map": [
+    "AAAABBB-",
+    "AAAABBBB",
+    "AAAABBBB",
+    "AAAABBBB",
+    "AAAABBBB",
+    "AAAACCCC",
+    "AAAACCCC",
+    "-AAACCCC"
+  ],
+  "tiles": [
+    "..SS...-",
+    ".#......",
+    "....#...",
+    "...#...#",
+    "....BB..",
+    "...#....",
+    "#.....S.",
+    "-.....#."
+  ],
+  "scenery": [
+    {
+      "asset": "cobre-ventanilla",
+      "row": 6,
+      "column": 4
+    },
+    {
+      "asset": "cobre-caja",
+      "row": 2,
+      "column": 2
+    },
+    {
+      "asset": "cobre-taburete",
+      "row": 1,
+      "column": 4
+    },
+    {
+      "asset": "cobre-taburete",
+      "row": 1,
+      "column": 3
+    },
+    {
+      "asset": "cobre-escritorio",
+      "row": 3,
+      "column": 5
+    },
+    {
+      "asset": "cobre-bascula",
+      "row": 8,
+      "column": 7
+    },
+    {
+      "asset": "cobre-banco",
+      "row": 5,
+      "column": 5
+    },
+    {
+      "asset": "cobre-banco",
+      "row": 5,
+      "column": 6
+    },
+    {
+      "asset": "cobre-taburete",
+      "row": 7,
+      "column": 7
+    },
+    {
+      "asset": "cobre-caja",
+      "row": 4,
+      "column": 4
+    },
+    {
+      "asset": "barril",
+      "row": 4,
+      "column": 8
+    },
+    {
+      "asset": "cobre-escritorio",
+      "row": 7,
+      "column": 1
+    }
+  ],
+  "architecture": [
+    {
+      "row": 2,
+      "column": 4,
+      "side": "east",
+      "kind": "opening"
+    },
+    {
+      "row": 5,
+      "column": 6,
+      "side": "south",
+      "kind": "door"
+    }
+  ],
+  "case_resolution": {
+    "kind": "lead",
+    "text": "La caja 17 llevaba la paga. Llegó cerrada, nueve libras más ligera. Mateo pidió retener el tren y enviar copia por la pasajera junto al portaequipajes. El talón identifica la bolsa C-17.",
+    "evidence": {
+      "title": "Talón de la caja 17",
+      "format": "train-freight-slip"
+    }
+  },
+  "rules": [],
+  "participants": [
+    {
+      "name": "Rosa Leal",
+      "initial": "R",
+      "sex": "female",
+      "color": "#e9b38b",
+      "outfit": "cobre-chaleco",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 6
+        },
+        {
+          "kind": "room",
+          "room": "A"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "cobre-ventanilla"
+        }
+      ]
+    },
+    {
+      "name": "Benito Rojas",
+      "initial": "B",
+      "sex": "male",
+      "color": "#b5d7cb",
+      "outfit": "cobre-chaleco",
+      "helmet": "cobre-sombrero",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 2
+        },
+        {
+          "kind": "room",
+          "room": "A"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "cobre-caja"
+        }
+      ]
+    },
+    {
+      "name": "Clara Robles",
+      "initial": "C",
+      "sex": "female",
+      "color": "#efc978",
+      "outfit": "cobre-panuelo",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 1
+        },
+        {
+          "kind": "room",
+          "room": "A"
+        },
+        {
+          "kind": "on",
+          "object": "S",
+          "asset": "cobre-taburete"
+        }
+      ]
+    },
+    {
+      "name": "Tomás Sierra",
+      "initial": "T",
+      "sex": "male",
+      "color": "#b9b3dd",
+      "outfit": "cobre-chaleco",
+      "helmet": "cobre-sombrero",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 3
+        },
+        {
+          "kind": "room",
+          "room": "B"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "cobre-escritorio"
+        }
+      ]
+    },
+    {
+      "name": "Elena Solís",
+      "initial": "E",
+      "sex": "female",
+      "color": "#e4a3a4",
+      "outfit": "cobre-chaleco",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 8
+        },
+        {
+          "kind": "room",
+          "room": "C"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "cobre-bascula"
+        }
+      ]
+    },
+    {
+      "name": "Francisco Vidal",
+      "initial": "F",
+      "sex": "male",
+      "color": "#94c3d4",
+      "outfit": "cobre-panuelo",
+      "helmet": "cobre-sombrero",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 5
+        },
+        {
+          "kind": "room",
+          "room": "B"
+        },
+        {
+          "kind": "on",
+          "object": "B",
+          "asset": "cobre-banco"
+        }
+      ]
+    },
+    {
+      "name": "Gervasio Cano",
+      "initial": "G",
+      "sex": "male",
+      "color": "#a9cb8d",
+      "outfit": "cobre-chaleco",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 7
+        },
+        {
+          "kind": "room",
+          "room": "C"
+        },
+        {
+          "kind": "column_distance",
+          "person": "E",
+          "distance": 1
+        }
+      ]
+    },
+    {
+      "name": "Pista",
+      "initial": "Z",
+      "color": "#e6b76d",
+      "clues": null,
+      "is_evidence": true
+    }
+  ],
+  "solution": {
+    "R": 42,
+    "B": 8,
+    "C": 3,
+    "T": 21,
+    "E": 63,
+    "F": 36,
+    "G": 54,
+    "Z": 25
+  }
+}

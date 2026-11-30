@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140">
+  <title>Chaleco ferroviario</title>
+  <g stroke="#30232d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M45 103Q60 114 75 103l18 5q16 7 18 24H9q2-17 18-24Z" fill="#e5c5a1"/>
+    <path d="m45 103 15 19 15-19 14 4-5 25H36l-5-25Z" fill="#965967"/>
+    <path d="m44 104 16 18 16-18-9 3-7 6-7-6Z" fill="#f1dbba" stroke-width="1.45"/>
+    <path d="M60 122v10m-18-10h8m20 0h8" fill="none" stroke="#62434e" stroke-width="1.45"/>
+    <path d="M65 125h.01m-.01 4h.01" stroke="#eac58a"/>
+  </g>
+</svg>

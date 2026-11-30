@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Caja de caudales</title>
+  <ellipse cx="16" cy="26" rx="11.5" ry="2" fill="#392a3c" opacity=".24"/>
+  <g stroke="#392a3c" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4.5" y="8" width="23" height="19" rx="2" fill="#aa7057"/>
+    <rect x="4" y="5" width="24" height="19" rx="2" fill="#d6a177"/>
+    <path d="M6 10h20M6 16h20M6 22h20" stroke="#a96e57" stroke-width=".8"/>
+    <path d="M7 6h3v18H7zm15 0h3v18h-3z" fill="#efd0a0" stroke-width=".85"/>
+    <rect x="13" y="18" width="6" height="5" rx="1" fill="#809399" stroke-width=".85"/>
+    <path d="M16 20v1" stroke-width=".8"/>
+  </g>
+</svg>

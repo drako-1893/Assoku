@@ -117,6 +117,8 @@ El tipo describe la deducción dominante. **Espacial** se apoya en zonas y objet
 
 ### Objetos y ambientación
 
+Para crear objetos, suelos, vestimentas, accesorios, portadas, mapas o indicios, sigue la [Guía de recursos visuales de Assoku](LevelResourceGuide.md). Incluye referencias del catálogo y comprobaciones a tamaño de juego.
+
 - Dibuja los recursos nuevos en vista cenital o con el mismo picado del tablero. Prioriza una silueta reconocible y conserva solo los rasgos que distinguen el objeto, como el hueco de un flotador, el respaldo de una silla de playa o los deslizadores de una mesa de sonido. Usa nombres cortos que digan lo que el jugador puede reconocer en la casilla.
 - Repite o alinea objetos cuando su función lo pida. Las sillas pueden enmarcar un pasillo de boda y las sillas de playa pueden mirar a la piscina. Usa materiales que sitúen la escena y texturas que se distingan sin tapar la cuadrícula ni las fichas.
 - Revisa el plano en escritorio y en móvil a escala de juego. Comprueba que las salas se lean sin la portada, que los objetos de las pistas se distingan a tamaño de casilla y que los límites, rótulos y huellas se vean también con las fichas colocadas.
@@ -190,6 +192,123 @@ Para nombrar un objeto en una pista, añade su `asset`, por ejemplo `{"kind":"on
 Los cuatro suelos se repiten en ambos ejes. Usa `color` en la sala para teñirlos. Para registrar otro suelo, añade `suelo-<id>.svg`, una entrada en `floorTextures` de `web/static/data/scenery.json` y el ID en `Room.floor`. Comprueba en Recursos que los bordes opuestos coincidan al repetirlo.
 
 En **Recursos → Trajes y cascos** se pueden ver las capas y abrir sus SVG. Los trajes orbitales son `orbital-navegacion`, `orbital-mantenimiento` y `orbital-ciencias`. Los cascos con visores translúcidos son `orbital-cian`, `orbital-ambar` y `orbital-lila`. Puedes combinar cualquier traje con cualquier casco, por ejemplo `{"outfit":"orbital-ciencias","helmet":"orbital-cian"}`.
+
+## Casos con escenas enlazadas
+
+Un **caso** es una investigación compuesta por varios tableros. Cada tablero es una **escena** con su propio reparto y solución. La primera escena presenta el hallazgo que abre la investigación. En cada escena intermedia, una evidencia física aporta un hecho que justifica el siguiente destino. La última conecta los hallazgos e identifica al asesino.
+
+### 1. Dibuja el plano y define el recorrido
+
+Guarda el paquete como `cases/<id-del-caso>.json`. Usa un título y una descripción que planteen la situación sin adelantar los hallazgos. Este es el plano del Alción.
+
+```json
+{
+  "id": "el-ultimo-turno-del-alcion",
+  "title": "La última cita · El arma de la pasarela",
+  "description": "La muerte en el muelle parecía una caída. Reconstruye la guardia de popa para averiguar qué ocurrió.",
+  "map_shape": "ship",
+  "layout": [
+    ["alcion-popa", "alcion-comedor", "alcion-puente"],
+    ["alcion-maquinas", "alcion-camarotes", "alcion-radio"]
+  ],
+  "sequence": [
+    "alcion-popa",
+    "alcion-maquinas",
+    "alcion-comedor",
+    "alcion-camarotes",
+    "alcion-radio",
+    "alcion-puente"
+  ]
+}
+```
+
+- `layout` es un rectángulo de IDs. Pon cada escena una sola vez en la posición que ocupa en el lugar. Todos los tableros del paquete deben tener el mismo tamaño. Usa `-` en los dos mapas de una escena para recortar su perímetro cuando haga falta.
+- `sequence` contiene los mismos IDs en el orden de investigación. Determina la numeración visible y qué escena se desbloquea después de cada solución. Si omites el campo, se recorre `layout` de izquierda a derecha, fila por fila.
+- Usa `map_shape: "ship"` para el casco de barco, `"grid"` para un plano rectangular, `"train"` para un tren en vista cenital o `"plane"` para un avión comercial de tres secciones. El Alción usa dos filas de tres escenas. El Cobre usa una fila de seis, agrupadas de dos en dos desde el vagón trasero hasta la locomotora. El Cóndor usa una fila de tres escenas desde la zona de carga hasta la cabina de mando.
+- En un perfil nuevo solo está disponible la escena 1. Las siguientes aparecen abajo y en el plano como espacios numerados con candado. Su nombre y su tablero se descubren al desbloquearlas.
+
+### 2. Crea el tablero de cada escena
+
+Guarda cada escena en `levels/caso/<id-de-la-escena>.json`, con `"version": 2`, `"type": "caso"` y un `id` igual al nombre del archivo. Cada escena debe pertenecer a un solo paquete. Asigna un `order` único entre todos los niveles del proyecto. Para ordenar las escenas en la pestaña **Casos**, usa `sequence`.
+
+Reutiliza los campos y las pistas del [contrato del motor](#contrato-del-motor-actual). En un tablero de tamaño `N`, diseña `N - 1` personas con pistas de ubicación y añade una ficha **Pista**. En el Alción, cada tablero de 8 × 8 tiene siete personas y una ficha Pista. La víctima puede formar parte de la historia fuera del tablero.
+
+```json
+{
+  "name": "Pista",
+  "initial": "F",
+  "color": "#e6b76d",
+  "clues": null,
+  "is_evidence": true
+}
+```
+
+Usa una inicial disponible y guarda su casilla en `solution` junto a las demás. Diseña las pistas para deducir la posición de todas las personas por sí solas. El cruce de la única fila y columna libres debe ser transitable. Por ejemplo, si quedan libres la fila 6 y la columna D de un 8 × 8, la ficha se coloca en D6 y su índice es `43`. El jugador selecciona **Pista** y pulsa la casilla que dedujo para colocar el `?` con un solo toque o clic. **Comprobar** valida esa elección junto con las demás fichas. La ficha no participa en recuentos de personas o asientos y no se puede usar como referencia en una pista de ubicación.
+
+### 3. Escribe el hallazgo y el desenlace
+
+Guarda el hallazgo en `case_resolution`. Desde la primera escena hasta la penúltima, usa `kind: "lead"`. Escribe un párrafo breve en `text` que explique qué demuestra el objeto y por qué importa para la investigación. El modal obtiene el siguiente destino del orden del paquete.
+
+```json
+{
+  "kind": "lead",
+  "text": "Una esquirla junto al cuerpo encaja en la llave. La caída fue un homicidio. La llave lleva el sello del taller.",
+  "evidence": {
+    "title": "Llave inglesa con sangre",
+    "format": "wrench"
+  }
+}
+```
+
+En la última escena usa `kind: "culprit"`. Para identificar al asesino con `person`, pon la inicial de un participante de esa escena. También puedes usar `room` si el desenlace depende de quién quedó en una sala. En ese caso, añade a `rules` un `room_exactly` de esa sala con `count: 1`. Si incluyes evidencia final, escribe la conclusión en `evidence.deduction`.
+
+```json
+{
+  "kind": "culprit",
+  "person": "A",
+  "evidence": {
+    "title": "Libro de pases",
+    "format": "ledger",
+    "deduction": "El pase 27 tiene un solo titular. Su nombre vincula el préstamo, la cita y la confesión."
+  }
+}
+```
+
+El valor de `evidence.format` debe coincidir con un SVG en `web/static/evidence/<format>.svg`. Consulta los formatos disponibles en `SceneEvidence` de `app/levels/models.py`. Para añadir otra ilustración, registra su formato en ese modelo y añade el SVG. Usa el encuadre de los archivos existentes (`viewBox="0 0 144 128"`) y comprueba que el objeto se distinga en el modal móvil.
+
+Mantén el nombre del objeto, la explicación y la identidad del culpable en `case_resolution`. La descripción pública, las pistas de las personas y la ficha genérica solo deben contener información disponible antes de resolver. La comprobación correcta revela el hallazgo en el modal. Un intento fallido deja oculta la evidencia y la escena siguiente sigue bloqueada.
+
+### 4. Verifica el caso completo
+
+Desde una rama con la pestaña **Casos**, ejecuta `python -m app.levels.walkthrough` para verificar las deducciones. Después arranca o reinicia el servidor con `python -m uvicorn backend:app`. El arranque valida también que el paquete encuentre todas sus escenas, que los tamaños coincidan y que solo la última tenga el desenlace de culpable.
+
+Abre `/cases` en un perfil sin progreso y reproduce el recorrido. Comprueba que la ficha se habilita al dejar una única casilla válida, que muestra `?` al colocarla, que una solución incorrecta mantiene el hallazgo oculto y que la correcta revela la ilustración y desbloquea únicamente la siguiente escena. Termina el recorrido y revisa que la identidad aparezca por primera vez en el modal final.
+
+### Recursos del Ferrocarril del Viejo Oeste
+
+Usa `"theme": "train"` para el marco del tablero. Registra el suelo de cada zona con `"floor": "tablon-ferroviario"` o `"floor": "hierro-remachado"`. Los colores de las salas tiñen el material.
+
+| Huella | Recursos para `scenery` | Símbolo en `tiles` |
+| --- | --- | --- |
+| 1 × 1 | `cobre-caja`, `cobre-cajon-carga`, `cobre-sacos`, `cobre-carretilla`, `cobre-bascula`, `cobre-gato`, `cobre-ventanilla`, `cobre-escritorio`, `cobre-portaequipajes`, `cobre-estufa`, `cobre-perchero`, `cobre-fogon`, `cobre-carbon`, `cobre-freno`, `cobre-estribo` | `#` |
+| 1 × 1 | `cobre-banco` | `B` |
+| 1 × 1 | `cobre-taburete` | `S` |
+
+Para señalar un objeto específico, añade su ID a la pista, por ejemplo `{"kind":"next_to","object":"#","asset":"cobre-bascula"}`. Los retratos admiten `"outfit": "cobre-chaleco"` o `"outfit": "cobre-panuelo"` y el accesorio `"helmet": "cobre-sombrero"`.
+
+Los hallazgos, en orden de escena, usan `train-jack`, `train-freight-slip`, `train-reservation`, `train-hold`, `train-order` y `train-ledger`.
+
+### Recursos de Avión comercial
+
+Usa `"theme": "plane"` para el marco aeronáutico del tablero y `"map_shape": "plane"` en el paquete del caso (una fila de tres escenas: zona de carga, pasajeros y cabina). Registra el suelo de cada zona con `"floor": "piso-carga-aerea"` o `"floor": "moqueta-cabina"`.
+
+| Huella | Recursos para `scenery` | Símbolo en `tiles` |
+| --- | --- | --- |
+| 1 × 1 | `condor-contenedor`, `condor-red-estiba`, `condor-valija-correo`, `condor-panel-carga`, `condor-carrito`, `condor-compartimento`, `condor-consola-vuelo`, `condor-radar` | `#` |
+| 1 × 1 | `condor-butaca` | `B` |
+| 1 × 1 | `condor-asiento-tripulacion` | `S` |
+
+Los retratos admiten `"outfit": "condor-piloto"` o `"outfit": "condor-tripulacion"` y los accesorios `"helmet": "condor-gorra"` o `"helmet": "condor-auriculares"`. Los hallazgos, en orden de escena, usan `plane-strap`, `plane-boarding-pass` y `plane-flight-log`.
 
 ## Prompt reutilizable
 

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460">
+  <title>El Cóndor visto desde arriba</title>
+  <!-- Alas principales en flecha y estabilizadores traseros -->
+  <g stroke="#392a3c" stroke-width="5" stroke-linejoin="round">
+    <!-- Turbinas bajo las alas -->
+    <path d="M472 78h56q10 0 10 12t-10 12h-56Z" fill="#4e5666" stroke-width="3.5"/>
+    <path d="M472 358h56q10 0 10 12t-10 12h-56Z" fill="#4e5666" stroke-width="3.5"/>
+    <path d="M528 81v18m0 262v18" stroke="#d4ac76" stroke-width="2.2"/>
+
+    <!-- Ala superior e inferior (en flecha hacia atrás, estilizadas) -->
+    <path d="M392 170 302 14h46l234 156Z" fill="#58616d"/>
+    <path d="M392 290 302 446h46l234-156Z" fill="#58616d"/>
+
+    <!-- Estabilizadores horizontales de cola en flecha -->
+    <path d="M74 206 18 108h32l88 86Z" fill="#58616d"/>
+    <path d="M74 254 18 352h32l88-86Z" fill="#58616d"/>
+  </g>
+
+  <!-- Filetes técnicos en alas y estabilizadores -->
+  <g fill="none" stroke="#ebc296" stroke-width="1.5" opacity=".62" stroke-linejoin="round">
+    <path d="M402 165 314 22h28l220 143"/>
+    <path d="M402 295 314 438h28l220-143"/>
+    <path d="M82 201 30 116h16l78 78"/>
+    <path d="M82 259 30 344h16l78-78"/>
+  </g>
+
+  <!-- Fuselaje continuo y esbelto del avión (ahusado en la cola a la izquierda y en el morro a la derecha) -->
+  <path d="
+    M 26 230
+    C 48 210 138 167 270 167
+    L 700 167
+    C 824 167 936 196 976 230
+    C 936 264 824 293 700 293
+    L 270 293
+    C 138 293 48 250 26 230 Z"
+    fill="#698186" stroke="#392a3c" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Tonos diferenciados de las 3 secciones dentro del fuselaje -->
+  <path d="M356 172v116H270c-68 0-124-12-160-28v-60c36-16 92-28 160-28Z" fill="#775949"/>
+  <rect x="364" y="172" width="262" height="116" rx="8" fill="#698186"/>
+  <path d="M634 172h66c74 0 142 16 180 40v36c-38 24-106 40-180 40h-66Z" fill="#586975"/>
+
+  <!-- Mamparos internos que separan Zona de carga, Pasajeros y Cabina -->
+  <g stroke="#392a3c" stroke-width="3">
+    <path d="M360 168v124M630 168v124"/>
+  </g>
+  <g fill="#e5b890" stroke="#392a3c" stroke-width="1.5">
+    <circle cx="360" cy="230" r="3.5"/>
+    <circle cx="630" cy="230" r="3.5"/>
+  </g>
+
+  <!-- Filetes interiores de 2px que enmarcan las 3 secciones (#plane-sectors-clip) -->
+  <g fill="none" stroke="#ebc296" stroke-width="2" stroke-linejoin="round">
+    <path d="M356 172v116H270c-68 0-124-12-160-28v-60c36-16 92-28 160-28Z"/>
+    <rect x="364" y="172" width="262" height="116" rx="8"/>
+    <path d="M634 172h66c74 0 142 16 180 40v36c-38 24-106 40-180 40h-66Z"/>
+  </g>
+
+  <!-- Ventanillas laterales a lo largo del fuselaje central -->
+  <g fill="#e5b890">
+    <path d="M384 170h24v3.5h-24zm36 0h24v3.5h-24zm36 0h24v3.5h-24zm36 0h24v3.5h-24zm36 0h24v3.5h-24zm36 0h24v3.5h-24zM384 286.5h24v3.5h-24zm36 0h24v3.5h-24zm36 0h24v3.5h-24zm36 0h24v3.5h-24zm36 0h24v3.5h-24zm36 0h24v3.5h-24z"/>
+  </g>
+
+  <!-- Parabrisas técnico en el morro ahusado y cono del radar -->
+  <path d="M892 207c24 6 44 14 54 23-10 9-30 17-54 23 9-7 14-15 14-23s-5-16-14-23Z"
+        fill="#414652" stroke="#392a3c" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M902 214q16 16 0 32m15-26q12 10 0 20" fill="none" stroke="#d4ac76" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Timón vertical dorsal sobre el cono de cola -->
+  <path d="M16 225h78l16 5-16 5H16Z" fill="#4e5666" stroke="#392a3c" stroke-width="2.8" stroke-linejoin="round"/>
+  <path d="M24 230h66" stroke="#d4ac76" stroke-width="1.8"/>
+</svg>

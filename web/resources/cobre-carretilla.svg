@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Carretilla de carga</title>
+  <ellipse cx="16" cy="26" rx="10.5" ry="2" fill="#392a3c" opacity=".24"/>
+  <g stroke="#392a3c" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 4h14v5h-2V6H11v3H9Z" fill="#a47358"/>
+    <path d="M7 8h18l-1.5 14H8.5Z" fill="#a47358"/>
+    <path d="M10 9h12v11H10Z" fill="#d6aa7d" stroke-width=".85"/>
+    <path d="M13 10v9m6-9v9" fill="none" stroke="#a47358" stroke-width=".8"/>
+    <rect x="5" y="19" width="5" height="8" rx="2" fill="#5e5a69"/>
+    <rect x="22" y="19" width="5" height="8" rx="2" fill="#5e5a69"/>
+    <path d="M8 22h16v3H8Z" fill="#8f9d9a"/>
+    <path d="M10 22.5h12" fill="none" stroke="#c5ccc0" stroke-width=".8"/>
+  </g>
+</svg>

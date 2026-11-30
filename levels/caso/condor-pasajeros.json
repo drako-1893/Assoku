@@ -1,0 +1,332 @@
+{
+  "version": 2,
+  "type": "caso",
+  "release": "1.4.1",
+  "id": "condor-pasajeros",
+  "order": 62,
+  "title": "Pasajeros",
+  "description": "02:18 · El cincho cortado llevaba la etiqueta 04B. Durante el aviso de cinturones, alguien dejó una tarjeta junto al carrito de servicio. Reconstruye quién ocupaba cada fila de la cabina.",
+  "difficulty": "easy",
+  "theme": "plane",
+  "size": 8,
+  "cover": "condor-butaca.svg",
+  "rooms": [
+    {
+      "id": "A",
+      "name": "Filas de babor",
+      "floor": "moqueta-cabina",
+      "color": "#57738f"
+    },
+    {
+      "id": "B",
+      "name": "Pasillo central",
+      "floor": "moqueta-cabina",
+      "color": "#6b8299"
+    },
+    {
+      "id": "C",
+      "name": "Galería de servicio",
+      "floor": "piso-carga-aerea",
+      "color": "#7c8993"
+    }
+  ],
+  "room_map": [
+    "-AAABBB-",
+    "AAAABBBB",
+    "AAAABBBB",
+    "AAAABBBB",
+    "AAAABBBB",
+    "AAAACCCC",
+    "AAAACCCC",
+    "-AAACCC-"
+  ],
+  "tiles": [
+    "-.B..#.-",
+    ".B....#.",
+    "...#.B..",
+    "#...#...",
+    "..B....#",
+    "#.....#S",
+    "...#...#",
+    "-S..#..-"
+  ],
+  "scenery": [
+    {
+      "asset": "condor-butaca",
+      "row": 1,
+      "column": 3
+    },
+    {
+      "asset": "condor-compartimento",
+      "row": 1,
+      "column": 6
+    },
+    {
+      "asset": "condor-butaca",
+      "row": 2,
+      "column": 2
+    },
+    {
+      "asset": "condor-carrito",
+      "row": 2,
+      "column": 7
+    },
+    {
+      "asset": "condor-valija-correo",
+      "row": 3,
+      "column": 4
+    },
+    {
+      "asset": "condor-butaca",
+      "row": 3,
+      "column": 6
+    },
+    {
+      "asset": "condor-compartimento",
+      "row": 4,
+      "column": 1
+    },
+    {
+      "asset": "condor-carrito",
+      "row": 4,
+      "column": 5
+    },
+    {
+      "asset": "condor-butaca",
+      "row": 5,
+      "column": 3
+    },
+    {
+      "asset": "condor-compartimento",
+      "row": 5,
+      "column": 8
+    },
+    {
+      "asset": "condor-valija-correo",
+      "row": 6,
+      "column": 1
+    },
+    {
+      "asset": "condor-carrito",
+      "row": 6,
+      "column": 7
+    },
+    {
+      "asset": "condor-asiento-tripulacion",
+      "row": 6,
+      "column": 8
+    },
+    {
+      "asset": "condor-compartimento",
+      "row": 7,
+      "column": 4
+    },
+    {
+      "asset": "condor-panel-carga",
+      "row": 7,
+      "column": 8
+    },
+    {
+      "asset": "condor-asiento-tripulacion",
+      "row": 8,
+      "column": 2
+    },
+    {
+      "asset": "condor-carrito",
+      "row": 8,
+      "column": 5
+    }
+  ],
+  "architecture": [
+    {
+      "row": 2,
+      "column": 4,
+      "side": "east",
+      "kind": "opening"
+    },
+    {
+      "row": 5,
+      "column": 6,
+      "side": "south",
+      "kind": "opening"
+    }
+  ],
+  "case_resolution": {
+    "kind": "lead",
+    "text": "Bajo la bandeja del carrito apareció el talón 04B envuelto en un pase magnético de mando. La pasajera de la butaca 04B nunca bajó a la bodega: un oficial con acceso a la cabina recogió su valija antes de la turbulencia.",
+    "evidence": {
+      "title": "Tarjeta de embarque 04B y pase de cabina",
+      "format": "plane-boarding-pass"
+    }
+  },
+  "rules": [],
+  "participants": [
+    {
+      "name": "Ada Neri",
+      "initial": "A",
+      "sex": "female",
+      "color": "#e9b38b",
+      "outfit": "condor-tripulacion",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 1
+        },
+        {
+          "kind": "room",
+          "room": "B"
+        },
+        {
+          "kind": "column_distance",
+          "person": "M",
+          "distance": 1
+        }
+      ]
+    },
+    {
+      "name": "Hugo Soler",
+      "initial": "H",
+      "sex": "male",
+      "color": "#b5d7cb",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 5
+        },
+        {
+          "kind": "room",
+          "room": "A"
+        },
+        {
+          "kind": "on",
+          "object": "B",
+          "asset": "condor-butaca"
+        }
+      ]
+    },
+    {
+      "name": "Irene Paz",
+      "initial": "I",
+      "sex": "female",
+      "color": "#efc978",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 3
+        },
+        {
+          "kind": "room",
+          "room": "B"
+        },
+        {
+          "kind": "on",
+          "object": "B",
+          "asset": "condor-butaca"
+        }
+      ]
+    },
+    {
+      "name": "Liz",
+      "initial": "L",
+      "sex": "female",
+      "color": "#b9b3dd",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 2
+        },
+        {
+          "kind": "room",
+          "room": "A"
+        },
+        {
+          "kind": "on",
+          "object": "B",
+          "asset": "condor-butaca"
+        }
+      ]
+    },
+    {
+      "name": "Marco Gil",
+      "initial": "M",
+      "sex": "male",
+      "color": "#e4a3a4",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 4
+        },
+        {
+          "kind": "room",
+          "room": "A"
+        },
+        {
+          "kind": "column_distance",
+          "person": "H",
+          "distance": 1
+        }
+      ]
+    },
+    {
+      "name": "Nora Vega",
+      "initial": "N",
+      "sex": "female",
+      "color": "#94c3d4",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 7
+        },
+        {
+          "kind": "room",
+          "room": "A"
+        },
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "condor-valija-correo"
+        }
+      ]
+    },
+    {
+      "name": "Olaf",
+      "initial": "O",
+      "sex": "male",
+      "color": "#a9cb8d",
+      "outfit": "condor-tripulacion",
+      "helmet": "condor-auriculares",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 6
+        },
+        {
+          "kind": "room",
+          "room": "C"
+        },
+        {
+          "kind": "on",
+          "object": "S",
+          "asset": "condor-asiento-tripulacion"
+        }
+      ]
+    },
+    {
+      "name": "Pista",
+      "initial": "Z",
+      "color": "#e6b76d",
+      "clues": null,
+      "is_evidence": true
+    }
+  ],
+  "solution": {
+    "A": 4,
+    "H": 34,
+    "I": 21,
+    "L": 9,
+    "M": 27,
+    "N": 48,
+    "O": 47,
+    "Z": 62
+  }
+}

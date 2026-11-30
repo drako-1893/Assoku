@@ -7,7 +7,34 @@ import { drawShipPlan } from "./ship-plan.js";
 const packages = document.querySelector("#case-packages");
 const template = document.querySelector("#case-package-template");
 const status = document.querySelector("#cases-status");
+const introDialog = document.querySelector("#cases-intro-dialog");
 let loadVersion = 0;
+
+function showCasesIntro() {
+  if (!introDialog) return;
+  const openDialog = document.querySelector("dialog[open]");
+  if (openDialog) {
+    if (openDialog !== introDialog) {
+      openDialog.addEventListener("close", showCasesIntro, { once: true });
+    }
+    return;
+  }
+
+  const player = gameProgress.username ? `account:${gameProgress.username}` : "guest";
+  const key = `archivo-nocturno:cases-intro:${player}`;
+  try {
+    if (localStorage.getItem(key) === "1") return;
+  } catch {
+    // The intro is still available when browser storage is disabled.
+  }
+
+  introDialog.showModal();
+  try {
+    localStorage.setItem(key, "1");
+  } catch {
+    // The player can dismiss the intro even when the preference cannot be saved.
+  }
+}
 
 function sceneMap(scene, number, state) {
   const link = document.createElement("a");
@@ -81,8 +108,21 @@ function renderPackage(pack) {
   article.querySelector(".package-description").textContent = pack.description;
   const deck = article.querySelector(".map-deck");
   const sectors = deck.querySelector(".map-sectors");
+  const isTrain = pack.map.shape === "train";
+  const isPlane = pack.map.shape === "plane";
   deck.style.setProperty("--map-columns", pack.map.columns);
   deck.style.setProperty("--map-rows", pack.map.rows);
+  if (isTrain || isPlane) {
+    deck.classList.add(isPlane ? "map-plane" : "map-train");
+    const track = document.createElement("div");
+    track.className = isPlane ? "plane-scroll" : "train-scroll";
+    track.tabIndex = 0;
+    track.setAttribute("role", "region");
+    track.setAttribute("aria-label", isPlane ? "Plano del avión" : "Plano del tren");
+    deck.parentNode.classList.add(isPlane ? "package-plane" : "package-train");
+    deck.before(track);
+    track.append(deck);
+  }
   const ship = pack.map.shape === "ship" ? drawShipPlan(pack.map.columns, pack.map.rows) : null;
   if (ship) {
     deck.classList.add("map-ship");
@@ -109,8 +149,9 @@ function renderPackage(pack) {
     }
     const sector = scene ? sceneMap(scene, number, state) : lockedMapSector(number);
     const slot = pack.map.slots[index];
-    sector.style.gridRow = Math.floor(slot / pack.map.columns) + 1;
-    sector.style.gridColumn = slot % pack.map.columns + 1;
+    sector.style.gridRow = isTrain || isPlane ? 2 : Math.floor(slot / pack.map.columns) + 1;
+    const column = slot % pack.map.columns;
+    sector.style.gridColumn = isTrain ? column + 2 + Math.floor(column / 2) : isPlane ? column * 2 + 2 : column + 1;
     if (ship) {
       const { marker: [x, y], inset } = ship.slots[slot];
       sector.style.setProperty("--marker-x", `${x}%`);
@@ -173,10 +214,14 @@ async function loadCases() {
   }
 }
 
-mountSession();
+const welcomeFinished = mountSession();
 await gameProgress.ready;
-document.addEventListener("gameprogress", loadCases);
+document.addEventListener("gameprogress", () => {
+  void loadCases();
+  void welcomeFinished.then(showCasesIntro);
+});
 await loadCases();
+void welcomeFinished.then(showCasesIntro);
 if (location.hash) {
   void pageLoadingFinished.then(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
 }
