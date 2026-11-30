@@ -226,7 +226,7 @@ test('El plano del Alción mantiene ocultas las escenas y las descubre en orden'
     const pack = page.locator('#el-ultimo-turno-del-alcion');
     const start = pack.getByRole('link', { name: 'Iniciar caso' });
     await start.waitFor();
-    assert.equal(await pack.locator('figcaption h2').textContent(), 'La última cita · El arma de la pasarela');
+    assert.equal(await pack.locator('figcaption h2').textContent(), 'El Alción · El arma de la pasarela');
     assert.ok(await start.evaluate(link => link.previousElementSibling.matches('.package-map')
       && link.nextElementSibling.matches('.package-scenes') && link.clientWidth === link.parentElement.clientWidth));
     const deck = pack.locator('.map-ship');
