@@ -1,0 +1,257 @@
+{
+  "version": 2,
+  "type": "clasico",
+  "id": "el-relevo-del-embarcadero",
+  "order": 36,
+  "title": "El relevo del embarcadero",
+  "description": "El libro de turnos quedó en la caseta al sonar la alarma del canal. Leire apareció sin vida antes de que llegara el relevo. Usa el recuento de la pasarela naranja para reconstruir la posición de cada persona.",
+  "difficulty": "hard",
+  "release": "1.4.1",
+  "size": 12,
+  "cover": "lancha.svg",
+  "theme": "archive",
+  "rooms": [
+    {"id": "A", "name": "Muelle este", "floor": "madera", "color": "#c9b271"},
+    {"id": "B", "name": "Muelle oeste", "floor": "madera", "color": "#bca06e"},
+    {"id": "C", "name": "Pasarela", "floor": "madera", "color": "#d5894e"},
+    {"id": "D", "name": "Caseta", "floor": "baldosa", "color": "#96705f"},
+    {"id": "E", "name": "Canal norte", "floor": "agua", "color": "#3e78a0"},
+    {"id": "F", "name": "Canal sur", "floor": "agua", "color": "#3e78a0"}
+  ],
+  "room_map": [
+    "EEAAAAAAADDD",
+    "EEAAAAAAADDD",
+    "EEEAAAAAAADD",
+    "BEEEAAAAAADD",
+    "BBEEEAAAAAAA",
+    "BBBCCCAAAAAA",
+    "BBBBCCCAAAAA",
+    "BBBBBCCCAAAA",
+    "BBBBBBFFFAAA",
+    "BBBBBBBFFFAA",
+    "BBBBBBBBFFFA",
+    "BBBBBBBBBFFF"
+  ],
+  "tiles": [
+    "~~B..#...##.",
+    "~~.........S",
+    "~~~.........",
+    ".~~~........",
+    "..~~~.#.....",
+    ".B..........",
+    "..B.........",
+    "..#.........",
+    "......#~~.B.",
+    ".......~~~..",
+    ".....#.B~~~.",
+    ".B.......~~~"
+  ],
+  "scenery": [
+    {"asset": "lancha", "row": 4, "column": 2},
+    {"asset": "lancha", "row": 10, "column": 8},
+    {"asset": "barril", "row": 1, "column": 6},
+    {"asset": "mesa", "row": 1, "column": 10, "shape": ["##"]},
+    {"asset": "caja", "row": 8, "column": 3},
+    {"asset": "caja-herramientas", "row": 11, "column": 6},
+    {"asset": "farol", "row": 9, "column": 7},
+    {"asset": "farol", "row": 5, "column": 7},
+    {"asset": "banco", "row": 1, "column": 3},
+    {"asset": "silla", "row": 2, "column": 12},
+    {"asset": "banco", "row": 6, "column": 2},
+    {"asset": "banco", "row": 7, "column": 3},
+    {"asset": "banco", "row": 9, "column": 11},
+    {"asset": "banco", "row": 11, "column": 8},
+    {"asset": "banco", "row": 12, "column": 2}
+  ],
+  "architecture": [
+    {"row": 3, "column": 10, "side": "east", "kind": "opening"},
+    {"row": 6, "column": 3, "side": "east", "kind": "opening"},
+    {"row": 8, "column": 8, "side": "east", "kind": "opening"}
+  ],
+  "tags": [
+    "reglas-del-caso"
+  ],
+  "boundaries": [
+    {
+      "rooms": [
+        "A",
+        "E"
+      ],
+      "kind": "railing"
+    },
+    {
+      "rooms": [
+        "B",
+        "E"
+      ],
+      "kind": "railing"
+    },
+    {
+      "rooms": [
+        "A",
+        "F"
+      ],
+      "kind": "railing"
+    },
+    {
+      "rooms": [
+        "B",
+        "F"
+      ],
+      "kind": "railing"
+    },
+    {
+      "rooms": [
+        "C",
+        "E"
+      ],
+      "kind": "railing"
+    },
+    {
+      "rooms": [
+        "C",
+        "F"
+      ],
+      "kind": "railing"
+    }
+  ],
+  "rules": [
+    {"kind": "room_exactly", "room": "C", "count": 1}
+  ],
+  "solution": {
+    "A": 55,
+    "B": 3,
+    "C": 120,
+    "D": 138,
+    "E": 68,
+    "F": 73,
+    "G": 35,
+    "H": 40,
+    "I": 110,
+    "J": 106,
+    "K": 89,
+    "L": 21
+  },
+  "participants": [
+    {
+      "name": "Ada",
+      "initial": "A",
+      "sex": "female",
+      "color": "#91cfce",
+      "clues": [
+        {"kind": "row", "number": 5}
+      ]
+    },
+    {
+      "name": "Blas",
+      "initial": "B",
+      "sex": "male",
+      "color": "#c8ace5",
+      "clues": [
+        {"kind": "room", "room": "A"},
+        {"kind": "column", "number": 4},
+        {"kind": "column_distance", "person": "K", "distance": 2}
+      ]
+    },
+    {
+      "name": "Cora",
+      "initial": "C",
+      "sex": "female",
+      "color": "#e8bc88",
+      "clues": [
+        {"kind": "row", "number": 11},
+        {"kind": "column_distance", "person": "L", "distance": 9}
+      ]
+    },
+    {
+      "name": "Damián",
+      "initial": "D",
+      "sex": "male",
+      "color": "#a5d795",
+      "clues": [
+        {"kind": "room", "room": "B"},
+        {"kind": "column", "number": 7},
+        {"kind": "east", "person": "F"}
+      ]
+    },
+    {
+      "name": "Elena",
+      "initial": "E",
+      "sex": "female",
+      "color": "#e596a2",
+      "clues": [
+        {"kind": "column", "number": 9},
+        {"kind": "east", "person": "F"}
+      ]
+    },
+    {
+      "name": "Fabio",
+      "initial": "F",
+      "sex": "male",
+      "color": "#aabdf1",
+      "clues": [
+        {"kind": "room", "room": "B"},
+        {"kind": "row", "number": 7}
+      ]
+    },
+    {
+      "name": "Greta",
+      "initial": "G",
+      "sex": "female",
+      "color": "#e8dc8e",
+      "clues": [
+        {"kind": "room", "room": "D"},
+        {"kind": "row", "number": 3},
+        {"kind": "column_distance", "person": "D", "distance": 5}
+      ]
+    },
+    {
+      "name": "Héctor",
+      "initial": "H",
+      "sex": "male",
+      "color": "#edafd3",
+      "clues": [
+        {"kind": "column", "number": 5},
+        {"kind": "column_distance", "person": "F", "distance": 3}
+      ]
+    },
+    {
+      "name": "Irene",
+      "initial": "I",
+      "sex": "female",
+      "color": "#91b4db",
+      "clues": [
+        {"kind": "row", "number": 10},
+        {"kind": "column_distance", "person": "L", "distance": 7}
+      ]
+    },
+    {
+      "name": "Joel",
+      "initial": "J",
+      "sex": "male",
+      "color": "#d8aa8e",
+      "clues": [
+        {"kind": "room", "room": "A"},
+        {"kind": "row", "number": 9},
+        {"kind": "southeast", "person": "A"}
+      ]
+    },
+    {
+      "name": "Karina",
+      "initial": "K",
+      "sex": "female",
+      "color": "#a9c78c",
+      "clues": [
+        {"kind": "row", "number": 8},
+        {"kind": "northeast", "person": "C"}
+      ]
+    },
+    {
+      "name": "Leire",
+      "initial": "L",
+      "sex": "female",
+      "color": "#c5afdd",
+      "clues": null
+    }
+  ]
+}

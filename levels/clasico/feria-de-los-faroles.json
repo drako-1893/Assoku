@@ -4,7 +4,7 @@
   "tags": ["objetos-por-color", "reglas-del-caso"],
   "theme": "arcade",
   "id": "feria-de-los-faroles",
-  "order": 31,
+  "order": 33,
   "title": "La feria de los faroles",
   "description": "Al apagar las luces de la feria, Elisa apareció sin vida. Los puestos seguían un protocolo de trabajo acompañado durante el cierre.",
   "release": "1.1.1",

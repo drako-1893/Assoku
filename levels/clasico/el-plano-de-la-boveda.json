@@ -1,0 +1,213 @@
+{
+  "version": 2,
+  "type": "clasico",
+  "id": "el-plano-de-la-boveda",
+  "order": 35,
+  "title": "El plano de la bóveda",
+  "description": "El registro de la bóveda quedó abierto después del recuento. Cuando el equipo volvió por las galerías, encontró a Lucía sin vida. Sigue los giros del trazado y cruza los testimonios del personal.",
+  "difficulty": "hard",
+  "release": "1.4.1",
+  "size": 12,
+  "cover": "atril.svg",
+  "theme": "archive",
+  "rooms": [
+    {"id": "A", "name": "Galería norte", "floor": "piedra", "color": "#a66a72"},
+    {"id": "B", "name": "Galería sur", "floor": "piedra", "color": "#885358"},
+    {"id": "C", "name": "Galería interior", "floor": "piedra", "color": "#a07983"},
+    {"id": "D", "name": "Bóveda", "floor": "baldosa", "color": "#bfa1a0"}
+  ],
+  "room_map": [
+    "AAAAAAAAAAAA",
+    "B--------A-A",
+    "B-CCCCCCCC-A",
+    "B-C--C---C-A",
+    "B-C-DDDD-C-A",
+    "B-C-DDDD-C-A",
+    "B-C-DDDD-C-A",
+    "B-CCDDDD-C-A",
+    "B-C---C--C-A",
+    "B-CCCCCCCC-B",
+    "B----B-----B",
+    "BBBBBBBBBBBB"
+  ],
+  "tiles": [
+    "S...#..##.P.",
+    ".--------.-.",
+    "T-.##.....-P",
+    ".-.--.---P-.",
+    "B-S-..#.-.-.",
+    ".-.-..S#-S-.",
+    ".-.-S...-.-.",
+    ".-......-B-.",
+    ".-.---.--.-.",
+    ".-..#..S..-.",
+    ".----B-----.",
+    "T.#........."
+  ],
+  "scenery": [
+    {"asset": "farol", "row": 1, "column": 5},
+    {"asset": "armario", "row": 1, "column": 8},
+    {"asset": "caja", "row": 12, "column": 3},
+    {"asset": "estante", "row": 3, "column": 4},
+    {"asset": "globo", "row": 5, "column": 7},
+    {"asset": "farol", "row": 10, "column": 5},
+    {"asset": "atril", "row": 6, "column": 8},
+    {"asset": "silla", "row": 1, "column": 1},
+    {"asset": "puf", "row": 1, "column": 11},
+    {"asset": "sillon", "row": 3, "column": 1},
+    {"asset": "puf", "row": 3, "column": 12},
+    {"asset": "puf", "row": 4, "column": 10},
+    {"asset": "banco", "row": 5, "column": 1},
+    {"asset": "silla", "row": 5, "column": 3},
+    {"asset": "silla", "row": 6, "column": 7},
+    {"asset": "silla", "row": 6, "column": 10},
+    {"asset": "silla", "row": 7, "column": 5},
+    {"asset": "banco", "row": 8, "column": 10},
+    {"asset": "silla", "row": 10, "column": 8},
+    {"asset": "banco", "row": 11, "column": 6},
+    {"asset": "sillon", "row": 12, "column": 1}
+  ],
+  "architecture": [
+    {"row": 2, "column": 10, "side": "south", "kind": "opening"},
+    {"row": 9, "column": 12, "side": "south", "kind": "opening"},
+    {"row": 8, "column": 4, "side": "east", "kind": "opening"},
+    {"row": 10, "column": 6, "side": "south", "kind": "opening"},
+    {"row": 4, "column": 6, "side": "south", "kind": "opening"},
+    {"row": 8, "column": 7, "side": "south", "kind": "opening"}
+  ],
+  "tags": [],
+  "rules": [],
+  "solution": {
+    "A": 48,
+    "B": 30,
+    "C": 41,
+    "D": 133,
+    "E": 131,
+    "F": 98,
+    "G": 64,
+    "H": 10,
+    "I": 116,
+    "J": 21,
+    "K": 87,
+    "L": 79
+  },
+  "participants": [
+    {
+      "name": "Alicia",
+      "initial": "A",
+      "sex": "female",
+      "color": "#91cfce",
+      "clues": [
+        {"kind": "on", "object": "B"},
+        {"kind": "west", "person": "L"}
+      ]
+    },
+    {
+      "name": "Bosco",
+      "initial": "B",
+      "sex": "male",
+      "color": "#c8ace5",
+      "clues": [
+        {"kind": "row", "number": 3},
+        {"kind": "northeast", "person": "G"}
+      ]
+    },
+    {
+      "name": "Celia",
+      "initial": "C",
+      "sex": "female",
+      "color": "#e8bc88",
+      "clues": [
+        {"kind": "room_corner"},
+        {"kind": "north", "person": "L"}
+      ]
+    },
+    {
+      "name": "Darío",
+      "initial": "D",
+      "sex": "male",
+      "color": "#a5d795",
+      "clues": [
+        {"kind": "next_to", "object": "#", "asset": "caja"},
+        {"kind": "column_distance", "person": "L", "distance": 6}
+      ]
+    },
+    {
+      "name": "Esther",
+      "initial": "E",
+      "sex": "female",
+      "color": "#e596a2",
+      "clues": [
+        {"kind": "room", "room": "B"},
+        {"kind": "column_distance", "person": "H", "distance": 1}
+      ]
+    },
+    {
+      "name": "Fabio",
+      "initial": "F",
+      "sex": "male",
+      "color": "#aabdf1",
+      "clues": [
+        {"kind": "room", "room": "C"},
+        {"kind": "row", "number": 9}
+      ]
+    },
+    {
+      "name": "Gabriel",
+      "initial": "G",
+      "sex": "male",
+      "color": "#e8dc8e",
+      "clues": [
+        {"kind": "column", "number": 5},
+        {"kind": "southwest", "person": "J"}
+      ]
+    },
+    {
+      "name": "Hugo",
+      "initial": "H",
+      "sex": "male",
+      "color": "#edafd3",
+      "clues": [
+        {"kind": "room", "room": "A"},
+        {"kind": "on", "object": "P"}
+      ]
+    },
+    {
+      "name": "Inés",
+      "initial": "I",
+      "sex": "female",
+      "color": "#91b4db",
+      "clues": [
+        {"kind": "column", "number": 9},
+        {"kind": "south", "person": "L"}
+      ]
+    },
+    {
+      "name": "Javier",
+      "initial": "J",
+      "sex": "male",
+      "color": "#d8aa8e",
+      "clues": [
+        {"kind": "room", "room": "A"},
+        {"kind": "north", "person": "E"}
+      ]
+    },
+    {
+      "name": "Karina",
+      "initial": "K",
+      "sex": "female",
+      "color": "#a9c78c",
+      "clues": [
+        {"kind": "room_corner"},
+        {"kind": "column_distance", "person": "L", "distance": 4}
+      ]
+    },
+    {
+      "name": "Lucía",
+      "initial": "L",
+      "sex": "female",
+      "color": "#c5afdd",
+      "clues": null
+    }
+  ]
+}

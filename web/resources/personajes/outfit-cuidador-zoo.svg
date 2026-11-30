@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140">
+  <title>Uniforme de cuidador del zoológico</title>
+  <g stroke="#38493f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M44 101q16 8 32 0l18 8q14 6 18 23H8q4-17 18-23Z" fill="#8aa387"/>
+    <path d="m28 109 11-5 8 12-5 16H18l4-13zm64 0-11-5-8 12 5 16h24l-4-13z" fill="#52715d"/>
+    <path d="m44 101 16 7-10 10-10-13Zm32 0-16 7 10 10 10-13Z" fill="#b3c1a3"/>
+    <path d="M60 109v23m-29-11h10v8H31Z" fill="none"/>
+    <rect x="75" y="116" width="15" height="12" rx="2" fill="#e1c47e"/>
+  </g>
+  <g fill="#38493f">
+    <ellipse cx="82.5" cy="124" rx="3" ry="2"/>
+    <circle cx="79" cy="121" r="1"/><circle cx="82" cy="119" r="1"/><circle cx="85" cy="120" r="1"/>
+  </g>
+</svg>

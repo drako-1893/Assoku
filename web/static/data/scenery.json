@@ -31,6 +31,15 @@
       {"id":"cobre-banco","name":"Banco de cuero","role":"support","tile":"B","clueLabel":"un banco de cuero"},
       {"id":"cobre-taburete","name":"Taburete de roble","role":"support","tile":"S","clueLabel":"un taburete de roble"}
     ],
+    "Zoológico": [
+      {"id":"zoo-mono","name":"Mono","role":"obstacle","clueLabel":"un mono"},
+      {"id":"zoo-pato","name":"Pato","role":"obstacle","clueLabel":"un pato"},
+      {"id":"zoo-iguana","name":"Iguana","role":"obstacle","clueLabel":"una iguana"},
+      {"id":"zoo-cocodrilo","name":"Cocodrilo","role":"obstacle","size":[2,1],"clueLabel":"un cocodrilo"},
+      {"id":"zoo-leon","name":"León","role":"obstacle","size":[2,1],"clueLabel":"un león"},
+      {"id":"zoo-roca","name":"Roca","role":"obstacle","clueLabel":"una roca"},
+      {"id":"zoo-guijarros","name":"Guijarros","role":"obstacle","clueLabel":"unos guijarros"}
+    ],
     "Exploración y viajes": [
       {"id":"panel-espacial","name":"Panel de control","role":"obstacle","size":[2,1],"clueLabel":"un panel de control"},
       {"id":"capsula-espacial","name":"Cápsula","role":"obstacle","size":[2,2],"clueLabel":"una cápsula"},

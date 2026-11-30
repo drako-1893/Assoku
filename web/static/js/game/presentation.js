@@ -121,7 +121,26 @@ export function clueText(clue, rooms, peopleByInitial, roomTypes) {
   return clueParts(clue, rooms, peopleByInitial, roomTypes).join("");
 }
 
-export function ruleText(rule, rooms) {
+export function caseRuleTexts(rules, rooms) {
+  const enclosures = [...rooms.values()].filter(room => room.room_type === "recinto");
+  const enclosureIds = new Set(enclosures.map(room => room.id));
+  const access = rules.filter(rule => rule.kind === "room_access" && enclosureIds.has(rule.room));
+  const group = access[0]?.group;
+  if (enclosures.length < 2 || access.length !== enclosures.length
+      || new Set(access.map(rule => rule.room)).size !== enclosures.length
+      || !access.every(rule => rule.group === group)) {
+    return rules.map(rule => ruleText(rule, rooms));
+  }
+  const counts = rules.filter(rule => rule.kind === "room_exactly" && enclosureIds.has(rule.room));
+  const combined = [
+    `«Recintos». Solo el grupo «${group}» podía estar en los recintos.`,
+    ...counts.map(rule => ruleText(rule, rooms)),
+  ].join(" ");
+  const remaining = rules.filter(rule => !access.includes(rule) && !counts.includes(rule));
+  return [combined, ...remaining.map(rule => ruleText(rule, rooms))];
+}
+
+function ruleText(rule, rooms) {
   if (rule.kind === "room_exactly") {
     const room = rooms.get(rule.room).name;
     if (rule.count === 0) return `La sala «${room}» estaba vacía.`;

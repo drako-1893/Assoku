@@ -3,7 +3,7 @@
   "type": "clasico",
   "tags": ["objetos-por-color", "reglas-del-caso"],
   "id": "el-molde-extraviado",
-  "order": 25,
+  "order": 27,
   "title": "El molde extraviado",
   "description": "En la víspera de una exposición de cerámica desapareció el molde de la pieza central. Saúl debía firmar el inventario esa tarde y nunca llegó a hacerlo.",
   "difficulty": "medium",

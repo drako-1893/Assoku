@@ -3,7 +3,7 @@
   "type": "clasico",
   "tags": ["reglas-del-caso"],
   "id": "el-ultimo-lote",
-  "order": 8,
+  "order": 10,
   "title": "Pan de madrugada",
   "description": "El pan de la madrugada se quedó en el horno. León, encargado de abrir la panadería, apareció muerto antes de que llegara el primer reparto.",
   "difficulty": "easy",
