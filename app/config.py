@@ -4,7 +4,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-APP_VERSION = "1.4.0"
+APP_VERSION = "1.5.0"
 FIRST_RELEASE = "1.0.0"
 MIN_CATALOG_RELEASE = (1, 1, 0)
 DATABASE = ROOT / Path(os.environ.get("GAME_DATABASE", "game.sqlite3")).expanduser()

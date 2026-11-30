@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140">
+  <title>Chaleco de tripulación aérea</title>
+  <g stroke="#30232d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M45 103Q60 114 75 103l18 5q16 7 18 24H9q2-17 18-24Z" fill="#d9e4ec"/>
+    <path d="m45 103 15 19 15-19 15 4-4 25H34l-4-25Z" fill="#355873"/>
+    <path d="M36 117h12v15H36zm36 0h12v15H72z" fill="#e7a64b" stroke-width="1.5"/>
+    <path d="m52 106 8 9 8-9-5 5h-6Z" fill="#c74b50" stroke-width="1.4"/>
+    <rect x="75" y="112" width="8" height="6" rx="1" fill="#f7f2e7" stroke-width="1.3"/>
+  </g>
+</svg>

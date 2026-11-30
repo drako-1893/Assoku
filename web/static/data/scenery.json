@@ -1,5 +1,17 @@
 {
   "assetRooms": {
+    "Avión comercial": [
+      {"id":"condor-contenedor","name":"Contenedor aéreo","role":"obstacle","clueLabel":"un contenedor aéreo"},
+      {"id":"condor-red-estiba","name":"Red de estiba","role":"obstacle","clueLabel":"una red de estiba"},
+      {"id":"condor-valija-correo","name":"Valija postal","role":"obstacle","clueLabel":"una valija postal"},
+      {"id":"condor-panel-carga","name":"Panel de presurización","role":"obstacle","clueLabel":"un panel de presurización"},
+      {"id":"condor-carrito","name":"Carrito de servicio","role":"obstacle","clueLabel":"un carrito de servicio"},
+      {"id":"condor-compartimento","name":"Compartimento de equipaje","role":"obstacle","clueLabel":"un compartimento de equipaje"},
+      {"id":"condor-consola-vuelo","name":"Consola de vuelo","role":"obstacle","clueLabel":"una consola de vuelo"},
+      {"id":"condor-radar","name":"Radar meteorológico","role":"obstacle","clueLabel":"un radar meteorológico"},
+      {"id":"condor-butaca","name":"Butaca de vuelo","role":"support","tile":"B","clueLabel":"una butaca de vuelo"},
+      {"id":"condor-asiento-tripulacion","name":"Asiento de tripulación","role":"support","tile":"S","clueLabel":"un asiento de tripulación"}
+    ],
     "Ferrocarril del Viejo Oeste": [
       {"id":"cobre-caja","name":"Caja de caudales","role":"obstacle","clueLabel":"una caja de caudales"},
       {"id":"cobre-cajon-carga","name":"Cajón de carga","role":"obstacle","clueLabel":"un cajón de carga"},
@@ -187,6 +199,8 @@
     ]
   },
   "floorTextures": [
+    {"id":"piso-carga-aerea","name":"Piso de carga aérea","color":"#73828b"},
+    {"id":"moqueta-cabina","name":"Moqueta de cabina aérea","color":"#4f657c"},
     {"id":"damero-ajedrez","name":"Damero de ajedrez","color":"#d8bf9b"},
     {"id":"tablon-ferroviario","name":"Tablón ferroviario","color":"#b78353"},
     {"id":"hierro-remachado","name":"Hierro remachado","color":"#757770"},

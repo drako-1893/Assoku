@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Moqueta de cabina aérea</title>
+  <rect width="32" height="32" fill="#5b6f86"/>
+  <path d="M0 0h32v8H0zm0 16h32v8H0z" fill="#637890"/>
+  <path d="M-1 8h34m-34 8h34m-34 8h34" fill="none" stroke="#485a6f" stroke-width=".75"/>
+  <path d="M0 4h32M0 12h32M0 20h32M0 28h32" fill="none" stroke="#788ea5" stroke-width=".65" stroke-dasharray="2 3" opacity=".7"/>
+  <path d="M3 2l2 2m8-2 2 2m8-2 2 2M7 10l2 2m8-2 2 2m8-2 2 2M3 18l2 2m8-2 2 2m8-2 2 2M7 26l2 2m8-2 2 2m8-2 2 2" fill="none" stroke="#859bb1" stroke-width=".7" stroke-linecap="round" opacity=".6"/>
+</svg>
