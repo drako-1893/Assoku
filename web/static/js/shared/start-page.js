@@ -6,8 +6,10 @@ const content = document.querySelector("#page-content");
 content.inert = true;
 try {
   await import(`../pages/${page}.js`);
-  const images = [...content.querySelectorAll("img[src]:not([loading='lazy'])")];
-  await Promise.allSettled(images.map(image => image.decode()));
+  if (page !== "game") {
+    const images = [...content.querySelectorAll("img[src]:not([loading='lazy'])")];
+    await Promise.allSettled(images.map(image => image.decode()));
+  }
 } catch {
   const error = document.createElement("p");
   error.className = "page-load-error";

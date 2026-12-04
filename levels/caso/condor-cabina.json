@@ -147,13 +147,13 @@
     "evidence": {
       "title": "Bitácora de vuelo del Cóndor y llave de bodega",
       "format": "plane-flight-log",
-      "deduction": "La bitácora registra que Damián Vera abandonó el puente seis minutos antes de la sacudida y regresó por la esclusa de acceso. En su maletín apareció la llave maestra de la bodega y el manifiesto de la valija 04B que Tomás Vidal se negó a ocultar."
+      "deduction": "La bitácora registra que Damián abandonó el puente seis minutos antes de la sacudida y regresó por la esclusa de acceso. En su maletín apareció la llave maestra de la bodega y el manifiesto de la valija 04B que Tomás Vidal se negó a ocultar."
     }
   },
   "rules": [],
   "participants": [
     {
-      "name": "Carmen Mena",
+      "name": "Carmen",
       "initial": "C",
       "sex": "female",
       "color": "#e9b38b",
@@ -176,7 +176,7 @@
       ]
     },
     {
-      "name": "Damián Vera",
+      "name": "Damián",
       "initial": "D",
       "sex": "male",
       "color": "#e4a3a4",
@@ -222,7 +222,7 @@
       ]
     },
     {
-      "name": "Julia Roca",
+      "name": "Julia",
       "initial": "J",
       "sex": "female",
       "color": "#efc978",
@@ -245,7 +245,7 @@
       ]
     },
     {
-      "name": "Pablo Sanz",
+      "name": "Pablo",
       "initial": "P",
       "sex": "male",
       "color": "#b9b3dd",
@@ -267,7 +267,7 @@
       ]
     },
     {
-      "name": "Raúl Tena",
+      "name": "Raúl",
       "initial": "R",
       "sex": "male",
       "color": "#94c3d4",

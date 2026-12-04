@@ -5,7 +5,7 @@
   "order": 67,
   "release": "1.5.0",
   "title": "Gambito de dama",
-  "description": "El peón de gambito quedó aislado en el centro y el Rey blanco recibió un ataque diagonal fulminante en la sexta fila. Deduce dónde estaba cada pieza.",
+  "description": "El acta del torneo conserva el gambito de apertura y varias distancias entre piezas. Reconstruye la posición que faltaba.",
   "difficulty": "easy",
   "size": 8,
   "cover": "portada-ajedrez.svg",
@@ -83,13 +83,9 @@
       "piece": "white-bishop",
       "clues": [
         {
-          "kind": "column",
-          "number": 1
-        },
-        {
           "kind": "next_to",
           "object": "#",
-          "asset": "torre-ajedrez"
+          "asset": "peon-ajedrez"
         }
       ]
     },
@@ -100,13 +96,13 @@
       "piece": "black-bishop",
       "clues": [
         {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "peon-ajedrez"
+          "kind": "row",
+          "number": 4
         },
         {
-          "kind": "chess_capture",
-          "person": "A"
+          "kind": "column_distance",
+          "person": "D",
+          "distance": 2
         }
       ]
     },
@@ -122,8 +118,8 @@
           "asset": "peon-ajedrez"
         },
         {
-          "kind": "chess_capture",
-          "person": "B"
+          "kind": "row",
+          "number": 2
         }
       ]
     },
@@ -134,13 +130,19 @@
       "piece": "black-knight",
       "clues": [
         {
-          "kind": "row",
-          "number": 1
-        },
-        {
           "kind": "next_to",
           "object": "#",
           "asset": "peon-ajedrez"
+        },
+        {
+          "kind": "row_distance",
+          "person": "F",
+          "distance": 4
+        },
+        {
+          "kind": "column_distance",
+          "person": "E",
+          "distance": 2
         }
       ]
     },
@@ -151,17 +153,9 @@
       "piece": "white-queen",
       "clues": [
         {
-          "kind": "column",
-          "number": 6
-        },
-        {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "peon-ajedrez"
-        },
-        {
-          "kind": "south",
-          "person": "F"
+          "kind": "column_distance",
+          "person": "F",
+          "distance": 1
         }
       ]
     },
@@ -172,13 +166,18 @@
       "piece": "black-queen",
       "clues": [
         {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "torre-ajedrez"
+          "kind": "column_distance",
+          "person": "B",
+          "distance": 5
+        },
+        {
+          "kind": "row_distance",
+          "person": "G",
+          "distance": 3
         },
         {
           "kind": "east",
-          "person": "D"
+          "person": "C"
         }
       ]
     },
@@ -189,12 +188,9 @@
       "piece": "black-king",
       "clues": [
         {
-          "kind": "row",
-          "number": 8
-        },
-        {
-          "kind": "chess_capture",
-          "person": "E"
+          "kind": "column_distance",
+          "person": "D",
+          "distance": 1
         }
       ]
     },

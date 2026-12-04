@@ -108,7 +108,7 @@ test('El Cobre conserva su plano cenital y revela el asesinato al cerrar la sext
           await page.locator('#check-next').waitFor();
           assert.equal(await page.locator('#check-next').getAttribute('href'), `/level/${next.id}/`);
         } else {
-          assert.equal(await page.locator('#check-culprit figcaption strong').textContent(), 'Elías Vega');
+          assert.equal(await page.locator('#check-culprit figcaption strong').textContent(), 'Elías');
           assert.equal(await page.locator('#check-next').isVisible(), false);
         }
         await page.locator('#check-levels').click();
@@ -167,7 +167,7 @@ test('El Cóndor muestra el plano del avión y resuelve las tres escenas de cola
       const art = page.locator('.check-evidence-art');
       assert.ok(await art.evaluate(node => node.decode().then(() => node.naturalWidth > 0)));
       if (!next) {
-        assert.equal(await page.locator('#check-culprit figcaption strong').textContent(), 'Damián Vera');
+        assert.equal(await page.locator('#check-culprit figcaption strong').textContent(), 'Damián');
       }
       await page.locator('#check-levels').click();
       await plane.getByText(
@@ -617,6 +617,59 @@ test('En el tablero experto, el arrastre marca varias casillas y se deshace de u
   }
 });
 
+test('Marcar una casilla de un tablero experto actualiza solo su etiqueta', async () => {
+  const context = await player(browser);
+  try {
+    const page = await context.newPage();
+    await open(page, app.origin, '/level/la-escala-del-crucero/');
+    await page.locator('#cross').click();
+    const cell = page.locator('#cells .cell:not(.is-obstacle)').first();
+    await cell.evaluate(target => {
+      window.changedCells = [];
+      new MutationObserver(records => {
+        window.changedCells.push(...records.map(record => record.target === target));
+      }).observe(document.querySelector('#cells'), {
+        attributes: true, subtree: true, attributeFilter: ['aria-label'],
+      });
+    });
+    await cell.click();
+    assert.match(await cell.getAttribute('aria-label'), /X manual$/);
+    const cells = await page.evaluate(() => window.changedCells);
+    assert.equal(cells.length, 1);
+    assert.equal(cells[0], true);
+  } finally {
+    await context.close();
+  }
+});
+
+test('La pantalla de carga cubre el nivel mientras se prepara una textura del suelo', async () => {
+  const context = await player(browser);
+  const page = await context.newPage();
+  let releaseTexture;
+  const textureReady = new Promise(resolve => { releaseTexture = resolve; });
+  try {
+    await page.route('**/suelo-parquet.svg', async route => {
+      await textureReady;
+      await route.continue();
+    });
+    const textureRequested = page.waitForRequest(request => request.url().endsWith('/suelo-parquet.svg'));
+    await page.goto(app.origin + '/level/la-escala-del-crucero/', { waitUntil: 'domcontentloaded' });
+    await textureRequested;
+    const screen = page.locator('#page-loading');
+    await assert.rejects(screen.waitFor({ state: 'detached', timeout: 2000 }), { name: 'TimeoutError' });
+    assert.equal(await page.locator('#page-content').evaluate(content => content.inert), true);
+    assert.equal(await page.locator('#puzzle-time').textContent(), '00:00');
+    releaseTexture();
+    await screen.waitFor({ state: 'detached' });
+    assert.equal(await page.locator('#cells .cell').count(), 256);
+    assert.equal(await page.locator('#page-content').evaluate(content => content.inert), false);
+    await page.locator('.puzzle-clock[aria-label="Tiempo de juego"]').waitFor();
+  } finally {
+    releaseTexture();
+    await context.close();
+  }
+});
+
 test('En escritorio se desplazan las tarjetas completas y las reglas quedan fijas', async () => {
   const level = catalog.find(item => item.id === 'el-convoy-de-las-tres');
   const context = await player(browser, { viewport: { width: 1280, height: 720 } });
@@ -825,9 +878,9 @@ test('El nivel de ajedrez renderiza el damero, las piezas, las pistas de captura
     const pack = page.locator('#chess-package');
     await pack.waitFor();
     assert.match(await pack.locator('#chess-package-icon').getAttribute('src'), /paquete-ajedrez\.svg$/);
-    assert.equal(await pack.locator('#chess-package-total').textContent(), '10');
+    assert.equal(await pack.locator('#chess-package-total').textContent(), '20');
     assert.equal(await pack.locator('#chess-package-solved').textContent(), '0');
-    assert.equal(await pack.locator('.level-card').count(), 10);
+    assert.equal(await pack.locator('.level-card').count(), 20);
     await pack.locator('.level-package-header').click();
     assert.equal(await pack.evaluate(node => node.open), true);
     await open(page, app.origin, level.url);
@@ -845,11 +898,9 @@ test('El nivel de ajedrez renderiza el damero, las piezas, las pistas de captura
     for (const { name, piece } of participants) {
       assert.deepEqual(portraitLayers[name], [`#portrait-piece-${piece}`]);
     }
-    assert.match(await page.locator('#people').textContent(), /Podría capturar a Alfil blanco \(A\)\./);
     assert.match(await page.locator('#people').textContent(), /Podría capturar a Alfil negro \(B\)\./);
-    assert.match(await page.locator('#people').textContent(), /Podría capturar a Reina blanca \(E\)\./);
-    assert.match(await page.locator('#people').textContent(), /Al este de Reina negra \(F\)\./);
-    assert.match(await page.locator('#people').textContent(), /Al suroeste de Reina blanca \(E\)\./);
+    assert.match(await page.locator('#people').textContent(), /A dos filas de Rey negro \(G\)\./);
+    assert.match(await page.locator('#people').textContent(), /Al sureste de Caballo blanco \(C\)\./);
 
     for (const person of participants) {
       const name = page.locator('.person-name-text', { hasText: new RegExp(`^${person.name}$`) });
@@ -864,6 +915,14 @@ test('El nivel de ajedrez renderiza el damero, las piezas, las pistas de captura
     assert.equal(await page.locator('#check-message').textContent(), 'Amenazaba al rey en jaque.');
     assert.equal(await page.locator('#check-culprit figcaption strong').textContent(), 'Caballo negro');
     assert.equal(await page.locator('#check-victim figcaption strong').textContent(), 'Rey blanco');
+
+    const newLevel = catalog.find(item => item.id === 'el-color-del-jaque');
+    assert.equal(newLevel.difficulty, 'medium');
+    await open(page, app.origin, newLevel.url);
+    await page.locator('dialog[data-level-tag="objetos-por-color"]').getByRole('button', { name: 'Entendido' }).click();
+    assert.match(await page.locator('#case-rules-list').textContent(), /amenaza en jaque al Rey negro/);
+    assert.match(await page.locator('#people').textContent(), /En una casilla (clara|oscura)\./);
+    assert.match(await page.locator('#people').textContent(), /En la misma diagonal que Rey negro \(H\)\./);
   } finally {
     await context.close();
   }

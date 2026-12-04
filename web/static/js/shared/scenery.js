@@ -15,6 +15,28 @@ function applyFloor(element, id, roomColor) {
   element.style.setProperty("--floor-pattern", pattern);
 }
 
+async function prepareBoardArtwork(board) {
+  const images = new Map(Array.from(board.querySelectorAll("img[src]"), image => [image.src, image]));
+  const backgrounds = new Set();
+  for (const floor of board.querySelectorAll(".scenery-floor")) backgrounds.add(floorTextureUrl(floor.dataset.floor));
+  for (const rug of board.querySelectorAll(".modular-alfombra")) backgrounds.add(resourceUrl(`${rug.dataset.pattern}.svg`));
+  for (const url of backgrounds) {
+    if (images.has(url)) continue;
+    const image = new Image();
+    image.src = url;
+    images.set(url, image);
+  }
+
+  const decoded = Promise.allSettled(Array.from(images.values(), image => image.decode()));
+  let timeout;
+  const deadline = new Promise(resolve => { timeout = setTimeout(resolve, 10000); });
+  try {
+    await Promise.race([decoded, deadline]);
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
 function usesCustomArtwork(asset, shape) {
   return asset?.modular && assetFamily(asset) !== "alfombra" && shape
     && (shape.length !== asset.shape.length || shape.some((row, y) => row !== asset.shape[y]));
@@ -179,4 +201,4 @@ function sceneryTile(tile) {
   return frame;
 }
 
-export { applyFloor, loadModularArtwork, makeScenery, modularOutline, sceneryTile };
+export { applyFloor, loadModularArtwork, makeScenery, modularOutline, prepareBoardArtwork, sceneryTile };
