@@ -108,7 +108,7 @@ test('El Cobre conserva su plano cenital y revela el asesinato al cerrar la sext
           await page.locator('#check-next').waitFor();
           assert.equal(await page.locator('#check-next').getAttribute('href'), `/level/${next.id}/`);
         } else {
-          assert.equal(await page.locator('#check-culprit figcaption strong').textContent(), 'Elías Vega');
+          assert.equal(await page.locator('#check-culprit figcaption strong').textContent(), 'Elías');
           assert.equal(await page.locator('#check-next').isVisible(), false);
         }
         await page.locator('#check-levels').click();
@@ -167,7 +167,7 @@ test('El Cóndor muestra el plano del avión y resuelve las tres escenas de cola
       const art = page.locator('.check-evidence-art');
       assert.ok(await art.evaluate(node => node.decode().then(() => node.naturalWidth > 0)));
       if (!next) {
-        assert.equal(await page.locator('#check-culprit figcaption strong').textContent(), 'Damián Vera');
+        assert.equal(await page.locator('#check-culprit figcaption strong').textContent(), 'Damián');
       }
       await page.locator('#check-levels').click();
       await plane.getByText(

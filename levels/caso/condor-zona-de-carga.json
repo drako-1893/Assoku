@@ -157,7 +157,7 @@
   "rules": [],
   "participants": [
     {
-      "name": "Alba Soto",
+      "name": "Alba",
       "initial": "A",
       "sex": "female",
       "color": "#e9b38b",
@@ -180,7 +180,7 @@
       ]
     },
     {
-      "name": "Bruno Pardo",
+      "name": "Bruno",
       "initial": "B",
       "sex": "male",
       "color": "#b5d7cb",
@@ -202,7 +202,7 @@
       ]
     },
     {
-      "name": "Clara Ríos",
+      "name": "Clara",
       "initial": "C",
       "sex": "female",
       "color": "#efc978",
@@ -224,7 +224,7 @@
       ]
     },
     {
-      "name": "Darío Nava",
+      "name": "Darío",
       "initial": "D",
       "sex": "male",
       "color": "#b9b3dd",
@@ -247,7 +247,7 @@
       ]
     },
     {
-      "name": "Elena Maza",
+      "name": "Elena",
       "initial": "E",
       "sex": "female",
       "color": "#e4a3a4",
@@ -269,7 +269,7 @@
       ]
     },
     {
-      "name": "Fabián Lara",
+      "name": "Fabián",
       "initial": "F",
       "sex": "male",
       "color": "#94c3d4",
@@ -292,7 +292,7 @@
       ]
     },
     {
-      "name": "Gael Cano",
+      "name": "Gael",
       "initial": "G",
       "sex": "male",
       "color": "#a9cb8d",

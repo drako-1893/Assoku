@@ -162,7 +162,7 @@
   "rules": [],
   "participants": [
     {
-      "name": "Ada Neri",
+      "name": "Ada",
       "initial": "A",
       "sex": "female",
       "color": "#e9b38b",
@@ -184,7 +184,7 @@
       ]
     },
     {
-      "name": "Hugo Soler",
+      "name": "Hugo",
       "initial": "H",
       "sex": "male",
       "color": "#b5d7cb",
@@ -205,7 +205,7 @@
       ]
     },
     {
-      "name": "Irene Paz",
+      "name": "Irene",
       "initial": "I",
       "sex": "female",
       "color": "#efc978",
@@ -247,7 +247,7 @@
       ]
     },
     {
-      "name": "Marco Gil",
+      "name": "Marco",
       "initial": "M",
       "sex": "male",
       "color": "#e4a3a4",
@@ -268,7 +268,7 @@
       ]
     },
     {
-      "name": "Nora Vega",
+      "name": "Nora",
       "initial": "N",
       "sex": "female",
       "color": "#94c3d4",
