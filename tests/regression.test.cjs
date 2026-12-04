@@ -588,11 +588,10 @@ test('El consejo de reglas se muestra una sola vez y espera al consejo de objeto
 });
 
 test('En el tablero experto, el arrastre marca varias casillas y se deshace de una vez', async () => {
-  const level = catalog.find(item => item.size === 16);
   const context = await player(browser, { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   try {
     const page = await context.newPage();
-    await open(page, app.origin, level.url);
+    await open(page, app.origin, '/level/la-escala-del-crucero/');
     assert.deepEqual(await page.locator('.controls .tool:visible .tool-label').allTextContents(), ['Marca X', 'Borrar', 'Solución', 'Tutorial']);
     const cells = page.locator('#cells .cell');
     assert.equal(await cells.count(), 256);
@@ -858,6 +857,11 @@ test('El catálogo original de Recursos abre para un administrador', async () =>
     assert.match(await page.getByRole('link', { name: 'Contenedor aéreo', exact: true }).getAttribute('href'), /condor-contenedor\.svg$/);
     assert.match(await page.getByRole('link', { name: 'Piso de carga aérea', exact: true }).getAttribute('href'), /suelo-piso-carga-aerea\.svg$/);
     assert.match(await page.getByRole('link', { name: 'Gorra de comandante', exact: true }).getAttribute('href'), /helmet-condor-gorra\.svg$/);
+    const zoo = page.locator('#zoologico');
+    const crocodile = zoo.getByRole('link', { name: 'Cocodrilo', exact: true });
+    assert.match(await crocodile.getAttribute('href'), /zoo-cocodrilo\.svg$/);
+    await crocodile.focus();
+    assert.equal(await zoo.locator('.example-cell.is-highlighted').count(), 2);
     assert.match(await page.getByRole('link', { name: 'Peón', exact: true }).getAttribute('href'), /peon-ajedrez\.svg$/);
     assert.match(await page.getByRole('link', { name: 'Torre', exact: true }).getAttribute('href'), /torre-ajedrez\.svg$/);
     assert.match(await page.getByRole('link', { name: 'Damero de ajedrez', exact: true }).getAttribute('href'), /suelo-damero-ajedrez\.svg$/);
