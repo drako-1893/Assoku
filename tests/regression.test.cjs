@@ -617,6 +617,59 @@ test('En el tablero experto, el arrastre marca varias casillas y se deshace de u
   }
 });
 
+test('Marcar una casilla de un tablero experto actualiza solo su etiqueta', async () => {
+  const context = await player(browser);
+  try {
+    const page = await context.newPage();
+    await open(page, app.origin, '/level/la-escala-del-crucero/');
+    await page.locator('#cross').click();
+    const cell = page.locator('#cells .cell:not(.is-obstacle)').first();
+    await cell.evaluate(target => {
+      window.changedCells = [];
+      new MutationObserver(records => {
+        window.changedCells.push(...records.map(record => record.target === target));
+      }).observe(document.querySelector('#cells'), {
+        attributes: true, subtree: true, attributeFilter: ['aria-label'],
+      });
+    });
+    await cell.click();
+    assert.match(await cell.getAttribute('aria-label'), /X manual$/);
+    const cells = await page.evaluate(() => window.changedCells);
+    assert.equal(cells.length, 1);
+    assert.equal(cells[0], true);
+  } finally {
+    await context.close();
+  }
+});
+
+test('La pantalla de carga cubre el nivel mientras se prepara una textura del suelo', async () => {
+  const context = await player(browser);
+  const page = await context.newPage();
+  let releaseTexture;
+  const textureReady = new Promise(resolve => { releaseTexture = resolve; });
+  try {
+    await page.route('**/suelo-parquet.svg', async route => {
+      await textureReady;
+      await route.continue();
+    });
+    const textureRequested = page.waitForRequest(request => request.url().endsWith('/suelo-parquet.svg'));
+    await page.goto(app.origin + '/level/la-escala-del-crucero/', { waitUntil: 'domcontentloaded' });
+    await textureRequested;
+    const screen = page.locator('#page-loading');
+    await assert.rejects(screen.waitFor({ state: 'detached', timeout: 2000 }), { name: 'TimeoutError' });
+    assert.equal(await page.locator('#page-content').evaluate(content => content.inert), true);
+    assert.equal(await page.locator('#puzzle-time').textContent(), '00:00');
+    releaseTexture();
+    await screen.waitFor({ state: 'detached' });
+    assert.equal(await page.locator('#cells .cell').count(), 256);
+    assert.equal(await page.locator('#page-content').evaluate(content => content.inert), false);
+    await page.locator('.puzzle-clock[aria-label="Tiempo de juego"]').waitFor();
+  } finally {
+    releaseTexture();
+    await context.close();
+  }
+});
+
 test('En escritorio se desplazan las tarjetas completas y las reglas quedan fijas', async () => {
   const level = catalog.find(item => item.id === 'el-convoy-de-las-tres');
   const context = await player(browser, { viewport: { width: 1280, height: 720 } });

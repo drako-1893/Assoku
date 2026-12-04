@@ -1,3 +1,5 @@
+import { pageLoadingFinished } from "../shared/loading.js";
+
 export function mountPuzzleTimer(display, canPlay) {
   const clock = display.closest(".puzzle-clock");
   const icon = clock.querySelector("use");
@@ -5,6 +7,7 @@ export function mountPuzzleTimer(display, canPlay) {
   let elapsed = 0;
   let startedAt = null;
   let interval;
+  let pageReady = false;
   let pageActive = true;
   let canPersist = true;
 
@@ -49,7 +52,7 @@ export function mountPuzzleTimer(display, canPlay) {
   }
 
   function sync() {
-    if (!key || !pageActive || document.visibilityState !== "visible" || !document.hasFocus()
+    if (!key || !pageReady || !pageActive || document.visibilityState !== "visible" || !document.hasFocus()
         || document.querySelector("dialog[open]") || !canPlay()) {
       pause();
     } else if (startedAt === null) {
@@ -64,6 +67,10 @@ export function mountPuzzleTimer(display, canPlay) {
   for (const dialog of document.querySelectorAll("dialog")) {
     dialogs.observe(dialog, { attributes: true, attributeFilter: ["open"] });
   }
+  void pageLoadingFinished.then(() => {
+    pageReady = true;
+    sync();
+  });
   document.addEventListener("visibilitychange", sync);
   window.addEventListener("focus", sync);
   window.addEventListener("blur", pause);
