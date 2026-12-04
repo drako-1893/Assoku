@@ -1,0 +1,216 @@
+{
+  "version": 2,
+  "type": "clasico",
+  "id": "los-escaques-del-espejo",
+  "order": 80,
+  "release": "1.5.0",
+  "title": "Los escaques del espejo",
+  "description": "Dos testigos vieron el tablero desde extremos opuestos. Coinciden en el color de los escaques y en la separación horizontal entre varias piezas.",
+  "difficulty": "hard",
+  "size": 8,
+  "cover": "torre-ajedrez.svg",
+  "theme": "chess",
+  "tags": [
+    "reglas-del-caso"
+  ],
+  "rooms": [
+    {
+      "id": "A",
+      "name": "Tablero",
+      "floor": "damero-ajedrez",
+      "color": "#d8bf9b",
+      "obstacle_asset": "peon-ajedrez"
+    }
+  ],
+  "room_types": [],
+  "room_map": [
+    "AAAAAAAA",
+    "AAAAAAAA",
+    "AAAAAAAA",
+    "AAAAAAAA",
+    "AAAAAAAA",
+    "AAAAAAAA",
+    "AAAAAAAA",
+    "AAAAAAAA"
+  ],
+  "tiles": [
+    "#.......",
+    "...#....",
+    "#.......",
+    "........",
+    ".#......",
+    "........",
+    ".#....#.",
+    "........"
+  ],
+  "scenery": [
+    {
+      "asset": "torre-ajedrez",
+      "row": 3,
+      "column": 1
+    },
+    {
+      "asset": "torre-ajedrez",
+      "row": 7,
+      "column": 7
+    },
+    {
+      "asset": "peon-ajedrez",
+      "row": 5,
+      "column": 2
+    },
+    {
+      "asset": "peon-ajedrez",
+      "row": 1,
+      "column": 1
+    },
+    {
+      "asset": "peon-ajedrez",
+      "row": 2,
+      "column": 4
+    },
+    {
+      "asset": "peon-ajedrez",
+      "row": 7,
+      "column": 2
+    }
+  ],
+  "participants": [
+    {
+      "name": "Alfil blanco",
+      "initial": "A",
+      "color": "#f6e5c4",
+      "piece": "white-bishop",
+      "clues": [
+        {
+          "kind": "column_distance",
+          "person": "E",
+          "distance": 2
+        },
+        {
+          "kind": "southwest",
+          "person": "D"
+        },
+        {
+          "kind": "row_distance",
+          "person": "F",
+          "distance": 3
+        }
+      ]
+    },
+    {
+      "name": "Alfil negro",
+      "initial": "B",
+      "color": "#c9b3f5",
+      "piece": "black-bishop",
+      "clues": [
+        {
+          "kind": "column_distance",
+          "person": "E",
+          "distance": 3
+        },
+        {
+          "kind": "row_distance",
+          "person": "F",
+          "distance": 5
+        }
+      ]
+    },
+    {
+      "name": "Caballo blanco",
+      "initial": "C",
+      "color": "#a8e6cf",
+      "piece": "white-knight",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 7
+        },
+        {
+          "kind": "column_distance",
+          "person": "D",
+          "distance": 7
+        }
+      ]
+    },
+    {
+      "name": "Caballo negro",
+      "initial": "D",
+      "color": "#f5a6b8",
+      "piece": "black-knight",
+      "clues": [
+        {
+          "kind": "room_corner"
+        }
+      ]
+    },
+    {
+      "name": "Reina blanca",
+      "initial": "E",
+      "color": "#ffe08a",
+      "piece": "white-queen",
+      "clues": [
+        {
+          "kind": "chess_capture",
+          "person": "F"
+        },
+        {
+          "kind": "column_distance",
+          "person": "C",
+          "distance": 3
+        }
+      ]
+    },
+    {
+      "name": "Reina negra",
+      "initial": "F",
+      "color": "#9bc9f5",
+      "piece": "black-queen",
+      "clues": [
+        {
+          "kind": "column",
+          "number": 5
+        },
+        {
+          "kind": "column_distance",
+          "person": "G",
+          "distance": 3
+        }
+      ]
+    },
+    {
+      "name": "Rey blanco",
+      "initial": "G",
+      "color": "#f5be91",
+      "piece": "white-king",
+      "clues": [
+        {
+          "kind": "chess_square_color",
+          "color": "light"
+        }
+      ]
+    },
+    {
+      "name": "Rey negro",
+      "initial": "H",
+      "color": "#d4e89e",
+      "piece": "black-king",
+      "clues": null
+    }
+  ],
+  "rules": [
+    {
+      "kind": "chess_check"
+    }
+  ],
+  "solution": {
+    "A": 45,
+    "B": 62,
+    "C": 48,
+    "D": 7,
+    "E": 27,
+    "F": 20,
+    "G": 9,
+    "H": 34
+  }
+}

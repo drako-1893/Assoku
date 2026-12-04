@@ -1,0 +1,219 @@
+{
+  "version": 2,
+  "type": "clasico",
+  "id": "las-esquinas-del-damero",
+  "order": 77,
+  "release": "1.5.0",
+  "title": "Las esquinas del damero",
+  "description": "Una fotografía conserva parte del perímetro. Las notas del árbitro enlazan las esquinas con el color y la posición relativa de otras fichas.",
+  "difficulty": "medium",
+  "size": 8,
+  "cover": "torre-ajedrez.svg",
+  "theme": "chess",
+  "tags": [
+    "objetos-por-color",
+    "reglas-del-caso"
+  ],
+  "rooms": [
+    {
+      "id": "A",
+      "name": "Tablero",
+      "floor": "damero-ajedrez",
+      "color": "#d8bf9b",
+      "obstacle_asset": "peon-ajedrez"
+    }
+  ],
+  "room_types": [],
+  "room_map": [
+    "AAAAAAAA",
+    "AAAAAAAA",
+    "AAAAAAAA",
+    "AAAAAAAA",
+    "AAAAAAAA",
+    "AAAAAAAA",
+    "AAAAAAAA",
+    "AAAAAAAA"
+  ],
+  "tiles": [
+    "#.....#.",
+    "........",
+    "........",
+    ".#..#...",
+    "......#.",
+    "........",
+    "......#.",
+    "....#..."
+  ],
+  "scenery": [
+    {
+      "asset": "torre-ajedrez",
+      "row": 1,
+      "column": 1
+    },
+    {
+      "asset": "torre-ajedrez",
+      "row": 7,
+      "column": 7
+    },
+    {
+      "asset": "peon-ajedrez",
+      "row": 8,
+      "column": 5
+    },
+    {
+      "asset": "peon-ajedrez",
+      "row": 4,
+      "column": 2
+    },
+    {
+      "asset": "peon-ajedrez",
+      "row": 5,
+      "column": 7
+    },
+    {
+      "asset": "peon-ajedrez",
+      "row": 1,
+      "column": 7
+    },
+    {
+      "asset": "peon-ajedrez",
+      "row": 4,
+      "column": 5
+    }
+  ],
+  "participants": [
+    {
+      "name": "Alfil blanco",
+      "initial": "A",
+      "color": "#f6e5c4",
+      "piece": "white-bishop",
+      "clues": [
+        {
+          "kind": "row_distance",
+          "person": "G",
+          "distance": 3
+        }
+      ]
+    },
+    {
+      "name": "Alfil negro",
+      "initial": "B",
+      "color": "#c9b3f5",
+      "piece": "black-bishop",
+      "clues": [
+        {
+          "kind": "room_corner"
+        },
+        {
+          "kind": "chess_square_color",
+          "color": "light"
+        }
+      ]
+    },
+    {
+      "name": "Caballo blanco",
+      "initial": "C",
+      "color": "#a8e6cf",
+      "piece": "white-knight",
+      "clues": [
+        {
+          "kind": "column_distance",
+          "person": "G",
+          "distance": 4
+        },
+        {
+          "kind": "row",
+          "number": 3
+        }
+      ]
+    },
+    {
+      "name": "Caballo negro",
+      "initial": "D",
+      "color": "#f5a6b8",
+      "piece": "black-knight",
+      "clues": [
+        {
+          "kind": "chess_square_color",
+          "color": "dark"
+        }
+      ]
+    },
+    {
+      "name": "Reina blanca",
+      "initial": "E",
+      "color": "#ffe08a",
+      "piece": "white-queen",
+      "clues": [
+        {
+          "kind": "column",
+          "number": 4
+        },
+        {
+          "kind": "row_distance",
+          "person": "B",
+          "distance": 3
+        }
+      ]
+    },
+    {
+      "name": "Reina negra",
+      "initial": "F",
+      "color": "#9bc9f5",
+      "piece": "black-queen",
+      "clues": [
+        {
+          "kind": "chess_square_color",
+          "color": "dark"
+        },
+        {
+          "kind": "northwest",
+          "person": "C"
+        },
+        {
+          "kind": "column_distance",
+          "person": "G",
+          "distance": 1
+        }
+      ]
+    },
+    {
+      "name": "Rey negro",
+      "initial": "G",
+      "color": "#f5be91",
+      "piece": "black-king",
+      "clues": [
+        {
+          "kind": "northwest",
+          "person": "D"
+        },
+        {
+          "kind": "chess_diagonal",
+          "person": "A"
+        }
+      ]
+    },
+    {
+      "name": "Rey blanco",
+      "initial": "H",
+      "color": "#d4e89e",
+      "piece": "white-king",
+      "clues": null
+    }
+  ],
+  "rules": [
+    {
+      "kind": "chess_check"
+    }
+  ],
+  "solution": {
+    "A": 53,
+    "B": 63,
+    "C": 22,
+    "D": 44,
+    "E": 35,
+    "F": 1,
+    "G": 26,
+    "H": 8
+  }
+}

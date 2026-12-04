@@ -262,7 +262,7 @@ export function startGame(level, loadWalkthrough) {
   const ruleList = document.querySelector("#case-rules-list");
   for (const rule of level.rules) {
     const item = document.createElement("li");
-    item.textContent = ruleText(rule, rooms);
+    item.textContent = ruleText(rule, rooms, participants);
     ruleList.append(item);
   }
   document.querySelector("#seat-rule-help").hidden = !level.rules.some(rule => rule.kind === "seated_exactly");

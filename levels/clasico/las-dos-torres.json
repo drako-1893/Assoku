@@ -5,7 +5,7 @@
   "order": 68,
   "release": "1.5.0",
   "title": "Las dos torres",
-  "description": "Entre las dos torres quedaron atrapadas las piezas mayores antes del golpe de dama en la columna A. Ubica las ocho fichas del damero.",
+  "description": "Las torres inmóviles sirven de referencia en la última foto de la partida. Cruza sus vecindades con los colores del damero.",
   "difficulty": "easy",
   "size": 8,
   "cover": "portada-ajedrez.svg",
@@ -83,13 +83,8 @@
       "piece": "white-bishop",
       "clues": [
         {
-          "kind": "column",
-          "number": 8
-        },
-        {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "torre-ajedrez"
+          "kind": "chess_square_color",
+          "color": "dark"
         }
       ]
     },
@@ -100,13 +95,8 @@
       "piece": "black-bishop",
       "clues": [
         {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "peon-ajedrez"
-        },
-        {
-          "kind": "chess_capture",
-          "person": "A"
+          "kind": "row",
+          "number": 4
         }
       ]
     },
@@ -117,12 +107,11 @@
       "piece": "white-knight",
       "clues": [
         {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "peon-ajedrez"
+          "kind": "west",
+          "person": "A"
         },
         {
-          "kind": "chess_capture",
+          "kind": "northwest",
           "person": "B"
         }
       ]
@@ -134,13 +123,8 @@
       "piece": "black-knight",
       "clues": [
         {
-          "kind": "row",
-          "number": 1
-        },
-        {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "peon-ajedrez"
+          "kind": "column",
+          "number": 5
         }
       ]
     },
@@ -151,17 +135,12 @@
       "piece": "white-queen",
       "clues": [
         {
-          "kind": "column",
-          "number": 3
+          "kind": "chess_square_color",
+          "color": "light"
         },
         {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "peon-ajedrez"
-        },
-        {
-          "kind": "south",
-          "person": "F"
+          "kind": "chess_diagonal",
+          "person": "G"
         }
       ]
     },
@@ -177,8 +156,14 @@
           "asset": "torre-ajedrez"
         },
         {
-          "kind": "west",
-          "person": "D"
+          "kind": "column_distance",
+          "person": "C",
+          "distance": 4
+        },
+        {
+          "kind": "row_distance",
+          "person": "D",
+          "distance": 4
         }
       ]
     },
@@ -189,12 +174,9 @@
       "piece": "black-king",
       "clues": [
         {
-          "kind": "row",
-          "number": 8
-        },
-        {
-          "kind": "chess_capture",
-          "person": "E"
+          "kind": "row_distance",
+          "person": "D",
+          "distance": 7
         }
       ]
     },

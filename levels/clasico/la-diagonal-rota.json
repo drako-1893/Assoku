@@ -5,7 +5,7 @@
   "order": 66,
   "release": "1.5.0",
   "title": "La diagonal rota",
-  "description": "Una torre bloqueó la retirada central mientras el alfil negro se infiltraba por el flanco de rey. Reconstruye el tablero para hallar quién dio el jaque.",
+  "description": "Una torre quedó inmóvil en el centro. Los testigos recuerdan diagonales compartidas y desde qué flanco vieron cada pieza.",
   "difficulty": "easy",
   "size": 8,
   "cover": "peon-ajedrez.svg",
@@ -83,13 +83,12 @@
       "piece": "white-bishop",
       "clues": [
         {
-          "kind": "column",
-          "number": 1
+          "kind": "southwest",
+          "person": "C"
         },
         {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "torre-ajedrez"
+          "kind": "chess_diagonal",
+          "person": "F"
         }
       ]
     },
@@ -100,13 +99,13 @@
       "piece": "black-bishop",
       "clues": [
         {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "torre-ajedrez"
+          "kind": "column_distance",
+          "person": "E",
+          "distance": 1
         },
         {
-          "kind": "east",
-          "person": "D"
+          "kind": "row",
+          "number": 5
         }
       ]
     },
@@ -117,13 +116,12 @@
       "piece": "white-knight",
       "clues": [
         {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "peon-ajedrez"
+          "kind": "chess_square_color",
+          "color": "dark"
         },
         {
-          "kind": "chess_capture",
-          "person": "F"
+          "kind": "southwest",
+          "person": "D"
         }
       ]
     },
@@ -134,13 +132,8 @@
       "piece": "black-knight",
       "clues": [
         {
-          "kind": "row",
-          "number": 1
-        },
-        {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "peon-ajedrez"
+          "kind": "column",
+          "number": 4
         }
       ]
     },
@@ -151,17 +144,12 @@
       "piece": "white-queen",
       "clues": [
         {
+          "kind": "southwest",
+          "person": "B"
+        },
+        {
           "kind": "column",
           "number": 6
-        },
-        {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "peon-ajedrez"
-        },
-        {
-          "kind": "south",
-          "person": "B"
         }
       ]
     },
@@ -172,13 +160,8 @@
       "piece": "black-queen",
       "clues": [
         {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "peon-ajedrez"
-        },
-        {
-          "kind": "chess_capture",
-          "person": "A"
+          "kind": "row",
+          "number": 4
         }
       ]
     },
@@ -189,11 +172,7 @@
       "piece": "black-king",
       "clues": [
         {
-          "kind": "row",
-          "number": 8
-        },
-        {
-          "kind": "chess_capture",
+          "kind": "southwest",
           "person": "E"
         }
       ]
