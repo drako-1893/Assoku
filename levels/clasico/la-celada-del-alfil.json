@@ -5,12 +5,13 @@
   "order": 72,
   "release": "1.5.0",
   "title": "La celada del alfil",
-  "description": "Un sacrificio en la columna H atrajo a las piezas blancas mientras el alfil negro tendía la celada definitiva en el flanco oeste.",
-  "difficulty": "easy",
+  "description": "La sala quedó a oscuras tras una jugada dudosa. Los testigos recuerdan el color de varios escaques y las diagonales que vieron.",
+  "difficulty": "medium",
   "size": 8,
   "cover": "torre-ajedrez.svg",
   "theme": "chess",
   "tags": [
+    "objetos-por-color",
     "reglas-del-caso"
   ],
   "rooms": [
@@ -83,13 +84,13 @@
       "piece": "white-bishop",
       "clues": [
         {
-          "kind": "column",
-          "number": 8
+          "kind": "chess_square_color",
+          "color": "dark"
         },
         {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "torre-ajedrez"
+          "kind": "row_distance",
+          "person": "G",
+          "distance": 5
         }
       ]
     },
@@ -100,13 +101,22 @@
       "piece": "black-bishop",
       "clues": [
         {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "torre-ajedrez"
+          "kind": "chess_square_color",
+          "color": "dark"
         },
         {
-          "kind": "west",
-          "person": "D"
+          "kind": "column_distance",
+          "person": "E",
+          "distance": 1
+        },
+        {
+          "kind": "south",
+          "person": "F"
+        },
+        {
+          "kind": "row_distance",
+          "person": "A",
+          "distance": 2
         }
       ]
     },
@@ -117,13 +127,12 @@
       "piece": "white-knight",
       "clues": [
         {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "peon-ajedrez"
+          "kind": "chess_square_color",
+          "color": "light"
         },
         {
-          "kind": "chess_capture",
-          "person": "F"
+          "kind": "chess_diagonal",
+          "person": "D"
         }
       ]
     },
@@ -134,13 +143,18 @@
       "piece": "black-knight",
       "clues": [
         {
-          "kind": "row",
-          "number": 1
+          "kind": "column_distance",
+          "person": "G",
+          "distance": 1
         },
         {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "peon-ajedrez"
+          "kind": "row_distance",
+          "person": "F",
+          "distance": 3
+        },
+        {
+          "kind": "east",
+          "person": "E"
         }
       ]
     },
@@ -151,17 +165,16 @@
       "piece": "white-queen",
       "clues": [
         {
-          "kind": "column",
-          "number": 3
+          "kind": "row",
+          "number": 7
         },
         {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "peon-ajedrez"
+          "kind": "chess_diagonal",
+          "person": "G"
         },
         {
-          "kind": "south",
-          "person": "B"
+          "kind": "chess_square_color",
+          "color": "light"
         }
       ]
     },
@@ -172,13 +185,12 @@
       "piece": "black-queen",
       "clues": [
         {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "peon-ajedrez"
+          "kind": "chess_square_color",
+          "color": "dark"
         },
         {
-          "kind": "chess_capture",
-          "person": "A"
+          "kind": "southeast",
+          "person": "C"
         }
       ]
     },
@@ -189,12 +201,8 @@
       "piece": "black-king",
       "clues": [
         {
-          "kind": "row",
-          "number": 8
-        },
-        {
-          "kind": "chess_capture",
-          "person": "E"
+          "kind": "southwest",
+          "person": "C"
         }
       ]
     },

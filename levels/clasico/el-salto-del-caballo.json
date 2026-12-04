@@ -5,7 +5,7 @@
   "order": 69,
   "release": "1.5.0",
   "title": "El salto del caballo",
-  "description": "Dos peones cerraban la primera fila cuando un salto inesperado decidió la partida. Averigua desde qué escaque se lanzó el jaque.",
+  "description": "La grabación se corta justo antes del jaque. En el acta quedaron anotados varios saltos posibles y la separación entre algunas piezas.",
   "difficulty": "easy",
   "size": 8,
   "cover": "torre-ajedrez.svg",
@@ -83,13 +83,8 @@
       "piece": "white-bishop",
       "clues": [
         {
-          "kind": "column",
-          "number": 1
-        },
-        {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "torre-ajedrez"
+          "kind": "chess_capture",
+          "person": "B"
         }
       ]
     },
@@ -100,13 +95,8 @@
       "piece": "black-bishop",
       "clues": [
         {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "peon-ajedrez"
-        },
-        {
-          "kind": "chess_capture",
-          "person": "A"
+          "kind": "row",
+          "number": 5
         }
       ]
     },
@@ -117,13 +107,8 @@
       "piece": "white-knight",
       "clues": [
         {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "peon-ajedrez"
-        },
-        {
-          "kind": "chess_capture",
-          "person": "B"
+          "kind": "southwest",
+          "person": "E"
         }
       ]
     },
@@ -134,12 +119,17 @@
       "piece": "black-knight",
       "clues": [
         {
-          "kind": "column",
-          "number": 6
+          "kind": "chess_diagonal",
+          "person": "G"
         },
         {
           "kind": "chess_capture",
           "person": "E"
+        },
+        {
+          "kind": "row_distance",
+          "person": "A",
+          "distance": 4
         }
       ]
     },
@@ -150,13 +140,9 @@
       "piece": "white-queen",
       "clues": [
         {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "torre-ajedrez"
-        },
-        {
-          "kind": "east",
-          "person": "F"
+          "kind": "column_distance",
+          "person": "C",
+          "distance": 4
         }
       ]
     },
@@ -167,13 +153,13 @@
       "piece": "black-queen",
       "clues": [
         {
-          "kind": "row",
-          "number": 8
+          "kind": "column",
+          "number": 4
         },
         {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "peon-ajedrez"
+          "kind": "row_distance",
+          "person": "A",
+          "distance": 2
         }
       ]
     },
@@ -184,13 +170,13 @@
       "piece": "black-king",
       "clues": [
         {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "peon-ajedrez"
+          "kind": "column",
+          "number": 5
         },
         {
-          "kind": "northwest",
-          "person": "E"
+          "kind": "row_distance",
+          "person": "F",
+          "distance": 5
         }
       ]
     },

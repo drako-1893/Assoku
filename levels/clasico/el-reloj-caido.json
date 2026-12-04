@@ -5,12 +5,13 @@
   "order": 73,
   "release": "1.5.0",
   "title": "El reloj caído",
-  "description": "Con pocos segundos en el reloj, el flanco derecho quedó sembrado de amenazas cruzadas hasta el jaque definitivo en A1.",
-  "difficulty": "easy",
+  "description": "El reloj cayó al suelo antes de que se anotara la última posición. El árbitro conservó un registro de distancias y orientaciones.",
+  "difficulty": "medium",
   "size": 8,
   "cover": "portada-ajedrez.svg",
   "theme": "chess",
   "tags": [
+    "objetos-por-color",
     "reglas-del-caso"
   ],
   "rooms": [
@@ -83,13 +84,13 @@
       "piece": "white-bishop",
       "clues": [
         {
-          "kind": "row",
-          "number": 8
+          "kind": "column_distance",
+          "person": "B",
+          "distance": 1
         },
         {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "torre-ajedrez"
+          "kind": "south",
+          "person": "F"
         }
       ]
     },
@@ -100,13 +101,8 @@
       "piece": "black-bishop",
       "clues": [
         {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "peon-ajedrez"
-        },
-        {
-          "kind": "chess_capture",
-          "person": "A"
+          "kind": "southwest",
+          "person": "C"
         }
       ]
     },
@@ -117,13 +113,9 @@
       "piece": "white-knight",
       "clues": [
         {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "peon-ajedrez"
-        },
-        {
-          "kind": "chess_capture",
-          "person": "B"
+          "kind": "row_distance",
+          "person": "E",
+          "distance": 4
         }
       ]
     },
@@ -134,12 +126,9 @@
       "piece": "black-knight",
       "clues": [
         {
-          "kind": "row",
-          "number": 3
-        },
-        {
-          "kind": "chess_capture",
-          "person": "E"
+          "kind": "next_to",
+          "object": "#",
+          "asset": "peon-ajedrez"
         }
       ]
     },
@@ -150,13 +139,13 @@
       "piece": "white-queen",
       "clues": [
         {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "torre-ajedrez"
+          "kind": "column",
+          "number": 4
         },
         {
-          "kind": "north",
-          "person": "F"
+          "kind": "row_distance",
+          "person": "B",
+          "distance": 5
         }
       ]
     },
@@ -167,13 +156,12 @@
       "piece": "black-queen",
       "clues": [
         {
-          "kind": "column",
-          "number": 8
+          "kind": "row",
+          "number": 5
         },
         {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "peon-ajedrez"
+          "kind": "east",
+          "person": "A"
         }
       ]
     },
@@ -184,13 +172,13 @@
       "piece": "black-king",
       "clues": [
         {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "peon-ajedrez"
+          "kind": "row_distance",
+          "person": "C",
+          "distance": 2
         },
         {
-          "kind": "southwest",
-          "person": "E"
+          "kind": "east",
+          "person": "D"
         }
       ]
     },

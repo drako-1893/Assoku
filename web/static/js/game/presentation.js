@@ -33,6 +33,7 @@ export function clueReferenceKey(clue) {
     case "room": return `room:${clue.room}`;
     case "room_type": return `room_type:${clue.room_type}`;
     case "room_corner": return "room_corner";
+    case "chess_square_color": return `chess_square_color:${clue.color}`;
     case "on":
     case "next_to": return `object:${clue.asset ?? clue.object}`;
     default: return `person:${clue.person}`;
@@ -108,13 +109,17 @@ export function clueParts(clue, rooms, peopleByInitial, roomTypes = []) {
     case "room": return ["Estaba en la sala «", rooms.get(clue.room).name, "»."];
     case "room_type": return describedReference("Estaba en ", roomTypes.find(type => type.id === clue.room_type).label);
     case "room_corner": return ["Estaba en una ", "esquina de su sala", "."];
+    case "chess_square_color": return ["Estaba en una ", `casilla ${clue.color === "light" ? "clara" : "oscura"}`, "."];
+    case "row_distance":
     case "column_distance": {
-      const distance = clue.distance === 1 ? "una columna" : clue.distance === 2 ? "dos columnas" : clue.distance + " columnas";
+      const axis = clue.kind === "row_distance" ? "fila" : "columna";
+      const distance = clue.distance === 1 ? `una ${axis}` : `${clue.distance === 2 ? "dos" : clue.distance} ${axis}s`;
       return ["Estaba ", `a ${distance} de`, " ", personName, "."];
     }
     case "same_room": return ["Estaba en la misma sala que ", personName, "."];
     case "alone_with": return ["Estaba a solas con ", personName, "."];
     case "chess_capture": return ["Podría capturar a ", personName, "."];
+    case "chess_diagonal": return ["Estaba en la misma diagonal que ", personName, "."];
     default: return ["Estaba al ", directions[clue.kind], " de ", personName, "."];
   }
 }
@@ -123,7 +128,7 @@ export function clueText(clue, rooms, peopleByInitial, roomTypes) {
   return clueParts(clue, rooms, peopleByInitial, roomTypes).join("");
 }
 
-export function caseRuleTexts(rules, rooms) {
+export function caseRuleTexts(rules, rooms, participants) {
   const enclosures = [...rooms.values()].filter(room => room.room_type === "recinto");
   const enclosureIds = new Set(enclosures.map(room => room.id));
   const access = rules.filter(rule => rule.kind === "room_access" && enclosureIds.has(rule.room));
@@ -131,18 +136,18 @@ export function caseRuleTexts(rules, rooms) {
   if (enclosures.length < 2 || access.length !== enclosures.length
       || new Set(access.map(rule => rule.room)).size !== enclosures.length
       || !access.every(rule => rule.group === group)) {
-    return rules.map(rule => ruleText(rule, rooms));
+    return rules.map(rule => ruleText(rule, rooms, participants));
   }
   const counts = rules.filter(rule => rule.kind === "room_exactly" && enclosureIds.has(rule.room));
   const combined = [
     `«Recintos». Solo el grupo «${group}» podía estar en los recintos.`,
-    ...counts.map(rule => ruleText(rule, rooms)),
+    ...counts.map(rule => ruleText(rule, rooms, participants)),
   ].join(" ");
   const remaining = rules.filter(rule => !access.includes(rule) && !counts.includes(rule));
-  return [combined, ...remaining.map(rule => ruleText(rule, rooms))];
+  return [combined, ...remaining.map(rule => ruleText(rule, rooms, participants))];
 }
 
-function ruleText(rule, rooms) {
+function ruleText(rule, rooms, participants) {
   if (rule.kind === "room_exactly") {
     const room = rooms.get(rule.room).name;
     if (rule.count === 0) return `La sala «${room}» estaba vacía.`;
@@ -161,7 +166,8 @@ function ruleText(rule, rooms) {
     return "Toda persona compartía su sala con al menos otra.";
   }
   if (rule.kind === "chess_check") {
-    return "El culpable es la única pieza rival que amenaza en jaque al Rey blanco.";
+    const victim = participants.find(person => !person.clues && !person.is_evidence);
+    return `El culpable es la única pieza rival que amenaza en jaque al ${victim.name}.`;
   }
   if (rule.count === 0) return "Nadie estaba sentado.";
   if (rule.count === 1) return "Solo una persona estaba sentada.";

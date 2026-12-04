@@ -13,7 +13,7 @@ Desde H16, la ruta a la plaza central recorre 66 pasos. Cruza H14–H15 para ent
 3. Lidia está junto a una estatua. Mara está a cuatro columnas de ella. Las columnas H, P, E y M ya tienen dueño, lo que descarta L1, D7 e I14 para Lidia. De C8 y J13, la fila de Hugo deja J13. Joel está al sureste de Elisa en la fila 12, así que sus opciones son N12 y O12. Joel es el único que puede cubrir la columna O y queda en O12.
 4. Las pistas de Celia y Elisa dejan para ellas las filas 2 y 4. Celia está en K2 o K4 y Elisa en M2 o M4. Junto a la fuente, Félix solo puede usar I7 o I10. Hugo ya cubre la fila 8, Nicolás la columna H y Lidia la columna J. Las casillas de la columna G obligarían a Inés a situarse en la columna A, que Gala ocupa. A seis columnas de Félix, Inés debe usar la columna C. Con las filas 2, 4 y 8 cubiertas o reservadas, Inés queda en C10 y Félix en I7.
 5. El resto de las opciones de Bosco junto a una estatua desaparecen con las fichas colocadas. D7 pierde su fila e I14 pierde su columna, así que Bosco queda en L1. Esto deja a Karina en N11. En la fila 5, B5 queda para Alba porque L5 comparte columna con Bosco. La fila 3 debe ser de Darío. Elisa debe estar al sur de él y queda en M4, lo que deja a Celia en K2.
-6. Mara está a cuatro columnas de Lidia. La columna N de Karina la deja en la F. Darío es el único que puede ocupar la columna D y queda en D3. La fila 14 deja a Mara en F14. La casilla libre G9 sitúa a Pablo León en la plaza, donde Félix es su único acompañante.
+6. Mara está a cuatro columnas de Lidia. La columna N de Karina la deja en la F. Darío es el único que puede ocupar la columna D y queda en D3. La fila 14 deja a Mara en F14. La casilla libre G9 sitúa a Pablo en la plaza, donde Félix es su único acompañante.
 
 ## Posiciones
 
@@ -34,7 +34,7 @@ Desde H16, la ruta a la plaza central recorre 66 pasos. Cruza H14–H15 para ent
 | Mara | F14 | Setos Sur |
 | Nicolás | H15 | Entrada |
 | Olivia | E16 | Entrada |
-| Pablo León | G9 | Fuente |
+| Pablo | G9 | Fuente |
 
 ## Validación
 

@@ -132,13 +132,13 @@
     "evidence": {
       "title": "Libro de guardia del Cobre",
       "format": "train-ledger",
-      "deduction": "La credencial 27 vincula a Elías Vega con la palanca y la orden falsa. Fue el único en el estribo de la bodega al sonar el golpe. La maniobra para la que retiró la palanca nunca se hizo. La bolsa C-17 estaba en su cofre."
+      "deduction": "La credencial 27 vincula a Elías con la palanca y la orden falsa. Fue el único en el estribo de la bodega al sonar el golpe. La maniobra para la que retiró la palanca nunca se hizo. La bolsa C-17 estaba en su cofre."
     }
   },
   "rules": [],
   "participants": [
     {
-      "name": "Simón Arias",
+      "name": "Simón",
       "initial": "S",
       "sex": "male",
       "color": "#e9b38b",
@@ -160,7 +160,7 @@
       ]
     },
     {
-      "name": "Belén Prado",
+      "name": "Belén",
       "initial": "B",
       "sex": "female",
       "color": "#b5d7cb",
@@ -183,7 +183,7 @@
       ]
     },
     {
-      "name": "Celia Paz",
+      "name": "Celia",
       "initial": "C",
       "sex": "female",
       "color": "#efc978",
@@ -205,7 +205,7 @@
       ]
     },
     {
-      "name": "Mara León",
+      "name": "Mara",
       "initial": "M",
       "sex": "female",
       "color": "#b9b3dd",
@@ -228,7 +228,7 @@
       ]
     },
     {
-      "name": "Elías Vega",
+      "name": "Elías",
       "initial": "E",
       "sex": "male",
       "color": "#e4a3a4",
@@ -250,7 +250,7 @@
       ]
     },
     {
-      "name": "Fermín Roca",
+      "name": "Fermín",
       "initial": "F",
       "sex": "male",
       "color": "#94c3d4",
@@ -273,7 +273,7 @@
       ]
     },
     {
-      "name": "Gema Aro",
+      "name": "Gema",
       "initial": "G",
       "sex": "female",
       "color": "#a9cb8d",

@@ -5,12 +5,13 @@
   "order": 71,
   "release": "1.5.0",
   "title": "Jaque al descubierto",
-  "description": "Al retirarse la cortina de peones del ala oeste, el Rey blanco quedó expuesto en la esquina inferior izquierda. Reconstruye la maniobra.",
-  "difficulty": "easy",
+  "description": "El anotador perdió el dibujo de la posición final. Solo quedaron las distancias entre algunas filas y las diagonales que compartían las piezas.",
+  "difficulty": "medium",
   "size": 8,
   "cover": "peon-ajedrez.svg",
   "theme": "chess",
   "tags": [
+    "objetos-por-color",
     "reglas-del-caso"
   ],
   "rooms": [
@@ -83,13 +84,14 @@
       "piece": "white-bishop",
       "clues": [
         {
-          "kind": "row",
-          "number": 1
+          "kind": "column_distance",
+          "person": "B",
+          "distance": 1
         },
         {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "torre-ajedrez"
+          "kind": "row_distance",
+          "person": "D",
+          "distance": 5
         }
       ]
     },
@@ -100,13 +102,13 @@
       "piece": "black-bishop",
       "clues": [
         {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "peon-ajedrez"
+          "kind": "northwest",
+          "person": "F"
         },
         {
-          "kind": "chess_capture",
-          "person": "A"
+          "kind": "row_distance",
+          "person": "E",
+          "distance": 5
         }
       ]
     },
@@ -117,13 +119,8 @@
       "piece": "white-knight",
       "clues": [
         {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "peon-ajedrez"
-        },
-        {
-          "kind": "chess_capture",
-          "person": "B"
+          "kind": "column",
+          "number": 7
         }
       ]
     },
@@ -134,12 +131,12 @@
       "piece": "black-knight",
       "clues": [
         {
-          "kind": "row",
-          "number": 6
+          "kind": "column",
+          "number": 2
         },
         {
-          "kind": "chess_capture",
-          "person": "E"
+          "kind": "west",
+          "person": "G"
         }
       ]
     },
@@ -150,13 +147,14 @@
       "piece": "white-queen",
       "clues": [
         {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "torre-ajedrez"
+          "kind": "row_distance",
+          "person": "A",
+          "distance": 6
         },
         {
-          "kind": "south",
-          "person": "F"
+          "kind": "column_distance",
+          "person": "D",
+          "distance": 2
         }
       ]
     },
@@ -167,13 +165,9 @@
       "piece": "black-queen",
       "clues": [
         {
-          "kind": "column",
-          "number": 8
-        },
-        {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "peon-ajedrez"
+          "kind": "row_distance",
+          "person": "A",
+          "distance": 3
         }
       ]
     },
@@ -184,13 +178,9 @@
       "piece": "black-king",
       "clues": [
         {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "peon-ajedrez"
-        },
-        {
-          "kind": "northwest",
-          "person": "E"
+          "kind": "row_distance",
+          "person": "B",
+          "distance": 3
         }
       ]
     },

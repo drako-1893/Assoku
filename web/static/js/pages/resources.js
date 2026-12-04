@@ -49,6 +49,14 @@ const examples = {
       ["cobre-freno", 6, 2], ["cobre-estribo", 7, 3],
     ],
   },
+  "Zoológico": {
+    size: [6, 3], floor: "cesped",
+    layout: [
+      ["zoo-mono", 0, 0], ["zoo-iguana", 2, 0], ["zoo-cocodrilo", 4, 0],
+      ["zoo-roca", 1, 1], ["zoo-guijarros", 4, 1],
+      ["zoo-pato", 0, 2], ["zoo-leon", 3, 2],
+    ],
+  },
   "Exploración y viajes": {
     size: [6, 4], floor: "baldosa",
     layout: [["panel-espacial", 0, 0], ["capsula-espacial", 2, 0], ["traje-espacial", 4, 0],

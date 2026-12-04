@@ -1,0 +1,240 @@
+{
+  "version": 2,
+  "type": "clasico",
+  "id": "amenazas-cruzadas",
+  "order": 81,
+  "release": "1.5.0",
+  "title": "Amenazas cruzadas",
+  "description": "Varios jugadores vieron amenazas distintas en la misma posición. Cruza las capturas posibles con las distancias que midió el árbitro.",
+  "difficulty": "hard",
+  "size": 8,
+  "cover": "portada-ajedrez.svg",
+  "theme": "chess",
+  "tags": [
+    "reglas-del-caso"
+  ],
+  "rooms": [
+    {
+      "id": "A",
+      "name": "Tablero",
+      "floor": "damero-ajedrez",
+      "color": "#d8bf9b",
+      "obstacle_asset": "peon-ajedrez"
+    }
+  ],
+  "room_types": [],
+  "room_map": [
+    "AAAAAAAA",
+    "AAAAAAAA",
+    "AAAAAAAA",
+    "AAAAAAAA",
+    "AAAAAAAA",
+    "AAAAAAAA",
+    "AAAAAAAA",
+    "AAAAAAAA"
+  ],
+  "tiles": [
+    "#.......",
+    "...#.#..",
+    "#.#.....",
+    "........",
+    ".##.....",
+    ".....#..",
+    "..#.....",
+    "........"
+  ],
+  "scenery": [
+    {
+      "asset": "torre-ajedrez",
+      "row": 3,
+      "column": 3
+    },
+    {
+      "asset": "torre-ajedrez",
+      "row": 5,
+      "column": 2
+    },
+    {
+      "asset": "peon-ajedrez",
+      "row": 2,
+      "column": 4
+    },
+    {
+      "asset": "peon-ajedrez",
+      "row": 7,
+      "column": 3
+    },
+    {
+      "asset": "peon-ajedrez",
+      "row": 6,
+      "column": 6
+    },
+    {
+      "asset": "peon-ajedrez",
+      "row": 2,
+      "column": 6
+    },
+    {
+      "asset": "peon-ajedrez",
+      "row": 5,
+      "column": 3
+    },
+    {
+      "asset": "peon-ajedrez",
+      "row": 3,
+      "column": 1
+    },
+    {
+      "asset": "peon-ajedrez",
+      "row": 1,
+      "column": 1
+    }
+  ],
+  "participants": [
+    {
+      "name": "Alfil blanco",
+      "initial": "A",
+      "color": "#f6e5c4",
+      "piece": "white-bishop",
+      "clues": [
+        {
+          "kind": "chess_capture",
+          "person": "F"
+        },
+        {
+          "kind": "row_distance",
+          "person": "G",
+          "distance": 1
+        }
+      ]
+    },
+    {
+      "name": "Alfil negro",
+      "initial": "B",
+      "color": "#c9b3f5",
+      "piece": "black-bishop",
+      "clues": [
+        {
+          "kind": "row_distance",
+          "person": "C",
+          "distance": 2
+        },
+        {
+          "kind": "south",
+          "person": "E"
+        }
+      ]
+    },
+    {
+      "name": "Caballo blanco",
+      "initial": "C",
+      "color": "#a8e6cf",
+      "piece": "white-knight",
+      "clues": [
+        {
+          "kind": "northwest",
+          "person": "D"
+        },
+        {
+          "kind": "west",
+          "person": "G"
+        }
+      ]
+    },
+    {
+      "name": "Caballo negro",
+      "initial": "D",
+      "color": "#f5a6b8",
+      "piece": "black-knight",
+      "clues": [
+        {
+          "kind": "row_distance",
+          "person": "G",
+          "distance": 2
+        }
+      ]
+    },
+    {
+      "name": "Reina blanca",
+      "initial": "E",
+      "color": "#ffe08a",
+      "piece": "white-queen",
+      "clues": [
+        {
+          "kind": "column",
+          "number": 7
+        },
+        {
+          "kind": "row_distance",
+          "person": "B",
+          "distance": 1
+        },
+        {
+          "kind": "north",
+          "person": "A"
+        },
+        {
+          "kind": "column_distance",
+          "person": "C",
+          "distance": 4
+        }
+      ]
+    },
+    {
+      "name": "Reina negra",
+      "initial": "F",
+      "color": "#9bc9f5",
+      "piece": "black-queen",
+      "clues": [
+        {
+          "kind": "row_distance",
+          "person": "B",
+          "distance": 3
+        },
+        {
+          "kind": "chess_diagonal",
+          "person": "D"
+        },
+        {
+          "kind": "row",
+          "number": 5
+        }
+      ]
+    },
+    {
+      "name": "Rey negro",
+      "initial": "G",
+      "color": "#f5be91",
+      "piece": "black-king",
+      "clues": [
+        {
+          "kind": "row_distance",
+          "person": "C",
+          "distance": 2
+        }
+      ]
+    },
+    {
+      "name": "Rey blanco",
+      "initial": "H",
+      "color": "#d4e89e",
+      "piece": "white-king",
+      "clues": null
+    }
+  ],
+  "rules": [
+    {
+      "kind": "chess_check"
+    }
+  ],
+  "solution": {
+    "A": 53,
+    "B": 8,
+    "C": 26,
+    "D": 60,
+    "E": 6,
+    "F": 39,
+    "G": 43,
+    "H": 17
+  }
+}

@@ -5,7 +5,7 @@
   "order": 66,
   "release": "1.5.0",
   "title": "El último jaque",
-  "description": "El reloj del torneo se detuvo en mitad del desenlace y el Rey blanco cayó sobre el damero. Reconstruye la posición final de las piezas para descubrir cuál le dio el jaque.",
+  "description": "El reloj del torneo se detuvo en mitad de la partida. Reconstruye el tablero para descubrir qué pieza puso en jaque al rey.",
   "difficulty": "easy",
   "size": 8,
   "cover": "torre-ajedrez.svg",
@@ -83,13 +83,9 @@
       "piece": "white-bishop",
       "clues": [
         {
-          "kind": "column",
-          "number": 1
-        },
-        {
           "kind": "next_to",
           "object": "#",
-          "asset": "torre-ajedrez"
+          "asset": "peon-ajedrez"
         }
       ]
     },
@@ -102,11 +98,12 @@
         {
           "kind": "next_to",
           "object": "#",
-          "asset": "peon-ajedrez"
+          "asset": "torre-ajedrez"
         },
         {
-          "kind": "chess_capture",
-          "person": "A"
+          "kind": "row_distance",
+          "person": "G",
+          "distance": 2
         }
       ]
     },
@@ -122,6 +119,11 @@
           "asset": "peon-ajedrez"
         },
         {
+          "kind": "column_distance",
+          "person": "E",
+          "distance": 4
+        },
+        {
           "kind": "chess_capture",
           "person": "B"
         }
@@ -134,12 +136,9 @@
       "piece": "black-knight",
       "clues": [
         {
-          "kind": "column",
-          "number": 6
-        },
-        {
-          "kind": "chess_capture",
-          "person": "E"
+          "kind": "next_to",
+          "object": "#",
+          "asset": "peon-ajedrez"
         }
       ]
     },
@@ -150,13 +149,12 @@
       "piece": "white-queen",
       "clues": [
         {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "torre-ajedrez"
+          "kind": "row",
+          "number": 5
         },
         {
-          "kind": "east",
-          "person": "F"
+          "kind": "southeast",
+          "person": "C"
         }
       ]
     },
@@ -167,13 +165,12 @@
       "piece": "black-queen",
       "clues": [
         {
-          "kind": "row",
-          "number": 1
+          "kind": "column",
+          "number": 4
         },
         {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "peon-ajedrez"
+          "kind": "row",
+          "number": 1
         }
       ]
     },
@@ -189,8 +186,8 @@
           "asset": "peon-ajedrez"
         },
         {
-          "kind": "southwest",
-          "person": "E"
+          "kind": "east",
+          "person": "A"
         }
       ]
     },

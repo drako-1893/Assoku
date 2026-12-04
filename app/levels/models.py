@@ -75,8 +75,10 @@ class LevelSummary(LevelModel):
 
     @model_validator(mode="after")
     def validate_size(self):
-        expected = BOARD_SIZES[self.difficulty]
+        expected = 8 if self.theme == "chess" else BOARD_SIZES[self.difficulty]
         if self.size != expected:
+            if self.theme == "chess":
+                raise ValueError("El ajedrez requiere un tablero de 8 × 8.")
             raise ValueError(f"La dificultad {self.difficulty} requiere un tablero de {expected} × {expected}.")
         return self
 
@@ -194,18 +196,35 @@ class CompanyClue(PersonClue):
     kind: Literal["same_room", "alone_with"]
 
 
-class ColumnDistanceClue(PersonClue):
-    kind: Literal["column_distance"]
+class AxisDistanceClue(PersonClue):
+    kind: Literal["row_distance", "column_distance"]
     distance: int = Field(ge=1)
+
+    @property
+    def axis(self) -> int:
+        return 0 if self.kind == "row_distance" else 1
+
+
+class ChessSquareColorClue(LevelModel):
+    kind: Literal["chess_square_color"]
+    color: Literal["light", "dark"]
+
+
+class ChessDiagonalClue(PersonClue):
+    kind: Literal["chess_diagonal"]
+
+    @staticmethod
+    def matches(first: tuple[int, int], second: tuple[int, int]) -> bool:
+        return abs(first[0] - second[0]) == abs(first[1] - second[1]) > 0
 
 
 class ChessCaptureClue(PersonClue):
     kind: Literal["chess_capture"]
 
 
-PositionClue = AxisClue | ObjectClue | RoomClue | RoomTypeClue | RoomCornerClue
+PositionClue = AxisClue | ObjectClue | RoomClue | RoomTypeClue | RoomCornerClue | ChessSquareColorClue
 Clue = Annotated[
-    PositionClue | DirectionClue | CompanyClue | ColumnDistanceClue | ChessCaptureClue,
+    PositionClue | DirectionClue | CompanyClue | AxisDistanceClue | ChessDiagonalClue | ChessCaptureClue,
     Field(discriminator="kind"),
 ]
 
@@ -386,8 +405,10 @@ class PlayableLevel(LevelSummary):
                 if isinstance(clue, PersonClue) and (clue.person == person.initial or clue.person not in initials
                                                      or clue.person in evidence):
                     raise ValueError("La pista debe hacer referencia a otra persona del nivel.")
-                if isinstance(clue, ColumnDistanceClue) and clue.distance >= self.size:
-                    raise ValueError("La distancia de columnas indicada supera el tablero.")
+                if isinstance(clue, AxisDistanceClue) and clue.distance >= self.size:
+                    raise ValueError("La distancia de filas o columnas indicada supera el tablero.")
+                if isinstance(clue, (ChessSquareColorClue, ChessDiagonalClue)) and self.theme != "chess":
+                    raise ValueError("La pista requiere un tablero de ajedrez.")
 
                 if isinstance(clue, ChessCaptureClue):
                     target = next((other for other in self.participants if other.initial == clue.person), None)
@@ -483,8 +504,10 @@ class Level(PlayableLevel):
                         first[axis] < second[axis] if ascending else first[axis] > second[axis]
                         for axis, ascending in DIRECTION_ORDER[clue.kind]
                     )
-                elif isinstance(clue, ColumnDistanceClue):
-                    matches = abs(x - positions[clue.person][1]) == clue.distance
+                elif isinstance(clue, AxisDistanceClue):
+                    matches = abs(positions[person.initial][clue.axis] - positions[clue.person][clue.axis]) == clue.distance
+                elif isinstance(clue, ChessDiagonalClue):
+                    matches = clue.matches((y, x), positions[clue.person])
                 elif isinstance(clue, ChessCaptureClue):
                     matches = self.can_chess_capture(person.initial, (y, x), positions[clue.person])
                 elif isinstance(clue, CompanyClue):
@@ -528,6 +551,8 @@ class Level(PlayableLevel):
         y, x = cell
         if isinstance(clue, AxisClue):
             return clue.number == (y if clue.kind == "row" else x) + 1
+        if isinstance(clue, ChessSquareColorClue):
+            return clue.color == ("dark" if (y + x) % 2 else "light")
         zone = self.room_map[y][x]
         if isinstance(clue, RoomClue):
             return clue.room == zone
