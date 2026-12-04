@@ -8,9 +8,10 @@ from .models import (
     DIRECTION_ORDER,
     SEATED_TILES,
     AccompaniedRule,
+    AxisDistanceClue,
     ChessCaptureClue,
     ChessCheckRule,
-    ColumnDistanceClue,
+    ChessDiagonalClue,
     CompanyClue,
     DirectionClue,
     EmptyRoomsRule,
@@ -104,28 +105,37 @@ class Walkthrough:
         possible = [person for person, options in domains.items() if options & cells]
         return forced, possible
 
-    def apply_pair(self, domains: Domains, first: str, clue: CompanyClue | ColumnDistanceClue | ChessCaptureClue) -> Iterator[str]:
+    def apply_pair(self, domains: Domains, first: str,
+                   clue: CompanyClue | AxisDistanceClue | ChessDiagonalClue | ChessCaptureClue) -> Iterator[str]:
         second = clue.person
         if isinstance(clue, ChessCaptureClue):
             reason = f"{self.name(first)} podría capturar a {self.name(second)}"
+        elif isinstance(clue, ChessDiagonalClue):
+            reason = f"{self.name(first)} está en la misma diagonal que {self.name(second)}"
+        if isinstance(clue, (ChessCaptureClue, ChessDiagonalClue)):
+            def matches(start: Cell, target: Cell) -> bool:
+                if isinstance(clue, ChessDiagonalClue):
+                    return clue.matches(start, target)
+                return self.level.can_chess_capture(first, start, target)
+
             first_allowed = {
                 cell for cell in domains[first]
-                if any(self.level.can_chess_capture(first, cell, target) for target in domains[second])
+                if any(matches(cell, target) for target in domains[second])
             }
             second_allowed = {
                 target for target in domains[second]
-                if any(self.level.can_chess_capture(first, cell, target) for cell in domains[first])
+                if any(matches(cell, target) for cell in domains[first])
             }
             yield from self.narrow_together(domains, iter(((first, first_allowed), (second, second_allowed))), reason)
             return
-        second = clue.person
-        if isinstance(clue, ColumnDistanceClue):
-            distance = {1: "una columna", 2: "dos columnas"}.get(clue.distance, f"{clue.distance} columnas")
+        if isinstance(clue, AxisDistanceClue):
+            singular = "fila" if clue.axis == 0 else "columna"
+            distance = {1: f"una {singular}", 2: f"dos {singular}s"}.get(clue.distance, f"{clue.distance} {singular}s")
             reason = f"{self.name(first)} está a {distance} de {self.name(second)}"
             options = []
             for person, other in ((first, second), (second, first)):
-                columns = {x + offset for _, x in domains[other] for offset in (-clue.distance, clue.distance)}
-                options.append((person, {cell for cell in domains[person] if cell[1] in columns}))
+                allowed = {cell[clue.axis] + offset for cell in domains[other] for offset in (-clue.distance, clue.distance)}
+                options.append((person, {cell for cell in domains[person] if cell[clue.axis] in allowed}))
             yield from self.narrow_together(domains, iter(options), reason)
             return
 

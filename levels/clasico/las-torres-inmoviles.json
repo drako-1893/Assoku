@@ -1,0 +1,246 @@
+{
+  "version": 2,
+  "type": "clasico",
+  "id": "las-torres-inmoviles",
+  "order": 78,
+  "release": "1.5.0",
+  "title": "Las torres inmóviles",
+  "description": "Las torres marcadas permanecieron fijas durante toda la reconstrucción. Usa sus vecindades para decidir qué diagonales seguían abiertas.",
+  "difficulty": "medium",
+  "size": 8,
+  "cover": "peon-ajedrez.svg",
+  "theme": "chess",
+  "tags": [
+    "objetos-por-color",
+    "reglas-del-caso"
+  ],
+  "rooms": [
+    {
+      "id": "A",
+      "name": "Tablero",
+      "floor": "damero-ajedrez",
+      "color": "#d8bf9b",
+      "obstacle_asset": "peon-ajedrez"
+    }
+  ],
+  "room_types": [],
+  "room_map": [
+    "AAAAAAAA",
+    "AAAAAAAA",
+    "AAAAAAAA",
+    "AAAAAAAA",
+    "AAAAAAAA",
+    "AAAAAAAA",
+    "AAAAAAAA",
+    "AAAAAAAA"
+  ],
+  "tiles": [
+    "...#....",
+    "..#..#..",
+    "........",
+    "........",
+    "..##.#..",
+    ".....##.",
+    "....#..#",
+    ".......#"
+  ],
+  "scenery": [
+    {
+      "asset": "torre-ajedrez",
+      "row": 8,
+      "column": 8
+    },
+    {
+      "asset": "torre-ajedrez",
+      "row": 5,
+      "column": 3
+    },
+    {
+      "asset": "torre-ajedrez",
+      "row": 2,
+      "column": 6
+    },
+    {
+      "asset": "torre-ajedrez",
+      "row": 2,
+      "column": 3
+    },
+    {
+      "asset": "peon-ajedrez",
+      "row": 1,
+      "column": 4
+    },
+    {
+      "asset": "peon-ajedrez",
+      "row": 6,
+      "column": 6
+    },
+    {
+      "asset": "peon-ajedrez",
+      "row": 7,
+      "column": 8
+    },
+    {
+      "asset": "peon-ajedrez",
+      "row": 7,
+      "column": 5
+    },
+    {
+      "asset": "peon-ajedrez",
+      "row": 5,
+      "column": 6
+    },
+    {
+      "asset": "peon-ajedrez",
+      "row": 5,
+      "column": 4
+    },
+    {
+      "asset": "peon-ajedrez",
+      "row": 6,
+      "column": 7
+    }
+  ],
+  "participants": [
+    {
+      "name": "Alfil blanco",
+      "initial": "A",
+      "color": "#f6e5c4",
+      "piece": "white-bishop",
+      "clues": [
+        {
+          "kind": "row_distance",
+          "person": "E",
+          "distance": 5
+        },
+        {
+          "kind": "east",
+          "person": "G"
+        }
+      ]
+    },
+    {
+      "name": "Alfil negro",
+      "initial": "B",
+      "color": "#c9b3f5",
+      "piece": "black-bishop",
+      "clues": [
+        {
+          "kind": "chess_diagonal",
+          "person": "D"
+        }
+      ]
+    },
+    {
+      "name": "Caballo blanco",
+      "initial": "C",
+      "color": "#a8e6cf",
+      "piece": "white-knight",
+      "clues": [
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "torre-ajedrez"
+        },
+        {
+          "kind": "column_distance",
+          "person": "F",
+          "distance": 1
+        },
+        {
+          "kind": "west",
+          "person": "G"
+        }
+      ]
+    },
+    {
+      "name": "Caballo negro",
+      "initial": "D",
+      "color": "#f5a6b8",
+      "piece": "black-knight",
+      "clues": [
+        {
+          "kind": "row",
+          "number": 4
+        },
+        {
+          "kind": "column",
+          "number": 7
+        }
+      ]
+    },
+    {
+      "name": "Reina blanca",
+      "initial": "E",
+      "color": "#ffe08a",
+      "piece": "white-queen",
+      "clues": [
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "peon-ajedrez"
+        }
+      ]
+    },
+    {
+      "name": "Reina negra",
+      "initial": "F",
+      "color": "#9bc9f5",
+      "piece": "black-queen",
+      "clues": [
+        {
+          "kind": "next_to",
+          "object": "#",
+          "asset": "torre-ajedrez"
+        },
+        {
+          "kind": "north",
+          "person": "C"
+        }
+      ]
+    },
+    {
+      "name": "Rey blanco",
+      "initial": "G",
+      "color": "#f5be91",
+      "piece": "white-king",
+      "clues": [
+        {
+          "kind": "chess_square_color",
+          "color": "light"
+        },
+        {
+          "kind": "column_distance",
+          "person": "C",
+          "distance": 4
+        },
+        {
+          "kind": "chess_diagonal",
+          "person": "H"
+        }
+      ]
+    },
+    {
+      "name": "Rey negro",
+      "initial": "H",
+      "color": "#d4e89e",
+      "piece": "black-king",
+      "clues": null
+    }
+  ],
+  "rules": [
+    {
+      "kind": "chess_check"
+    }
+  ],
+  "solution": {
+    "A": 15,
+    "B": 44,
+    "C": 33,
+    "D": 30,
+    "E": 51,
+    "F": 2,
+    "G": 61,
+    "H": 16
+  }
+}

@@ -5,12 +5,13 @@
   "order": 73,
   "release": "1.5.0",
   "title": "Mate del pasillo",
-  "description": "La última partida del torneo concluyó con el Rey blanco sorprendido por la dama negra tras el cruce en la columna F.",
-  "difficulty": "easy",
+  "description": "En la planilla final quedaron apuntados los colores de varios escaques y la separación entre algunas piezas. Reconstruye el tablero.",
+  "difficulty": "medium",
   "size": 8,
   "cover": "torre-ajedrez.svg",
   "theme": "chess",
   "tags": [
+    "objetos-por-color",
     "reglas-del-caso"
   ],
   "rooms": [
@@ -83,13 +84,13 @@
       "piece": "white-bishop",
       "clues": [
         {
-          "kind": "column",
-          "number": 1
+          "kind": "chess_square_color",
+          "color": "dark"
         },
         {
           "kind": "next_to",
           "object": "#",
-          "asset": "torre-ajedrez"
+          "asset": "peon-ajedrez"
         }
       ]
     },
@@ -100,13 +101,12 @@
       "piece": "black-bishop",
       "clues": [
         {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "peon-ajedrez"
+          "kind": "chess_square_color",
+          "color": "dark"
         },
         {
-          "kind": "chess_capture",
-          "person": "A"
+          "kind": "southwest",
+          "person": "F"
         }
       ]
     },
@@ -117,13 +117,9 @@
       "piece": "white-knight",
       "clues": [
         {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "peon-ajedrez"
-        },
-        {
-          "kind": "chess_capture",
-          "person": "B"
+          "kind": "row_distance",
+          "person": "B",
+          "distance": 2
         }
       ]
     },
@@ -134,13 +130,18 @@
       "piece": "black-knight",
       "clues": [
         {
-          "kind": "row",
-          "number": 8
+          "kind": "chess_square_color",
+          "color": "light"
         },
         {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "peon-ajedrez"
+          "kind": "row_distance",
+          "person": "C",
+          "distance": 1
+        },
+        {
+          "kind": "column_distance",
+          "person": "G",
+          "distance": 1
         }
       ]
     },
@@ -151,17 +152,18 @@
       "piece": "white-queen",
       "clues": [
         {
-          "kind": "column",
-          "number": 6
-        },
-        {
           "kind": "next_to",
           "object": "#",
           "asset": "peon-ajedrez"
         },
         {
-          "kind": "north",
-          "person": "F"
+          "kind": "chess_square_color",
+          "color": "light"
+        },
+        {
+          "kind": "row_distance",
+          "person": "D",
+          "distance": 6
         }
       ]
     },
@@ -172,13 +174,21 @@
       "piece": "black-queen",
       "clues": [
         {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "torre-ajedrez"
+          "kind": "chess_square_color",
+          "color": "dark"
         },
         {
           "kind": "east",
           "person": "D"
+        },
+        {
+          "kind": "northeast",
+          "person": "C"
+        },
+        {
+          "kind": "row_distance",
+          "person": "E",
+          "distance": 2
         }
       ]
     },
@@ -189,12 +199,9 @@
       "piece": "black-king",
       "clues": [
         {
-          "kind": "row",
-          "number": 1
-        },
-        {
-          "kind": "chess_capture",
-          "person": "E"
+          "kind": "row_distance",
+          "person": "C",
+          "distance": 6
         }
       ]
     },

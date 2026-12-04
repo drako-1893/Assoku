@@ -5,12 +5,13 @@
   "order": 72,
   "release": "1.5.0",
   "title": "Apertura cerrada",
-  "description": "Las dos damas se enfrentaron en el flanco izquierdo mientras el alfil negro abría líneas contra el Rey blanco en la tercera fila.",
-  "difficulty": "easy",
+  "description": "Los peones inmóviles cerraban varios pasos. Las fichas del acta indican qué piezas quedaron cerca de los obstáculos y cuántas columnas las separaban.",
+  "difficulty": "medium",
   "size": 8,
   "cover": "peon-ajedrez.svg",
   "theme": "chess",
   "tags": [
+    "objetos-por-color",
     "reglas-del-caso"
   ],
   "rooms": [
@@ -83,13 +84,14 @@
       "piece": "white-bishop",
       "clues": [
         {
-          "kind": "column",
-          "number": 1
-        },
-        {
           "kind": "next_to",
           "object": "#",
           "asset": "torre-ajedrez"
+        },
+        {
+          "kind": "column_distance",
+          "person": "F",
+          "distance": 1
         }
       ]
     },
@@ -100,13 +102,17 @@
       "piece": "black-bishop",
       "clues": [
         {
-          "kind": "next_to",
-          "object": "#",
-          "asset": "torre-ajedrez"
+          "kind": "row",
+          "number": 4
         },
         {
-          "kind": "east",
-          "person": "D"
+          "kind": "column_distance",
+          "person": "A",
+          "distance": 6
+        },
+        {
+          "kind": "northeast",
+          "person": "F"
         }
       ]
     },
@@ -122,8 +128,14 @@
           "asset": "peon-ajedrez"
         },
         {
-          "kind": "chess_capture",
-          "person": "F"
+          "kind": "column_distance",
+          "person": "G",
+          "distance": 2
+        },
+        {
+          "kind": "row_distance",
+          "person": "H",
+          "distance": 4
         }
       ]
     },
@@ -133,10 +145,6 @@
       "color": "#f5a6b8",
       "piece": "black-knight",
       "clues": [
-        {
-          "kind": "row",
-          "number": 8
-        },
         {
           "kind": "next_to",
           "object": "#",
@@ -151,17 +159,14 @@
       "piece": "white-queen",
       "clues": [
         {
-          "kind": "column",
-          "number": 6
-        },
-        {
           "kind": "next_to",
           "object": "#",
           "asset": "peon-ajedrez"
         },
         {
-          "kind": "north",
-          "person": "B"
+          "kind": "column_distance",
+          "person": "B",
+          "distance": 1
         }
       ]
     },
@@ -175,10 +180,6 @@
           "kind": "next_to",
           "object": "#",
           "asset": "peon-ajedrez"
-        },
-        {
-          "kind": "chess_capture",
-          "person": "A"
         }
       ]
     },
@@ -189,12 +190,13 @@
       "piece": "black-king",
       "clues": [
         {
-          "kind": "row",
-          "number": 1
+          "kind": "column_distance",
+          "person": "B",
+          "distance": 2
         },
         {
-          "kind": "chess_capture",
-          "person": "E"
+          "kind": "north",
+          "person": "D"
         }
       ]
     },
