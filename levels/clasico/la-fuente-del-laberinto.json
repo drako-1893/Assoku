@@ -10,7 +10,7 @@
   "theme": "greenhouse",
   "difficulty": "expert",
   "size": 16,
-  "description": "Al cerrar el laberinto de setos, encontraron al jardinero Pablo León sin vida. Sigue las pistas entre las estatuas y las flores para averiguar quién estuvo a solas con él.",
+  "description": "Al cerrar el laberinto de setos, encontraron al jardinero Pablo sin vida. Sigue las pistas entre las estatuas y las flores para averiguar quién estuvo a solas con él.",
   "rooms": [
     {"id": "A", "name": "Setos Oeste", "color": "#c0b694", "floor": "arena", "room_type": "sector"},
     {"id": "B", "name": "Setos Norte", "color": "#c2bd95", "floor": "arena", "room_type": "sector"},
@@ -174,7 +174,7 @@
       "clues": [{"kind": "next_to", "object": "#", "asset": "jardinera-florida"}, {"person": "A", "kind": "column_distance", "distance": 3}]
     },
     {
-      "initial": "P", "name": "Pablo León", "sex": "male", "color": "#e5b4d2",
+      "initial": "P", "name": "Pablo", "sex": "male", "color": "#e5b4d2",
       "clues": null
     }
   ],
