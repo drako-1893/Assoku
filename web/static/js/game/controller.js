@@ -58,6 +58,17 @@ export function startGame(level, loadWalkthrough) {
   document.querySelector("#case-description").textContent = level.description;
   document.querySelector("#board-size").textContent = size + " × " + size;
   const { rooms, boardViewport, cellButtons, rowOf, columnOf, roomOf, sceneryAt, highlightClues } = mountBoard(level);
+  const cellViews = cellButtons.map((cell, index) => {
+    const row = rowOf(index);
+    const column = columnOf(index);
+    const scenery = sceneryAt(index);
+    const roomName = roomOf(index).name;
+    const blocked = scenery?.role === "obstacle";
+    const label = [`Fila ${row + 1}, columna ${columnLabel(column)}`, roomName];
+    if (scenery && scenery.name !== roomName) label.push(scenery.name);
+    if (blocked) label.push("Obstáculo fijo");
+    return { cell, index, row, column, scenery, blocked, baseLabel: label.join(". "), tokens: cell.querySelector(".tokens") };
+  });
   const peopleByInitial = new Map(participants.map(person => [person.initial, person]));
   const portraitsByInitial = new Map(participants.map(person => {
     if (!person.is_evidence) return [person.initial, participantPortrait(level.id, person)];
@@ -489,7 +500,7 @@ export function startGame(level, loadWalkthrough) {
     }
   }
 
-  function saveChange(update, message, recordUndo = true) {
+  function saveChange(update, message, { recordUndo = true, changedMarks } = {}) {
     if (solved) return;
     if (recordUndo) {
       history.push({
@@ -501,7 +512,13 @@ export function startGame(level, loadWalkthrough) {
     }
     update();
     saveDraft();
-    render({ animate: true });
+    if (changedMarks) {
+      undoButton.disabled = history.length === 0;
+      const animate = boardMotion.matches;
+      for (const index of changedMarks) renderCell(cellViews[index], undefined, isLocked(index), animate, null);
+    } else {
+      render({ animate: true });
+    }
     announce(message);
   }
 
@@ -537,7 +554,7 @@ export function startGame(level, loadWalkthrough) {
       return;
     }
     const marked = Boolean(crossAt(index));
-    saveChange(() => setCross(index, !marked), marked ? "X retirada." : "X marcada.");
+    saveChange(() => setCross(index, !marked), marked ? "X retirada." : "X marcada.", { changedMarks: [index] });
   }
 
   function setCross(index, marked) {
@@ -578,7 +595,7 @@ export function startGame(level, loadWalkthrough) {
       if (occupant) {
         removePlacement(occupant);
       } else if (canErase(index)) {
-        saveChange(() => eraseCell(index), "Casilla borrada.");
+        saveChange(() => eraseCell(index), "Casilla borrada.", { changedMarks: [index] });
       }
       return;
     }
@@ -622,7 +639,7 @@ export function startGame(level, loadWalkthrough) {
     }
     const marked = Boolean(state.notes.get(index)?.has(selected));
     saveChange(() => setNote(index, selected, !marked),
-      marked ? `Inicial ${selected} retirada.` : `Inicial ${selected} anotada.`);
+      marked ? `Inicial ${selected} retirada.` : `Inicial ${selected} anotada.`, { changedMarks: [index] });
   }
 
   function selectMode(nextMode, initial = selected) {
@@ -650,7 +667,8 @@ export function startGame(level, loadWalkthrough) {
     checkButton.hidden = solved;
     replayActions.hidden = !solved;
     reviewEvidence.hidden = !evidencePiece || !solved || state.positions.size !== participants.length;
-    count.textContent = `${state.positions.size} / ${participants.length}`;
+    const placementCount = `${state.positions.size} / ${participants.length}`;
+    if (count.textContent !== placementCount) count.textContent = placementCount;
     const clueCell = evidencePiece ? lastEvidenceCell() : null;
     for (const [initial, { button, indicator }] of personButtons) {
       const placed = state.positions.has(initial);
@@ -704,10 +722,9 @@ export function startGame(level, loadWalkthrough) {
     }
   }
 
-  function renderCellTokens(cell, { occupant, cross, notes, activeNote, scenery }, animate) {
-    const tokens = cell.querySelector(".tokens");
+  function renderCellTokens({ cell, tokens, scenery }, { occupant, cross, notes, activeNote }, animate) {
     const signature = occupant ? `piece:${occupant}` : cross ? "cross"
-      : `notes:${notes.join(",")}:${activeNote ? selected : ""}`;
+      : `notes:${notes.join(",")}:${activeNote}`;
     if (tokens.dataset.content === signature) return;
     tokens.dataset.content = signature;
 
@@ -758,7 +775,7 @@ export function startGame(level, loadWalkthrough) {
       tokens.style.setProperty("--note-columns", Math.ceil(Math.sqrt(notes.length)));
       for (const initial of notes) {
         const note = document.createElement("span");
-        note.className = activeNote && initial === selected ? "note note-active" : "note";
+        note.className = initial === activeNote ? "note note-active" : "note";
         note.textContent = initial;
         note.style.setProperty("--person-color", peopleByInitial.get(initial).color);
         tokens.append(note);
@@ -770,47 +787,51 @@ export function startGame(level, loadWalkthrough) {
     }
   }
 
-  function renderCell(cell, index, animate, highlights) {
-    const occupant = occupantAt(index);
-    const scenery = sceneryAt(index);
-    const roomName = roomOf(index).name;
-    const blocked = scenery?.role === "obstacle";
-    const locked = !occupant && !blocked && isLocked(index);
-    const conflict = Boolean(occupant) && isLocked(index, occupant);
-    const unavailable = blocked || (Boolean(occupant) && mode !== "erase");
-    const cross = !occupant && !blocked && crossAt(index, locked);
-    const notes = solved || occupant || blocked || cross ? [] : [...(state.notes.get(index) ?? [])]
+  function renderCell(view, occupant, locked, animate, highlights) {
+    const { cell, index, blocked, baseLabel } = view;
+    const occupied = Boolean(occupant);
+    const conflict = occupied && locked;
+    const unavailable = blocked || (occupied && mode !== "erase");
+    const cluePerson = occupied && Boolean(highlights?.has(`person:${occupant}`));
+    const cross = occupied || blocked ? "" : crossAt(index, locked);
+    const marks = state.notes.get(index);
+    const notes = !marks || solved || occupied || blocked || cross ? [] : [...marks]
       .filter(initial => !state.positions.has(initial))
       .sort();
-    const activeNote = mode === "person" && notes.includes(selected);
-    renderCellTokens(cell, { occupant, cross, notes, activeNote, scenery }, animate);
-    const parts = [
-      `Fila ${rowOf(index) + 1}, columna ${columnLabel(columnOf(index))}`,
-      roomName,
-    ];
-    if (scenery && scenery.name !== roomName) parts.push(scenery.name);
-    if (blocked) parts.push("Obstáculo fijo");
+    const activeNote = mode === "person" && notes.includes(selected) ? selected : "";
+    const noteLabel = notes.join(", ");
+    const signature = `${occupant ?? ""}|${cross}|${noteLabel}|${activeNote}|${conflict}|${unavailable}|${cluePerson}|${solved}`;
+    if (view.signature === signature) return;
+    view.signature = signature;
+    renderCellTokens(view, { occupant, cross, notes, activeNote }, animate);
 
+    let label = baseLabel;
     if (occupant) {
-      parts.push(`${peopleByInitial.get(occupant).name} en esta casilla`);
-      if (conflict) parts.push("Comparte fila o columna con otra ficha");
+      label += `. ${peopleByInitial.get(occupant).name} en esta casilla`;
+      if (conflict) label += ". Comparte fila o columna con otra ficha";
     } else if (cross) {
-      parts.push(`X ${cross}`);
+      label += `. X ${cross}`;
     } else if (notes.length) {
-      parts.push(`Anotaciones ${notes.join(", ")}`);
+      label += `. Anotaciones ${noteLabel}`;
     }
 
-    cell.classList.toggle("is-occupied", Boolean(occupant));
+    cell.classList.toggle("is-occupied", occupied);
     cell.classList.toggle("has-placement-conflict", conflict);
-    cell.classList.toggle("clue-person", Boolean(occupant && highlights?.has(`person:${occupant}`)));
+    cell.classList.toggle("clue-person", cluePerson);
     cell.classList.toggle("is-obstacle", blocked);
     cell.classList.toggle("is-unavailable", unavailable);
-    cell.disabled = solved;
-    if (blocked || solved) cell.setAttribute("aria-disabled", "true");
-    else cell.removeAttribute("aria-disabled");
+    if (cell.disabled !== solved) cell.disabled = solved;
+    if (blocked || solved) {
+      if (!cell.hasAttribute("aria-disabled")) cell.setAttribute("aria-disabled", "true");
+    } else if (cell.hasAttribute("aria-disabled")) {
+      cell.removeAttribute("aria-disabled");
+    }
     cell.classList.toggle("has-cross", Boolean(cross));
-    cell.classList.toggle("has-active-note", activeNote);
-    cell.setAttribute("aria-label", parts.join(". "));
+    cell.classList.toggle("has-active-note", Boolean(activeNote));
+    if (view.label !== label) {
+      cell.setAttribute("aria-label", label);
+      view.label = label;
+    }
   }
 
   function render({ animate = false } = {}) {
@@ -818,7 +839,20 @@ export function startGame(level, loadWalkthrough) {
     const highlights = !solved && mode === "person" ? personButtons.get(selected).highlights : null;
     highlightClues(highlights);
     const playAnimations = animate && boardMotion.matches;
-    cellButtons.forEach((cell, index) => renderCell(cell, index, playAnimations, highlights));
+    const occupants = new Map();
+    const rows = Array(size).fill(0);
+    const columns = Array(size).fill(0);
+    for (const [initial, index] of state.positions) {
+      occupants.set(index, initial);
+      rows[rowOf(index)]++;
+      columns[columnOf(index)]++;
+    }
+    cellViews.forEach(view => {
+      const occupant = occupants.get(view.index);
+      const ownPosition = occupant ? 1 : 0;
+      const locked = rows[view.row] > ownPosition || columns[view.column] > ownPosition;
+      renderCell(view, occupant, locked, playAnimations, highlights);
+    });
   }
 
   function clearHold(press) {
@@ -967,13 +1001,14 @@ export function startGame(level, loadWalkthrough) {
       const message = erasing ? "Casillas borradas."
         : crosses ? (marking ? "X marcadas." : "X retiradas.")
           : (marking ? `Inicial ${initial} anotada.` : `Inicial ${initial} retirada.`);
+      const removesPiece = erasing && changes.some(index => occupantAt(index));
       saveChange(() => {
         for (const cell of changes) {
           if (erasing) eraseCell(cell);
           else if (crosses) setCross(cell, marking);
           else setNote(cell, initial, marking);
         }
-      }, message, !changed);
+      }, message, { recordUndo: !changed, changedMarks: removesPiece ? undefined : changes });
       changed = true;
     };
   }

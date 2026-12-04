@@ -3,7 +3,7 @@ import { showLevelTips } from "../game/level-tip.js";
 import { mountWalkthrough } from "../game/walkthrough.js";
 import { hasSavedDraft } from "../shared/drafts.js";
 import { gameProgress } from "../shared/progress.js";
-import { applyFloor, loadModularArtwork } from "../shared/scenery.js";
+import { applyFloor, loadModularArtwork, prepareBoardArtwork } from "../shared/scenery.js";
 import { mountSession } from "../shared/session.js";
 
 async function loadGame(welcomeFinished) {
@@ -43,7 +43,7 @@ async function loadGame(welcomeFinished) {
     mountWalkthrough(level, loadWalkthrough);
     document.querySelector("#case-content").hidden = false;
     status.hidden = true;
-    await restored;
+    await Promise.all([restored, prepareBoardArtwork(document.querySelector("#cells"))]);
     void welcomeFinished.then(() => {
       if (!gameProgress.tutorialSeen && !gameProgress.hasCompletedLevels && !hasSavedDraft(gameProgress.username)) {
         openTutorial();

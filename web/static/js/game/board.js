@@ -63,6 +63,7 @@ export function mountBoard(level) {
   const board = document.querySelector("#cells");
   const boardViewport = document.querySelector(".board-viewport");
   const cellButtons = [];
+  const roomCells = new Map(level.rooms.map(room => [room.id, []]));
 
   boardViewport.classList.toggle("train-board", level.theme === "train");
   boardViewport.classList.toggle("plane-board", level.theme === "plane");
@@ -226,6 +227,7 @@ export function mountBoard(level) {
     tokens.setAttribute("aria-hidden", "true");
     cell.append(tokens);
     cellButtons[index] = cell;
+    roomCells.get(room.id).push(cell);
     board.append(cell);
   }
   for (const vertex of horizontalEnds) {
@@ -262,10 +264,9 @@ export function mountBoard(level) {
   let highlightedRoom;
   function highlightRoom(id) {
     if (id === highlightedRoom) return;
+    for (const cell of roomCells.get(highlightedRoom) ?? []) cell.classList.remove("room-highlight");
+    for (const cell of roomCells.get(id) ?? []) cell.classList.add("room-highlight");
     highlightedRoom = id;
-    cellButtons.forEach(cell => {
-      cell.classList.toggle("room-highlight", cell.dataset.room === id);
-    });
   }
   board.addEventListener("pointerover", event => {
     if (event.pointerType === "mouse") highlightRoom(event.target.closest(".cell")?.dataset.room);
