@@ -249,14 +249,17 @@ export function mountBoard(level) {
     perimeter.setAttribute("d", perimeterEdges.join(" "));
     outlines.append(perimeter);
   }
+  const clueBorders = document.createElementNS(svgNamespace, "g");
+  clueBorders.classList.add("board-clue-borders");
   const clueOutlines = document.createElementNS(svgNamespace, "g");
   clueOutlines.classList.add("board-clue-outlines");
-  outlines.append(clueOutlines);
+  outlines.append(clueBorders, clueOutlines);
 
   function addClueOutline(color, shape, attributes) {
     const outline = document.createElementNS(svgNamespace, shape);
-    outline.style.setProperty("--clue-color", color);
     for (const [name, value] of Object.entries(attributes)) outline.setAttribute(name, value);
+    clueBorders.append(outline.cloneNode());
+    outline.style.setProperty("--clue-color", color);
     clueOutlines.append(outline);
     return outline;
   }
@@ -304,6 +307,7 @@ export function mountBoard(level) {
       label.classList.remove("clue-axis");
       label.style.removeProperty("--clue-color");
     }
+    clueBorders.replaceChildren();
     clueOutlines.replaceChildren();
     const outlinedPlacements = new Set();
     // Inset the axis outlines so room edges remain visible where they coincide.
