@@ -641,6 +641,45 @@ test('Marcar una casilla de un tablero experto actualiza solo su etiqueta', asyn
   }
 });
 
+test('Cambiar de personaje en un tablero experto conserva las notas y solo actualiza la selección', async () => {
+  const context = await player(browser, { reducedMotion: 'no-preference' });
+  try {
+    const page = await context.newPage();
+    await open(page, app.origin, '/level/la-escala-del-crucero/');
+    const people = page.locator('#people .person');
+    const previous = people.and(page.locator('[aria-pressed="true"]'));
+    const previousIndex = await previous.evaluate(button => [...button.parentElement.children].indexOf(button));
+    const nextIndex = previousIndex === 0 ? 1 : 0;
+    const cell = page.locator('#cells .cell:not(.is-obstacle)').first();
+    const note = cell.locator('.note');
+    await cell.click();
+    const savedNote = await note.elementHandle();
+    assert.ok(savedNote);
+    await page.evaluate(() => {
+      const roster = document.querySelector('#people');
+      window.selectionChanges = [];
+      new MutationObserver(records => {
+        window.selectionChanges.push(...records.map(record => [...roster.children].indexOf(record.target)));
+      }).observe(roster, { subtree: true, attributeFilter: ['aria-pressed'] });
+    });
+    const next = people.nth(nextIndex);
+    await next.click();
+    assert.equal(await next.getAttribute('aria-pressed'), 'true');
+    assert.equal(await people.nth(previousIndex).getAttribute('aria-pressed'), 'false');
+    assert.equal(await note.evaluate((node, original) => node === original && !node.classList.contains('note-active'), savedNote), true);
+    assert.deepEqual(await page.evaluate(() => window.selectionChanges.sort()), [previousIndex, nextIndex].sort());
+    const outline = page.locator('.board-viewport .board-clue-outlines > *').first();
+    assert.equal(await outline.evaluate(node => node.getAnimations().length), 0);
+    assert.equal(await outline.evaluate(node => getComputedStyle(node).filter), 'none');
+    await page.reload();
+    await page.locator('#page-loading').waitFor({ state: 'detached' });
+    assert.equal(await next.getAttribute('aria-pressed'), 'true');
+    assert.equal(await note.count(), 1);
+  } finally {
+    await context.close();
+  }
+});
+
 test('La pantalla de carga cubre el nivel mientras se prepara una textura del suelo', async () => {
   const context = await player(browser);
   const page = await context.newPage();

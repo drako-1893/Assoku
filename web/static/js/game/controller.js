@@ -677,10 +677,13 @@ export function startGame(level, loadWalkthrough) {
   function selectMode(nextMode, initial = selected) {
     if (solved) return;
     cancelGesture();
-    mode = nextMode;
-    selected = initial;
-    saveDraft();
-    render();
+    if (mode !== nextMode || selected !== initial) {
+      mode = nextMode;
+      selected = initial;
+      renderSelection();
+      renderBoard(false);
+      saveDraft();
+    }
     if (mode === "person") announce(initial === evidencePiece?.initial
       ? "Pulsa una casilla del tablero para colocar la Pista."
       : "");
@@ -688,9 +691,20 @@ export function startGame(level, loadWalkthrough) {
     if (mode === "erase") announce("Borrar activo. Pulsa una casilla o arrastra para borrar varias.");
   }
 
+  function renderSelection() {
+    function setPressed(button, pressed) {
+      const value = String(pressed);
+      if (button.getAttribute("aria-pressed") !== value) button.setAttribute("aria-pressed", value);
+    }
+    setPressed(crossButton, mode === "cross");
+    setPressed(eraseButton, mode === "erase");
+    for (const [initial, { button }] of personButtons) {
+      setPressed(button, !solved && mode === "person" && selected === initial);
+    }
+  }
+
   function renderControls() {
-    crossButton.setAttribute("aria-pressed", String(mode === "cross"));
-    eraseButton.setAttribute("aria-pressed", String(mode === "erase"));
+    renderSelection();
     boardViewport.classList.toggle("is-solved", solved);
     crossButton.disabled = solved;
     eraseButton.disabled = solved;
@@ -718,7 +732,6 @@ export function startGame(level, loadWalkthrough) {
         else if (state.positions.size === size - 1) instruction.textContent = "Revisa las posiciones para dejar una casilla libre válida.";
         else instruction.textContent = "Ubica a las siete personas para colocar la Pista.";
       }
-      button.setAttribute("aria-pressed", String(!solved && mode === "person" && selected === initial));
       button.classList.toggle("is-placed", placed);
       indicator.hidden = !placed;
     }
@@ -836,10 +849,19 @@ export function startGame(level, loadWalkthrough) {
       .sort();
     const activeNote = mode === "person" && notes.includes(selected) ? selected : "";
     const noteLabel = notes.join(", ");
-    const signature = `${occupant ?? ""}|${cross}|${noteLabel}|${activeNote}|${conflict}|${unavailable}|${cluePerson}|${solved}`;
+    const content = `${occupant ?? ""}|${cross}|${noteLabel}`;
+    const signature = `${content}|${activeNote}|${conflict}|${unavailable}|${cluePerson}|${solved}`;
     if (view.signature === signature) return;
     view.signature = signature;
-    renderCellTokens(view, { occupant, cross, notes, activeNote }, animate);
+    if (view.content !== content) {
+      view.content = content;
+      renderCellTokens(view, { occupant, cross, notes, activeNote }, animate);
+    } else if (view.activeNote !== activeNote) {
+      for (const note of view.tokens.children) {
+        note.classList.toggle("note-active", note.textContent === activeNote);
+      }
+    }
+    view.activeNote = activeNote;
 
     let label = baseLabel;
     if (occupant) {
@@ -872,9 +894,12 @@ export function startGame(level, loadWalkthrough) {
 
   function render({ animate = false } = {}) {
     renderControls();
+    renderBoard(animate && boardMotion.matches);
+  }
+
+  function renderBoard(animate) {
     const highlights = !solved && mode === "person" ? personButtons.get(selected).highlights : null;
     highlightClues(highlights);
-    const playAnimations = animate && boardMotion.matches;
     const occupants = new Map();
     const rows = Array(size).fill(0);
     const columns = Array(size).fill(0);
@@ -887,7 +912,7 @@ export function startGame(level, loadWalkthrough) {
       const occupant = occupants.get(view.index);
       const ownPosition = occupant ? 1 : 0;
       const locked = rows[view.row] > ownPosition || columns[view.column] > ownPosition;
-      renderCell(view, occupant, locked, playAnimations, highlights);
+      renderCell(view, occupant, locked, animate, highlights);
     });
   }
 
