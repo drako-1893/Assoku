@@ -358,6 +358,8 @@
   overflow: visible;
   pointer-events: none;
 }
+/* Let clue outlines repaint independently of the scenery underneath. */
+.board-viewport .board-outlines { will-change: transform; }
 .board-perimeter {
   fill: none;
   stroke: var(--board-outline);
@@ -365,14 +367,13 @@
   stroke-linecap: square;
   vector-effect: non-scaling-stroke;
 }
-.board-clue-outlines > * {
+.board-clue-borders > *, .board-clue-outlines > * {
   fill: none;
-  stroke: var(--clue-color);
-  stroke-width: 2.5px;
   stroke-linecap: round;
   vector-effect: non-scaling-stroke;
-  filter: drop-shadow(0 0 1px #17121f) drop-shadow(0 0 1px #17121f);
 }
+.board-clue-borders > * { stroke: #17121f; stroke-width: 5px; }
+.board-clue-outlines > * { stroke: var(--clue-color); stroke-width: 2.5px; }
 .row-labels .clue-axis, .column-labels .clue-axis {
   padding: .1rem .25rem;
   border-radius: .2rem;
@@ -552,6 +553,7 @@
 .level-tip-example > :is(p, figcaption) { flex: 1; margin: 0; line-height: 1.45; }
 .level-tip-grid { flex: none; width: clamp(3.6rem, 20vw, 5.5rem); grid-template: repeat(2, 1fr) / repeat(2, 1fr); }
 .color-tip-example { --clue-color: #81ebcd; }
+.color-tip-grid .clue-object-outline { filter: drop-shadow(0 0 1px #17121f) drop-shadow(0 0 1px #17121f); }
 .color-tip-example strong { padding: .05em .16em; border-radius: .15em; background: var(--clue-color); color: #20342f; }
 .color-tip-grid .cell { --room-color: #537687; }
 .color-tip-anchor { --object: url("../resources/anclaje-magnetico-orbital.svg"); }
@@ -1112,9 +1114,8 @@
   .check-culprit:not([hidden]) { animation: game-enter 320ms ease-out; }
   .tool { transition: background-color 130ms, border-color 130ms, transform 130ms; }
   .theme-changing .tool { transition-property: transform; }
-  .board-clue-outlines > * { animation: clue-stroke-pulse 6s ease-in-out infinite; }
+  .color-tip-grid .clue-object-outline { animation: clue-stroke-pulse 6s ease-in-out infinite; }
   .color-tip-seat { animation: color-tip-shake 6s ease-in-out infinite; }
-  .cell.clue-person:not(.has-placement-conflict) .token { animation: clue-token-pulse 6s ease-in-out infinite; }
 
   .tutorial-gestures { --gesture-cycle: 4.4s; }
   .tutorial-tap .tutorial-press { animation: tutorial-tap-press var(--gesture-cycle) linear infinite; }
@@ -1149,7 +1150,6 @@
   53%, 89% { opacity: 1; }
 }
 
-/* Two 1.2s pulses followed by 3.6s at the resting width. */
 @keyframes clue-stroke-pulse {
   0%, 20%, 40%, 100% { stroke-width: 2.5px; }
   10%, 30% { stroke-width: 4px; }
@@ -1160,11 +1160,6 @@
   8.5%, 28.5% { translate: -2px; }
   10%, 30% { translate: 2px; }
   11.5%, 31.5% { translate: -1px; }
-}
-
-@keyframes clue-token-pulse {
-  0%, 20%, 40%, 100% { outline-width: 2.5px; }
-  10%, 30% { outline-width: 3.5px; }
 }
 
 @keyframes game-enter {
